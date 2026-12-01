@@ -234,6 +234,14 @@ input{width:100%;font:16px/1.2 var(--body);color:var(--ink);background:var(--pap
 .mit li{display:flex;align-items:center;gap:8px}
 .mit .pk{flex:1;padding:4px 0}
 .mit .pk small{display:block;font:500 13px/1.3 var(--mono);color:var(--mut);margin-top:2px}
+.buyl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;width:100%;margin-top:10px;padding:8px 10px;border:1.5px dashed var(--p2);background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+.buyl:active{transform:translate(2px,2px)}
+.buyl:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.buyl b{justify-self:start;font:700 13px/1 var(--body);padding:5px 7px;background:var(--p2);color:var(--wt)}
+.buyl span{grid-column:1/-1;grid-row:2;font-size:14.5px;line-height:1.4}
+.buyl s{color:var(--mut)}
+.buyl i{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+button.dchip{border:0;cursor:pointer;font:500 13px/1 var(--mono)}
 .chips .btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .phc{font:900 20px/1 var(--disp);margin:16px 0 8px}
 .phc:first-child{margin-top:4px}
@@ -288,7 +296,7 @@ input{width:100%;font:16px/1.2 var(--body);color:var(--ink);background:var(--pap
   <p class="en">逛街</p><p class="thai" lang="th">สยามพารากอน / สยามเซ็นเตอร์</p>
   <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">同一座 / 隔籬，天橋相連</span></li></ol>
   
-  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Siam%20Center%20Bangkok&amp;travelmode=walking" rel="noopener">導航 · 步行</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Siam%20Center%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="a3">泰文卡</button><button class="btn ok" data-act="done" data-id="a3" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--orange);--on:var(--bn)"><div class="tm">14:00<small>15:00</small></div><article class="card"><div class="strip"></div><div class="cb">
+  <button class="buyl" data-act="gomall" data-m="siam"><b>可以買 5 樣</b><span>Luxe Riviera Top、#1097983、Srichand 面膜、Monchhichi 杯、Monchhichi 公仔</span><i>清單 →</i></button><div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Siam%20Center%20Bangkok&amp;travelmode=walking" rel="noopener">導航 · 步行</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Siam%20Center%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="a3">泰文卡</button><button class="btn ok" data-act="done" data-id="a3" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--orange);--on:var(--bn)"><div class="tm">14:00<small>15:00</small></div><article class="card"><div class="strip"></div><div class="cb">
   <div class="hd"><h3 class="nm">Neua Neua BKK</h3><span class="tag">食</span></div>
   <p class="en">午餐 · Ari</p><p class="thai" lang="th">ร้าน Neua Neua BKK ย่านอารีย์</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS CEN→N5</span><span class="lt">Siam → Ari · 5 站，同一條綠線</span></li></ol>
@@ -298,7 +306,7 @@ input{width:100%;font:16px/1.2 var(--body);color:var(--ink);background:var(--pap
   <p class="en">BTS WORLD TOUR ‘ARIRANG’ · 19:00 開騷 · 買周邊</p><p class="thai" lang="th">ราชมังคลากีฬาสถาน ประตู 1</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--ink);--on:var(--paper)">15:30</span><span class="lt">由 Ari 出發</span></li><li><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS N5→N9</span><span class="lt">Ari → Ha Yaek Lat Phrao · 3 站</span></li><li><span class="chip" style="--c:var(--b2);--on:var(--wt)">MRT BL14→BL15</span><span class="lt">行去 MRT Phahon Yothin，坐 1 站到 Lat Phrao</span></li><li><span class="chip" style="--c:var(--yl);--on:#3A2516">黃線 YL01→YL09</span><span class="lt">轉黃線到 Yaek Lam Sali · 8 站</span></li><li><span class="chip" style="--c:var(--p2);--on:var(--wt)">Shuttle</span><span class="lt">免費 shuttle 去球場</span></li></ol>
   <ul class="info"><li>開騷前 2 小時到，排隊同檢查袋要時間</li><li>後備：黃線坐多 2 站到 Hua Mak（YL11），再 Grab 大約 10–15 分鐘</li><li>BTS 同 MRT 係兩套系統，轉線要出閘再入閘</li></ul>
-  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rajamangala%20National%20Stadium&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rajamangala%20National%20Stadium" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="a5">泰文卡</button><button class="btn ok" data-act="done" data-id="a5" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--ink);--on:var(--paper)"><div class="tm">散場</div><article class="card"><div class="strip"></div><div class="cb">
+  <button class="buyl" data-act="gomall" data-m="pop"><b>可以買 1 樣</b><span>POPCORN Boulevard</span><i>清單 →</i></button><div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rajamangala%20National%20Stadium&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rajamangala%20National%20Stadium" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="a5">泰文卡</button><button class="btn ok" data-act="done" data-id="a5" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--ink);--on:var(--paper)"><div class="tm">散場</div><article class="card"><div class="strip"></div><div class="cb">
   <div class="hd"><h3 class="nm">散場返酒店</h3><span class="tag">酒店</span></div>
   <p class="en">未填酒店名：去「工具」填，導航會準啲</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--p2);--on:var(--wt)">Shuttle</span><span class="lt">返黃線 Yaek Lam Sali 站（以主辦安排為準）</span></li><li><span class="chip" style="--c:var(--yl);--on:#3A2516">黃線 YL09→YL01</span><span class="lt">黃線往 Lat Phrao · 8 站</span></li><li><span class="chip" style="--c:var(--b2);--on:var(--wt)">MRT BL15→BL22</span><span class="lt">轉藍線往 Lak Song 方向，到 Sukhumvit · 7 站</span></li><li><span class="chip walk">步行</span><span class="lt">Sukhumvit 站出返 Asok</span></li><li><span class="chip" style="--c:var(--orange);--on:var(--bn)">或 Grab</span><span class="lt">散場叫車可能要等 30 分鐘以上</span></li></ol>
@@ -349,12 +357,12 @@ input{width:100%;font:16px/1.2 var(--body);color:var(--ink);background:var(--pap
   <p class="en">Shopping</p><p class="thai" lang="th">สยามพารากอน / สยามเซ็นเตอร์</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--ink);--on:var(--paper)">10:00</span><span class="lt">出發</span></li><li><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS E4→CEN</span><span class="lt">Asok → Siam · 4 站</span></li></ol>
   
-  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Siam%20Center%20Bangkok&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Siam%20Center%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="c2">泰文卡</button><button class="btn ok" data-act="done" data-id="c2" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--ink);--on:var(--paper)"><div class="tm">12:45<small>13:00</small></div><article class="card"><div class="strip"></div><div class="cb">
+  <button class="buyl" data-act="gomall" data-m="siam"><b>可以買 5 樣</b><span>Luxe Riviera Top、#1097983、Srichand 面膜、Monchhichi 杯、Monchhichi 公仔</span><i>清單 →</i></button><div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Siam%20Center%20Bangkok&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Siam%20Center%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="c2">泰文卡</button><button class="btn ok" data-act="done" data-id="c2" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--ink);--on:var(--paper)"><div class="tm">12:45<small>13:00</small></div><article class="card"><div class="strip"></div><div class="cb">
   <div class="hd"><h3 class="nm">回酒店拎行李</h3><span class="tag">酒店</span></div>
   <p class="en">未填酒店名：去「工具」填，導航會準啲</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS CEN→E4</span><span class="lt">12:15 Siam → Asok · 4 站</span></li></ol>
   <ul class="info"><li>13:00–13:45 預留交通緩衝</li></ul>
-  <div class="acts"><a class="btn pri" data-h="transit" data-hk="asok" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><button class="btn" data-act="card" data-id="c3">泰文卡</button><button class="btn ok" data-act="done" data-id="c3" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--yellow);--on:var(--bn)"><div class="tm">14:30</div><article class="card"><div class="strip"></div><div class="cb">
+  <button class="buyl" data-act="gomall" data-m="t21"><b>可以買 2 樣</b><span>Luxe Riviera Top、#1097983</span><i>清單 →</i></button><div class="acts"><a class="btn pri" data-h="transit" data-hk="asok" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><button class="btn" data-act="card" data-id="c3">泰文卡</button><button class="btn ok" data-act="done" data-id="c3" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--yellow);--on:var(--bn)"><div class="tm">14:30</div><article class="card"><div class="strip"></div><div class="cb">
   <div class="hd"><h3 class="nm">DMK 取車</h3><span class="tag">租車</span></div>
   <p class="en">Don Mueang International Airport</p><p class="thai" lang="th">ท่าอากาศยานดอนเมือง</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--ink);--on:var(--paper)">13:45</span><span class="lt">Asok 出發</span></li><li><span class="chip" style="--c:var(--orange);--on:var(--bn)">Grab／Taxi</span><span class="lt">去 DMK</span></li></ol>
@@ -490,12 +498,12 @@ input{width:100%;font:16px/1.2 var(--body);color:var(--ink);background:var(--pap
   <p class="en">逛街、購物</p><p class="thai" lang="th">เซ็นทรัลเวิลด์</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--orange);--on:var(--bn)">Grab</span><span class="lt">由酒店出發</span></li></ol>
   <ul class="info"><li>Central 百貨 10:00–22:00</li></ul>
-  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=CentralWorld%20Bangkok&amp;travelmode=driving" rel="noopener">導航 · 車程</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=CentralWorld%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="g4">泰文卡</button><button class="btn ok" data-act="done" data-id="g4" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--p2);--on:var(--wt)"><div class="tm">19:00<small>21:00</small></div><article class="card"><div class="strip"></div><div class="cb">
+  <button class="buyl" data-act="gomall" data-m="cw"><b>可以買 5 樣</b><span>Luxe Riviera Top、#1097983、Srichand 面膜、Monchhichi 杯、Monchhichi 尿袋</span><i>清單 →</i></button><div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=CentralWorld%20Bangkok&amp;travelmode=driving" rel="noopener">導航 · 車程</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=CentralWorld%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="g4">泰文卡</button><button class="btn ok" data-act="done" data-id="g4" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--p2);--on:var(--wt)"><div class="tm">19:00<small>21:00</small></div><article class="card"><div class="strip"></div><div class="cb">
   <div class="hd"><h3 class="nm">Big C Ratchadamri</h3><span class="tag">購物</span></div>
   <p class="en">最後掃貨：手信、零食</p><p class="thai" lang="th">บิ๊กซี ซูเปอร์เซ็นเตอร์ ราชดำริ</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--ink);--on:var(--paper)">18:30</span><span class="lt">出發</span></li><li><span class="chip walk">步行</span><span class="lt">CentralWorld 行天橋過對面</span></li></ol>
   <ul class="info"><li>頂樓有 Food Park 美食廣場</li></ul>
-  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Big%20C%20Supercenter%20Ratchadamri&amp;travelmode=walking" rel="noopener">導航 · 步行</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Big%20C%20Supercenter%20Ratchadamri" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="g5">泰文卡</button><button class="btn ok" data-act="done" data-id="g5" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--ink);--on:var(--paper)"><div class="tm">21:00</div><article class="card"><div class="strip"></div><div class="cb">
+  <button class="buyl" data-act="gomall" data-m="bigc"><b>可以買 2 樣</b><span>Srichand 面膜、Green Herb 油</span><i>清單 →</i></button><div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Big%20C%20Supercenter%20Ratchadamri&amp;travelmode=walking" rel="noopener">導航 · 步行</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Big%20C%20Supercenter%20Ratchadamri" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="g5">泰文卡</button><button class="btn ok" data-act="done" data-id="g5" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--ink);--on:var(--paper)"><div class="tm">21:00</div><article class="card"><div class="strip"></div><div class="cb">
   <div class="hd"><h3 class="nm">返回酒店</h3><span class="tag">酒店</span></div>
   <p class="en">QUEENSLAND HOTEL BANGKOK · Check-in 14:00 · Check-out 12:00</p>
   <ol class="leg"><li><span class="chip" style="--c:var(--orange);--on:var(--bn)">Grab</span><span class="lt">或步行</span></li></ol>
@@ -644,9 +652,9 @@ const DAYS=[
  stops:[
  {id:'a1',t:'09:30',cat:'food',nm:'Asok 早餐',en:'酒店附近',search:'breakfast near BTS Asok Bangkok',sl:'睇附近早餐',legs:[['walk','','由酒店步行']],info:[]},
  {id:'a2',t:'10:30',e:'12:00',cat:'sight',nm:'SEA LIFE Bangkok',en:'水族館 · Siam Paragon B1–B2',th:'ซีไลฟ์ แบงคอก โอเชียน เวิลด์',addr:'ชั้น B1–B2 สยามพารากอน 991 ถนนพระรามที่ 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'SEA LIFE Bangkok Ocean World',mode:'transit',legs:[['bts','E4→CEN','Asok → Siam · 4 站直達'],['walk','','Siam 站經天橋入 Siam Paragon']],info:['開放 10:00–20:00，最後入場 19:00']},
- {id:'a3',t:'12:00',e:'14:00',cat:'shop',nm:'Siam Paragon / Siam Center',en:'逛街',th:'สยามพารากอน / สยามเซ็นเตอร์',addr:'991 ถนนพระรามที่ 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'Siam Center Bangkok',mode:'walking',legs:[['walk','','同一座 / 隔籬，天橋相連']],info:[]},
+ {id:'a3',t:'12:00',e:'14:00',cat:'shop',mall:'siam',nm:'Siam Paragon / Siam Center',en:'逛街',th:'สยามพารากอน / สยามเซ็นเตอร์',addr:'991 ถนนพระรามที่ 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'Siam Center Bangkok',mode:'walking',legs:[['walk','','同一座 / 隔籬，天橋相連']],info:[]},
  {id:'a4',t:'14:00',e:'15:00',cat:'food',nm:'Neua Neua BKK',en:'午餐 · Ari',th:'ร้าน Neua Neua BKK ย่านอารีย์',addr:'ย่านอารีย์ ใกล้ BTS อารีย์ ถนนพหลโยธิน กรุงเทพฯ',q:'Neua Neua BKK Ari Bangkok',mode:'transit',legs:[['bts','CEN→N5','Siam → Ari · 5 站，同一條綠線']],info:['!網上搵唔到呢間舖嘅資料：出發前撳「地圖」確認搵到啱間']},
- {id:'a5',t:'16:30',e:'17:00',cat:'event',nm:'Rajamangala Gate 1',en:'BTS WORLD TOUR ‘ARIRANG’ · 19:00 開騷 · 買周邊',th:'ราชมังคลากีฬาสถาน ประตู 1',addr:'286 ถนนรามคำแหง แขวงหัวหมาก เขตบางกะปิ กรุงเทพฯ',q:'Rajamangala National Stadium',mode:'transit',legs:[['note','15:30','由 Ari 出發'],['bts','N5→N9','Ari → Ha Yaek Lat Phrao · 3 站'],['mrt','BL14→BL15','行去 MRT Phahon Yothin，坐 1 站到 Lat Phrao'],['yl','YL01→YL09','轉黃線到 Yaek Lam Sali · 8 站'],['bus','Shuttle','免費 shuttle 去球場']],info:['開騷前 2 小時到，排隊同檢查袋要時間','後備：黃線坐多 2 站到 Hua Mak（YL11），再 Grab 大約 10–15 分鐘','BTS 同 MRT 係兩套系統，轉線要出閘再入閘']},
+ {id:'a5',t:'16:30',e:'17:00',cat:'event',mall:'pop',nm:'Rajamangala Gate 1',en:'BTS WORLD TOUR ‘ARIRANG’ · 19:00 開騷 · 買周邊',th:'ราชมังคลากีฬาสถาน ประตู 1',addr:'286 ถนนรามคำแหง แขวงหัวหมาก เขตบางกะปิ กรุงเทพฯ',q:'Rajamangala National Stadium',mode:'transit',legs:[['note','15:30','由 Ari 出發'],['bts','N5→N9','Ari → Ha Yaek Lat Phrao · 3 站'],['mrt','BL14→BL15','行去 MRT Phahon Yothin，坐 1 站到 Lat Phrao'],['yl','YL01→YL09','轉黃線到 Yaek Lam Sali · 8 站'],['bus','Shuttle','免費 shuttle 去球場']],info:['開騷前 2 小時到，排隊同檢查袋要時間','後備：黃線坐多 2 站到 Hua Mak（YL11），再 Grab 大約 10–15 分鐘','BTS 同 MRT 係兩套系統，轉線要出閘再入閘']},
  {id:'a6',t:'散場',cat:'home',nm:'散場返酒店',hotel:'asok',mode:'transit',legs:[['bus','Shuttle','返黃線 Yaek Lam Sali 站（以主辦安排為準）'],['yl','YL09→YL01','黃線往 Lat Phrao · 8 站'],['mrt','BL15→BL22','轉藍線往 Lak Song 方向，到 Sukhumvit · 7 站'],['walk','','Sukhumvit 站出返 Asok'],['car','或 Grab','散場叫車可能要等 30 分鐘以上']],info:['黃線轉藍線要出閘再入閘','Grab：行開一兩條街先叫車，或者喺附近夜市坐陣等人散'],
   last:[['mrt','藍線 Lat Phrao 往 Lak Song','經 Sukhumvit（Asok）：錯過就要 Grab','23:42'],['yl','建議最遲喺 Yaek Lam Sali 上黃線','預 8 站加轉車時間（估計）','23:10']]}
  ]},
@@ -667,8 +675,8 @@ const DAYS=[
  pack:['護照','香港車牌 + 國際車牌（IDP）','信用卡（租車按金）','租車確認單','行李執齊'],
  stops:[
  {id:'c1',t:'09:00',cat:'food',nm:'Asok 早餐',en:'酒店附近',search:'breakfast near BTS Asok Bangkok',sl:'睇附近早餐',legs:[['walk','','由酒店步行']],info:[]},
- {id:'c2',t:'10:30',e:'12:15',cat:'shop',nm:'Siam Paragon / Siam Center',en:'Shopping',th:'สยามพารากอน / สยามเซ็นเตอร์',addr:'991 ถนนพระรามที่ 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'Siam Center Bangkok',mode:'transit',legs:[['note','10:00','出發'],['bts','E4→CEN','Asok → Siam · 4 站']],info:[]},
- {id:'c3',t:'12:45',e:'13:00',cat:'home',nm:'回酒店拎行李',hotel:'asok',mode:'transit',legs:[['bts','CEN→E4','12:15 Siam → Asok · 4 站']],info:['13:00–13:45 預留交通緩衝']},
+ {id:'c2',t:'10:30',e:'12:15',cat:'shop',mall:'siam',nm:'Siam Paragon / Siam Center',en:'Shopping',th:'สยามพารากอน / สยามเซ็นเตอร์',addr:'991 ถนนพระรามที่ 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'Siam Center Bangkok',mode:'transit',legs:[['note','10:00','出發'],['bts','E4→CEN','Asok → Siam · 4 站']],info:[]},
+ {id:'c3',t:'12:45',e:'13:00',cat:'home',mall:'t21',nm:'回酒店拎行李',hotel:'asok',mode:'transit',legs:[['bts','CEN→E4','12:15 Siam → Asok · 4 站']],info:['13:00–13:45 預留交通緩衝']},
  {id:'c4',t:'14:30',cat:'drive',nm:'DMK 取車',en:'Don Mueang International Airport',th:'ท่าอากาศยานดอนเมือง',addr:'222 ถนนวิภาวดีรังสิต แขวงสนามบิน เขตดอนเมือง กรุงเทพฯ',q:'Don Mueang International Airport',mode:'driving',legs:[['note','13:45','Asok 出發'],['car','Grab／Taxi','去 DMK']],info:['租車櫃位：2 號客運大樓到達大堂 1 樓，10 號門附近','帶齊護照、香港車牌、國際車牌同信用卡','取車時影低車身花痕，對清楚油量']},
  {id:'c5',t:'17:00',cat:'home',nm:'大城酒店 Check-in',hotel:'ayt',mode:'driving',legs:[['car','自駕','15:30–17:00 DMK → 大城']],info:[]}
  ]},
@@ -714,8 +722,8 @@ const DAYS=[
  {id:'g1',t:'早上',cat:'food',nm:'早餐、Check-out',plain:1,legs:[],info:[]},
  {id:'g2',t:'13:00',e:'14:30',cat:'drive',nm:'DMK 還車',en:'14:30 還車',th:'ท่าอากาศยานดอนเมือง',addr:'222 ถนนวิภาวดีรังสิต แขวงสนามบิน เขตดอนเมือง กรุงเทพฯ',q:'Don Mueang International Airport',mode:'driving',legs:[['note','09:00','考艾出發'],['car','自駕','大約 2.5 小時，預留塞車']],info:['預留時間入油同驗車','下面「自駕資料」有 DMK 附近油站掣']},
  {id:'g3',t:'15:30',e:'16:00',cat:'home',nm:'Queensland Hotel 放行李',hotel:'qld',mode:'driving',legs:[['note','14:30','DMK 出發'],['car','Grab','']],info:[]},
- {id:'g4',t:'16:00',e:'18:30',cat:'shop',nm:'CentralWorld',en:'逛街、購物',th:'เซ็นทรัลเวิลด์',addr:'ถนนราชดำริ แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'CentralWorld Bangkok',mode:'driving',legs:[['car','Grab','由酒店出發']],info:['Central 百貨 10:00–22:00']},
- {id:'g5',t:'19:00',e:'21:00',cat:'shop',nm:'Big C Ratchadamri',en:'最後掃貨：手信、零食',th:'บิ๊กซี ซูเปอร์เซ็นเตอร์ ราชดำริ',addr:'ถนนราชดำริ ตรงข้ามเซ็นทรัลเวิลด์ กรุงเทพฯ',q:'Big C Supercenter Ratchadamri',mode:'walking',legs:[['note','18:30','出發'],['walk','','CentralWorld 行天橋過對面']],info:['頂樓有 Food Park 美食廣場']},
+ {id:'g4',t:'16:00',e:'18:30',cat:'shop',mall:'cw',nm:'CentralWorld',en:'逛街、購物',th:'เซ็นทรัลเวิลด์',addr:'ถนนราชดำริ แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'CentralWorld Bangkok',mode:'driving',legs:[['car','Grab','由酒店出發']],info:['Central 百貨 10:00–22:00']},
+ {id:'g5',t:'19:00',e:'21:00',cat:'shop',mall:'bigc',nm:'Big C Ratchadamri',en:'最後掃貨：手信、零食',th:'บิ๊กซี ซูเปอร์เซ็นเตอร์ ราชดำริ',addr:'ถนนราชดำริ ตรงข้ามเซ็นทรัลเวิลด์ กรุงเทพฯ',q:'Big C Supercenter Ratchadamri',mode:'walking',legs:[['note','18:30','出發'],['walk','','CentralWorld 行天橋過對面']],info:['頂樓有 Food Park 美食廣場']},
  {id:'g6',t:'21:00',cat:'home',nm:'返回酒店',hotel:'qld',mode:'driving',legs:[['car','Grab','或步行']],info:[]}
  ]}
 ];
@@ -927,7 +935,15 @@ function stopH(s){
   ${en?`<p class="en">${en}</p>`:''}${s.th?`<p class="thai" lang="th">${s.th}</p>`:''}
   ${s.legs.length?`<ol class="leg">${s.legs.map(legH).join('')}</ol>`:''}
   ${s.info.length?`<ul class="info">${s.info.map(infoH).join('')}</ul>`:''}
-  ${lastH(s)}<div class="acts">${actsH(s)}</div></div></article></li>`;
+  ${buyLine(s)}${lastH(s)}<div class="acts">${actsH(s)}</div></div></article></li>`;
+}
+const mallOf=id=>MALLS.find(m=>m.id===id);
+const mallIts=m=>ITEMS.filter(i=>i.st.some(k=>m.ks.includes(k)));
+function buyLine(s){
+  const m=s.mall&&mallOf(s.mall);if(!m)return '';
+  const its=mallIts(m);if(!its.length)return '';
+  const all=its.every(i=>S.bought.has(i.id));
+  return `<button class="buyl" data-act="gomall" data-m="${m.id}"><b>${all?'已買齊':'可以買 '+its.filter(i=>!S.bought.has(i.id)).length+' 樣'}</b><span>${its.map(i=>S.bought.has(i.id)?`<s>${i.sn}</s>`:i.sn).join('、')}</span><i>清單 →</i></button>`;
 }
 function lastH(s){
   if(!s.last)return '';
@@ -946,7 +962,7 @@ function nextH(d){
   const c=CAT[n.cat],en=enOf(n);
   return `<section class="next" style="--c:${c[1]};--on:${c[2]}"><div class="strip"></div><div class="nb"><div class="nh"><span class="lab">下一站</span>${eq}</div>
   <h2 class="nn"><small>${n.t}</small>${n.nm}</h2>${en?`<p class="en">${en}</p>`:''}
-  ${n.legs.length?`<ol class="leg">${n.legs.map(legH).join('')}</ol>`:''}${lastH(n)}<div class="acts">${actsH(n,true)}</div></div></section>`;
+  ${n.legs.length?`<ol class="leg">${n.legs.map(legH).join('')}</ol>`:''}${buyLine(n)}${lastH(n)}<div class="acts">${actsH(n,true)}</div></div></section>`;
 }
 function footH(d){
   const r=routeU(d);
@@ -977,9 +993,9 @@ function itemH(it){
   </div></article></li>`;
 }
 function mallH(m){
-  const its=ITEMS.filter(i=>i.st.some(k=>m.ks.includes(k))),k=its.filter(i=>S.bought.has(i.id)).length;
-  const wd=m.when.map(w=>{const d=dayOf(w[0]);return `<span class="dchip" style="--c:${d.c};--on:${d.on}">${w[1]}</span>`}).join('');
-  return `<li><article class="card${its.length&&k===its.length?' done':''}" style="--c:${m.c};--on:${m.on}"><div class="strip"></div><div class="cb">
+  const its=mallIts(m),k=its.filter(i=>S.bought.has(i.id)).length;
+  const wd=m.when.map(w=>{const d=dayOf(w[0]);return `<button class="dchip" data-act="tab" data-v="${d.id}" style="--c:${d.c};--on:${d.on}">${w[1]} →</button>`}).join('');
+  return `<li id="m-${m.id}"><article class="card${its.length&&k===its.length?' done':''}" style="--c:${m.c};--on:${m.on}"><div class="strip"></div><div class="cb">
   <div class="hd"><h3 class="nm">${m.nm}</h3><span class="tag">${k}/${its.length} 樣</span></div>
   <p class="en">${m.sub?m.sub+' · ':''}${m.area}</p>${wd?`<div class="dcs">${wd}</div>`:'<p class="sm">行程冇經過，要專登去</p>'}
   <ul class="mit">${its.map(i=>{const on=S.bought.has(i.id);return `<li><button class="pk" data-act="buy" data-id="${i.id}" aria-pressed="${on}"><i></i><span>${i.sn}<small>${i.pr}</small></span></button><button class="btn sm" data-act="icard" data-id="${i.id}">畀店員睇</button></li>`}).join('')}</ul>
@@ -1109,7 +1125,8 @@ function dayText(d){
     const legs=s.legs.map(l=>(l[0]==='walk'?'步行':(LINE[l[0]][0]?LINE[l[0]][0]+' ':'')+l[1])+(l[2]?' '+l[2]:'')).join(' → ');
     const u=s.plain?'':(s.search?mapU(s.search):navU(qOf(s),s.mode));
     const nm=s.hotel?s.nm+(hName(s.hotel)?'（'+hName(s.hotel)+'）':''):s.nm+(s.en?'（'+s.en+'）':'');
-    return `${s.t}${s.e?'–'+s.e:''}  ${nm}`+(legs?`\n   ${legs}`:'')+(u?`\n   ${u}`:'');
+    const m=s.mall&&mallOf(s.mall),bi=m?mallIts(m).filter(i=>!S.bought.has(i.id)).map(i=>i.sn):[];
+    return `${s.t}${s.e?'–'+s.e:''}  ${nm}`+(legs?`\n   ${legs}`:'')+(bi.length?`\n   可以買：${bi.join('、')}`:'')+(u?`\n   ${u}`:'');
   }).join('\n');
 }
 let tt;
@@ -1124,6 +1141,7 @@ document.addEventListener('click',e=>{
   else if(a==='card'){const s=allStops().find(x=>x.id===b.dataset.id);if(s)stopCard(s)}
   else if(a==='hcard')hotelCard(b.dataset.hk||curHotel());
   else if(a==='phr'){const p=PHR[+b.dataset.i];if(!p)return;const fr=b.dataset.from;openOv({lab:'泰文句子 · '+p[4],big:p[1]+pt(p[3]),sub:p[2]+' '+ptr(),zh:p[0],acts:(fr?`<button class="btn pri" data-act="icard" data-id="${fr}">返產品卡</button>`:'')+`<button class="btn" data-act="cp" data-t="${esc(p[1]+pt(p[3]))}">複製</button>`})}
+  else if(a==='gomall'){S.sm='mall';ls.set('bkk-sm','mall');setView('shop',true);requestAnimationFrame(()=>{const el=document.getElementById('m-'+b.dataset.m);if(el)el.scrollIntoView({block:'start'})})}
   else if(a==='sm'){S.sm=b.dataset.v;ls.set('bkk-sm',S.sm);render()}
   else if(a==='pc'){S.pc=b.dataset.v;ls.set('bkk-pc',S.pc);render();const el=document.getElementById('phr');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})}
   else if(a==='skin'){S.skin=b.dataset.v;ls.set('bkk-skin',S.skin);document.documentElement.dataset.skin=S.skin;render();toast(S.skin==='purple'?'已轉 BTS 紫':'已轉原本米色')}
