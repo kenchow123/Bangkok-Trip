@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>曼谷兩日行程</title>
+<meta name="theme-color" content="#3A2516">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="曼谷行程">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>/*FONTS*/</style>
+<noscript><style>.tabs,.dock,.clk,.cd,#view,.ov,.toast,.offl{display:none!important}body{padding-bottom:24px}</style></noscript>
+<style>
+/* VOICE everyday travel companion, quick to use one-handed mid-trip
+   IDEA Sakura Chroma (frontend-slides): a 70s cassette insert whose colour stripes are Bangkok's rail lines
+   PICTURE diagonal ribbon band of line colours with a seal and red stamp; the day's stops as catalogue cards
+   COLOUR cream paper, warm brown ink; BTS green, MRT blue, yellow line, red stamp accent
+   TYPE Big Shoulders Display 900 + Albert Sans; JetBrains Mono for station codes; Noto Sans Thai / HK
+   LAYOUT one 820px column: header band, sticky day tabs, next-stop box, timeline cards, fixed dock */
+:root{color-scheme:light dark;--paper:light-dark(#F1E6CB,#21170F);--paper2:light-dark(#E6D7B1,#2D2016);--ink:light-dark(#3A2516,#F1E6CB);--mut:light-dark(#6B5340,#CDBB9A);--rule:light-dark(rgba(58,37,22,.28),rgba(241,230,203,.25));--shadow:light-dark(#3A2516,#000);--red:#E5392A;--pink:#E54489;--orange:#F09131;--green:#3D9F47;--blue:#3F8BC4;--yellow:#F0BC2A;--g2:#2E7D36;--b2:#2B6CA3;--r2:#D23123;--p2:#C8336F;--wt:#FFF8EC;--bn:#3A2516;--disp:'Big Shoulders Display','PingFang HK','Noto Sans CJK TC','Noto Sans HK','Microsoft JhengHei',sans-serif;--body:'Albert Sans','PingFang HK','Noto Sans CJK TC','Noto Sans HK','Microsoft JhengHei',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--th:'Noto Sans Thai','Albert Sans',sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle at 1px 1px,var(--ink) 1px,transparent 1.6px);background-size:4px 4px;opacity:.08}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.hero{border-bottom:1.5px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;align-items:stretch;padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:18px}
+.lab{font:700 15px/1.2 var(--body)}
+.ttl{font:900 clamp(56px,11vw,92px)/.84 var(--disp);letter-spacing:-.025em;margin:8px 0 12px}
+.ttl span{display:block;font-size:.4em;letter-spacing:0;color:var(--red);margin-top:6px}
+.clk{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px/1 var(--mono);color:var(--mut);align-items:baseline}
+.clk b{font:900 28px/1 var(--disp);color:var(--ink);margin-left:6px}
+.cd{margin-top:12px;font:700 15px/1.3 var(--body)}
+.cd b{font:900 22px/1 var(--disp);color:var(--r2)}
+.art{position:relative;border:1.5px solid var(--ink);background:var(--paper2);overflow:hidden;min-height:200px}
+.rib{position:absolute;left:-40%;width:180%;height:22px;transform:rotate(-22deg);display:flex;align-items:center;justify-content:center;font:500 13px/1 var(--mono);color:var(--wt);white-space:nowrap}
+.rib.dk{color:var(--bn)}
+.seal{position:absolute;top:10px;right:10px;width:84px;height:84px}
+.seal text{font-family:var(--disp);font-weight:900;fill:var(--paper)}
+.stamp{position:absolute;left:12px;bottom:14px;background:var(--r2);color:var(--wt);font:900 20px/1 var(--disp);padding:8px 12px;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--shadow);white-space:nowrap}
+.stamp small{display:block;font:700 13px/1.2 var(--body);margin-top:3px}
+.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.tabs .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:8px;padding-top:8px;padding-bottom:8px}
+.tab{appearance:none;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);text-align:left;padding:6px 10px 7px;min-height:54px;cursor:pointer;font:inherit}
+.tab b{display:block;font:900 24px/1 var(--disp)}
+.tab small{display:block;font:600 13px/1.25 var(--body);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab[aria-selected=true]{background:var(--c);border-color:var(--c);color:var(--wt)}
+.tab[aria-selected=true] small{color:inherit}
+.tab.tl0[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.dtitle{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-top:20px}
+.dtitle b{font:900 34px/1.05 var(--disp);letter-spacing:-.01em}
+.dtitle span{color:var(--mut);font-weight:600}
+.next{margin-top:14px;border:1.5px solid var(--ink);background:var(--paper);box-shadow:6px 6px 0 var(--shadow)}
+.strip{height:10px;background:var(--c)}
+.nb{padding:14px 16px 16px}
+.nh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.eq{display:flex;gap:4px;align-items:center;font:500 13px/1 var(--mono);color:var(--mut)}
+.eq i{width:14px;height:14px;border:1.5px solid var(--ink)}
+.eq i.on{background:var(--g2);border-color:var(--g2)}
+.eq span{margin-left:6px}
+.nn{font:900 clamp(32px,8vw,44px)/1 var(--disp);margin-top:10px;letter-spacing:-.01em}
+.nn small{font:900 .62em/1 var(--disp);color:var(--mut);margin-right:8px}
+.hint{font-size:14px;color:var(--mut);margin-top:18px}
+.tl{list-style:none;margin:14px 0 0;padding:0}
+.st{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;position:relative;padding-bottom:16px}
+.st::before{content:"";position:absolute;left:24px;top:46px;bottom:4px;border-left:1.5px dashed var(--rule)}
+.st:last-child::before{display:none}
+.tm{font:900 26px/1 var(--disp);padding-top:18px;white-space:nowrap}
+.card{border:1.5px solid var(--ink);background:var(--paper);overflow:hidden}
+.cb{padding:12px 14px 14px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.nm{font:900 27px/1.02 var(--disp);letter-spacing:-.005em}
+.tag{flex:none;font:700 13px/1 var(--body);padding:5px 8px;background:var(--c);color:var(--on)}
+.en{color:var(--mut);font-size:15px;margin-top:5px}
+.thai{font:500 15px/1.6 var(--th);margin-top:4px}
+.leg{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--rule);display:grid;gap:6px}
+.leg li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.chip{font:500 13px/1 var(--mono);padding:5px 7px;background:var(--c);color:var(--on);white-space:nowrap}
+.chip.walk{background:transparent;color:var(--ink);border:1.5px dashed var(--ink);padding:4px 6px}
+.lt{font-size:14.5px}
+.info{margin:10px 0 0;padding:0;list-style:none;font-size:14.5px}
+.info li{position:relative;padding-left:16px;margin-top:4px}
+.info li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--c,var(--orange))}
+.info li.w{font-weight:700}
+.info li.w::before{background:var(--r2);border-radius:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 15px/1.1 var(--body);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.sm{min-height:40px;padding:0 12px;font:500 14px/1 var(--mono)}
+.btn:active,.tab:active,.dk:active{transform:translate(2px,2px)}
+.btn:focus-visible,.tab:focus-visible,.dk:focus-visible,.pk:focus-visible,.phr button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.ok[aria-pressed=true]{background:var(--g2);border-color:var(--g2);color:var(--wt)}
+.st.done .card{opacity:.55}
+.st.done .tm{text-decoration:line-through;color:var(--mut)}
+.box{border:1.5px solid var(--ink);background:var(--paper);margin-top:20px}
+.box h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:900 26px/1 var(--disp);padding:12px 14px;border-bottom:1.5px solid var(--ink)}
+.box h2 small{font:500 13px/1 var(--mono);color:var(--mut)}
+.bx{padding:12px 14px 14px}
+.pack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:6px}
+.pk{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 8px;border:0;background:transparent;color:var(--ink);font:600 15px/1.3 var(--body);text-align:left;cursor:pointer}
+.pk i{flex:none;width:20px;height:20px;border:1.5px solid var(--ink)}
+.pk[aria-pressed=true] i{background:var(--g2);border-color:var(--g2);box-shadow:inset 0 0 0 3px var(--paper)}
+.pk[aria-pressed=true]{color:var(--mut);text-decoration:line-through}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px}
+@media(min-width:720px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .wide{grid-column:1/-1}}
+.fl{display:block;font:700 14px/1.3 var(--body);margin:10px 0 6px}
+input{width:100%;font:16px/1.2 var(--body);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);padding:11px 12px;border-radius:0;min-height:46px}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fx label{font:700 14px/1.3 var(--body)}
+.fx input{margin-top:6px;font:900 28px/1 var(--disp);text-align:right;font-variant-numeric:tabular-nums}
+.sm{font-size:14px;color:var(--mut);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pp{display:flex;gap:6px}
+.pp button{font:700 14px/1 var(--body);min-height:40px;padding:0 10px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.pp button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.phr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:8px}
+.phr button{width:100%;text-align:left;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:10px 12px;cursor:pointer;font:inherit;min-height:44px}
+.phr b{display:block;font:700 16px/1.3 var(--body)}
+.phr span{display:block;font:700 18px/1.5 var(--th);margin-top:2px}
+.phr small{display:block;font:500 13px/1.3 var(--mono);color:var(--mut)}
+.sos{list-style:none;margin:0;padding:0}
+.sos a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);text-decoration:none;min-height:44px}
+.sos li:last-child a{border-bottom:0}
+.sos b{font:900 30px/1 var(--disp);color:var(--r2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sos span{font:700 15px/1.3 var(--body)}
+.sos small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.dock .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dk{min-height:54px;border:0;background:transparent;color:var(--paper);font:700 14px/1.15 var(--body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+.dk i{width:30px;height:7px;background:var(--c)}
+.ov{position:fixed;inset:0;z-index:50;background:var(--paper);overflow:auto;padding:max(18px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.ov[hidden]{display:none}
+.ovin{max-width:820px;margin:0 auto}
+.ovtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.ovband{display:flex;height:10px;margin-top:12px}
+.ovband i{flex:1}
+.ovhint{font:700 clamp(20px,5vw,28px)/1.5 var(--th);margin-top:20px;color:var(--mut)}
+.big{font:700 clamp(36px,10vw,68px)/1.35 var(--th);margin-top:8px;overflow-wrap:anywhere}
+.ovsub{font:500 clamp(18px,4.6vw,24px)/1.6 var(--th);margin-top:10px;overflow-wrap:anywhere}
+.ovzh{font:700 17px/1.4 var(--body);color:var(--mut);margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);font:700 15px/1 var(--body);padding:12px 16px;z-index:60;box-shadow:4px 4px 0 var(--r2);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.foot{margin-bottom:8px}
+.offl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:31;background:var(--yellow);color:var(--bn);font:700 13px/1.3 var(--body);padding:7px 12px;border:1.5px solid var(--bn);width:max-content;max-width:calc(100% - 32px);text-align:center}
+.offl[hidden]{display:none}
+.sw{list-style:none;margin:0;padding:0;counter-reset:n}
+.sw li{counter-increment:n;position:relative;padding-left:34px;margin-top:8px;font-size:15px}
+.sw li::before{content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;background:var(--ink);color:var(--paper);font:900 16px/24px var(--disp);text-align:center}
+.ft{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ft td{padding:6px 0;border-bottom:1px solid var(--rule);text-align:right;font:900 22px/1 var(--disp)}
+.ft td:first-child{text-align:left}
+.addr{font:500 14px/1.6 var(--th);color:var(--mut);margin-top:2px}
+@media print{body{padding-bottom:0}body::before{display:none}.st,.box section,.box{break-inside:avoid}.hero{break-after:avoid}}
+@media(max-width:600px){.rib.yl{color:transparent}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:14px}.art{min-height:164px}.seal{width:70px;height:70px}.stamp{font-size:18px}.ttl{font-size:64px}.st{grid-template-columns:54px minmax(0,1fr);gap:8px}.st::before{left:18px}.tm{font-size:22px}.tab b{font-size:21px}.nm{font-size:25px}}
+@media(prefers-reduced-motion:no-preference){.next{animation:drop .35s ease-out both}@keyframes drop{from{transform:translate(-6px,-6px);box-shadow:0 0 0 var(--shadow)}to{transform:none;box-shadow:6px 6px 0 var(--shadow)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="lab">曼谷兩日行程 · Asok 出發</p>
+      <h1 class="ttl">BANGKOK<span>12.03 — 12.04</span></h1>
+      <div class="clk">曼谷<b id="tB">--:--</b>香港<b id="tH">--:--</b></div>
+      <p class="cd" id="cd"></p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="rib" style="top:2%;background:var(--pink)"></div>
+      <div class="rib" style="top:18%;background:var(--g2)">BTS 綠線</div>
+      <div class="rib" style="top:34%;background:var(--b2)">MRT 藍線</div>
+      <div class="rib dk yl" style="top:50%;background:var(--yellow);padding-left:140px">黃線</div>
+      <div class="rib dk" style="top:66%;background:var(--orange)"></div>
+      <div class="rib" style="top:82%;background:var(--red)"></div>
+      <svg class="seal" viewBox="0 0 100 100"><polygon id="sealP" fill="var(--ink)"/><text x="50" y="57" text-anchor="middle" font-size="38">2</text><text x="50" y="74" text-anchor="middle" font-size="14">DAYS</text></svg>
+      <div class="stamp">BTS ARIRANG<small>3/12 · 19:00 · Rajamangala</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="揀日子">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-act="tab" data-v="day1" style="--c:var(--r2)"><b>12/3 四</b><small>海洋館 · 演唱會</small></button>
+    <button class="tab" role="tab" data-act="tab" data-v="day2" style="--c:var(--b2)"><b>12/4 五</b><small>貓展 · 河畔晚餐</small></button>
+    <button class="tab tl0" role="tab" data-act="tab" data-v="tools"><b>工具</b><small>酒店 · 匯率 · 泰文</small></button>
+  </div>
+</nav>
+
+<main class="wrap" id="view"><p class="hint" style="margin-top:16px"><b>如果「完成」「泰文卡」啲掣撳唔郁，請用 Chrome 或 Safari 打開呢個檔案。</b>導航掣照樣用得。</p><div class="dtitle"><b>12月3日 星期四</b><span>海洋館 → Siam → Ari → 演唱會</span></div><section class="next" style="--c:var(--orange);--on:var(--bn)"><div class="strip"></div><div class="nb"><div class="nh"><span class="lab">下一站</span><span class="eq" aria-label="完成 0 / 6"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><span>0/6</span></span></div>
+  <h2 class="nn"><small>08:30</small>Asok 早餐</h2><p class="en">酒店附近</p>
+  <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">由酒店步行</span></li></ol><div class="acts"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=breakfast%20near%20BTS%20Asok%20Bangkok" rel="noopener">睇附近早餐</a><button class="btn ok" data-act="done" data-id="a1" aria-pressed="false">完成</button></div></div></section><p class="hint">時間係建議。撳「完成」，上面會自動跳去下一站；每個導航掣都係由你而家位置出發。</p><ol class="tl"><li class="st" style="--c:var(--orange);--on:var(--bn)"><div class="tm">08:30</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">Asok 早餐</h3><span class="tag">食</span></div>
+  <p class="en">酒店附近</p>
+  <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">由酒店步行</span></li></ol>
+  
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=breakfast%20near%20BTS%20Asok%20Bangkok" rel="noopener">睇附近早餐</a><button class="btn ok" data-act="done" data-id="a1" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--b2);--on:var(--wt)"><div class="tm">10:00</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">SEA LIFE Bangkok</h3><span class="tag">景點</span></div>
+  <p class="en">SEA LIFE Bangkok Ocean World · Siam Paragon B1–B2</p><p class="thai" lang="th">ซีไลฟ์ แบงคอก โอเชียน เวิลด์</p>
+  <ol class="leg"><li><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS E4→CEN</span><span class="lt">Asok → Siam · 4 站直達</span></li><li><span class="chip walk">步行</span><span class="lt">Siam 站經天橋入 Siam Paragon</span></li></ol>
+  <ul class="info"><li>開放 10:00–20:00，最後入場 19:00</li><li>預留大約 2–3 小時</li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=SEA%20LIFE%20Bangkok%20Ocean%20World&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=SEA%20LIFE%20Bangkok%20Ocean%20World" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="a2">泰文卡</button><button class="btn ok" data-act="done" data-id="a2" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--p2);--on:var(--wt)"><div class="tm">12:00</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">Siam Paragon / Siam Center</h3><span class="tag">購物</span></div>
+  <p class="en">Siam 一帶行街</p><p class="thai" lang="th">สยามพารากอน / สยามเซ็นเตอร์</p>
+  <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">同一座 / 隔籬，天橋相連</span></li></ol>
+  
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Siam%20Center%20Bangkok&amp;travelmode=walking" rel="noopener">導航 · 步行</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Siam%20Center%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="a3">泰文卡</button><button class="btn ok" data-act="done" data-id="a3" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--orange);--on:var(--bn)"><div class="tm">13:30</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">Neua Neua BKK</h3><span class="tag">食</span></div>
+  <p class="en">午餐 · Ari</p><p class="thai" lang="th">ร้าน Neua Neua BKK ย่านอารีย์</p>
+  <ol class="leg"><li><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS CEN→N5</span><span class="lt">Siam → Ari · 5 站，同一條綠線</span></li></ol>
+  <ul class="info"><li class="w">網上搵唔到呢間舖嘅資料：出發前撳「地圖」確認搵到啱間</li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Neua%20Neua%20BKK%20Ari%20Bangkok&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Neua%20Neua%20BKK%20Ari%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="a4">泰文卡</button><button class="btn ok" data-act="done" data-id="a4" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--r2);--on:var(--wt)"><div class="tm">17:00</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">Rajamangala Gate 1</h3><span class="tag">活動</span></div>
+  <p class="en">BTS WORLD TOUR ‘ARIRANG’ · 19:00 開騷</p><p class="thai" lang="th">ราชมังคลากีฬาสถาน ประตู 1</p>
+  <ol class="leg"><li><span class="chip" style="--c:var(--ink);--on:var(--paper)">15:30</span><span class="lt">由 Ari 出發</span></li><li><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS N5→N9</span><span class="lt">Ari → Ha Yaek Lat Phrao · 3 站</span></li><li><span class="chip" style="--c:var(--b2);--on:var(--wt)">MRT BL14→BL15</span><span class="lt">行去 MRT Phahon Yothin，坐 1 站到 Lat Phrao</span></li><li><span class="chip" style="--c:var(--yellow);--on:var(--bn)">黃線 YL01→YL09</span><span class="lt">轉黃線到 Yaek Lam Sali · 8 站</span></li><li><span class="chip" style="--c:var(--p2);--on:var(--wt)">Shuttle</span><span class="lt">免費 shuttle 去球場</span></li></ol>
+  <ul class="info"><li>開騷前 2 小時到，排隊同檢查袋要時間</li><li>後備：黃線坐多 2 站到 Hua Mak（YL11），再 Grab 大約 10–15 分鐘</li><li>BTS 同 MRT 係兩套系統，轉線要出閘再入閘</li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rajamangala%20National%20Stadium&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rajamangala%20National%20Stadium" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="a5">泰文卡</button><button class="btn ok" data-act="done" data-id="a5" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--ink);--on:var(--paper)"><div class="tm">散場</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">散場返酒店</h3><span class="tag">酒店</span></div>
+  <p class="en">未填酒店名：去「工具」填，會導航得準啲</p>
+  <ol class="leg"><li><span class="chip" style="--c:var(--orange);--on:var(--bn)">Grab</span><span class="lt">散場後叫車返 Asok</span></li></ol>
+  <ul class="info"><li>散場叫 Grab 可能要等 30 分鐘以上</li><li>行開一兩條街先叫車，或者喺附近夜市坐陣等人散</li></ul>
+  <div class="acts"><a class="btn pri" data-h="driving" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=driving" rel="noopener">導航 · 車程</a><button class="btn" data-act="card" data-id="a6">泰文卡</button><button class="btn ok" data-act="done" data-id="a6" aria-pressed="false">完成</button></div></div></article></li></ol><section class="box foot"><h2>出門前<small>12/3 四</small></h2><div class="bx"><ul class="pack"><li><button class="pk" data-act="pack" data-k="day1-0" aria-pressed="false"><i></i>演唱會門票（截圖備用）</button></li><li><button class="pk" data-act="pack" data-k="day1-1" aria-pressed="false"><i></i>護照</button></li><li><button class="pk" data-act="pack" data-k="day1-2" aria-pressed="false"><i></i>尿袋（場內可帶）</button></li><li><button class="pk" data-act="pack" data-k="day1-3" aria-pressed="false"><i></i>透明袋或細袋</button></li><li><button class="pk" data-act="pack" data-k="day1-4" aria-pressed="false"><i></i>細銀紙 20 / 100 THB</button></li><li><button class="pk" data-act="pack" data-k="day1-5" aria-pressed="false"><i></i>手機充滿電</button></li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rajamangala%20National%20Stadium&amp;waypoints=SEA%20LIFE%20Bangkok%20Ocean%20World%7CSiam%20Center%20Bangkok%7CNeua%20Neua%20BKK%20Ari%20Bangkok" rel="noopener">全日路線地圖</a><button class="btn" data-act="copy" data-d="day1">複製行程去 WhatsApp</button></div></div></section><div class="dtitle"><b>12月4日 星期五</b><span>貓展 → 唐人街河邊 → On Nut</span></div><section class="next" style="--c:var(--orange);--on:var(--bn)"><div class="strip"></div><div class="nb"><div class="nh"><span class="lab">下一站</span><span class="eq" aria-label="完成 0 / 6"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><span>0/6</span></span></div>
+  <h2 class="nn"><small>08:30</small>Asok 早餐</h2><p class="en">酒店附近</p>
+  <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">由酒店步行</span></li></ol><div class="acts"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=breakfast%20near%20BTS%20Asok%20Bangkok" rel="noopener">睇附近早餐</a><button class="btn ok" data-act="done" data-id="b1" aria-pressed="false">完成</button></div></div></section><p class="hint">時間係建議。撳「完成」，上面會自動跳去下一站；每個導航掣都係由你而家位置出發。</p><ol class="tl"><li class="st" style="--c:var(--orange);--on:var(--bn)"><div class="tm">08:30</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">Asok 早餐</h3><span class="tag">食</span></div>
+  <p class="en">酒店附近</p>
+  <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">由酒店步行</span></li></ol>
+  
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=breakfast%20near%20BTS%20Asok%20Bangkok" rel="noopener">睇附近早餐</a><button class="btn ok" data-act="done" data-id="b1" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--r2);--on:var(--wt)"><div class="tm">10:00</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">泰國貓展</h3><span class="tag">活動</span></div>
+  <p class="en">Cat Expo Thailand 2026 · QSNCC Hall 6（LG 層）</p><p class="thai" lang="th">งาน Cat Expo Thailand 2026 ศูนย์การประชุมแห่งชาติสิริกิติ์ ฮอลล์ 6 ชั้น LG</p>
+  <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">Asok 行去 MRT Sukhumvit</span></li><li><span class="chip" style="--c:var(--b2);--on:var(--wt)">MRT BL22→BL23</span><span class="lt">Sukhumvit → QSNCC · 1 站</span></li></ol>
+  <ul class="info"><li>展期 4–6 Dec，每日 10:00–20:00</li><li>QSNCC 站有地下通道直入會場</li><li>同日 Hall 7–8 有 MOC Expo，可能多人</li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Queen%20Sirikit%20National%20Convention%20Center&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Queen%20Sirikit%20National%20Convention%20Center" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="b2">泰文卡</button><button class="btn ok" data-act="done" data-id="b2" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--b2);--on:var(--wt)"><div class="tm">14:00</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">Song Wat Road</h3><span class="tag">景點</span></div>
+  <p class="en">唐人街河邊老街</p><p class="thai" lang="th">ถนนทรงวาด</p>
+  <ol class="leg"><li><span class="chip" style="--c:var(--b2);--on:var(--wt)">MRT BL23→BL29</span><span class="lt">QSNCC → Wat Mangkon · 6 站</span></li><li><span class="chip walk">步行</span><span class="lt">出站步行去 Song Wat Road</span></li><li><span class="chip" style="--c:var(--orange);--on:var(--bn)">或 Grab</span><span class="lt">直接叫車</span></li></ol>
+  <ul class="info"><li>老舖、咖啡店、壁畫，慢慢行</li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Song%20Wat%20Road%20Bangkok&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Song%20Wat%20Road%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="b3">泰文卡</button><button class="btn ok" data-act="done" data-id="b3" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--orange);--on:var(--bn)"><div class="tm">17:15</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">NAAM 1608</h3><span class="tag">食</span></div>
+  <p class="en">河畔泰菜晚餐 · 1608 Song Wat Rd</p><p class="thai" lang="th">ร้านน้ำ 1608 (Naam 1608)</p>
+  <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">沿 Song Wat Road 行過去</span></li></ol>
+  <ul class="info"><li>星期二至日 11:00 開，大約 22:00 收；星期一休息</li><li>入口喺窄巷，近 Wat Pathum Khongkha</li><li>想坐河邊位最好打電話訂</li><li>日落前到，河景最靚</li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=NAAM%201608%20Bangkok&amp;travelmode=walking" rel="noopener">導航 · 步行</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=NAAM%201608%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="b4">泰文卡</button><a class="btn" href="tel:+66919361632">致電 091-936-1632</a><button class="btn ok" data-act="done" data-id="b4" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--g2);--on:var(--wt)"><div class="tm">19:30</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">Tree 2 Massage</h3><span class="tag">按摩</span></div>
+  <p class="en">On Nut</p><p class="thai" lang="th">ร้านนวด Tree 2 Massage อ่อนนุช</p>
+  <ol class="leg"><li><span class="chip" style="--c:var(--orange);--on:var(--bn)">Grab</span><span class="lt">由 Song Wat 叫車</span></li></ol>
+  <ul class="info"><li class="w">網上搵唔到呢間舖嘅資料：出發前撳「地圖」確認搵到啱間</li><li>「工具」入面有「大力啲 / 細力啲」泰文句子</li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tree%202%20Massage%20On%20Nut%20Bangkok&amp;travelmode=driving" rel="noopener">導航 · 車程</a><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tree%202%20Massage%20On%20Nut%20Bangkok" rel="noopener">地圖</a><button class="btn" data-act="card" data-id="b5">泰文卡</button><button class="btn ok" data-act="done" data-id="b5" aria-pressed="false">完成</button></div></div></article></li><li class="st" style="--c:var(--ink);--on:var(--paper)"><div class="tm">21:30</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">返 Asok 酒店</h3><span class="tag">酒店</span></div>
+  <p class="en">未填酒店名：去「工具」填，會導航得準啲</p>
+  <ol class="leg"><li><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS E9→E4</span><span class="lt">On Nut → Asok · 5 站</span></li></ol>
+  
+  <div class="acts"><a class="btn pri" data-h="transit" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><button class="btn" data-act="card" data-id="b6">泰文卡</button><button class="btn ok" data-act="done" data-id="b6" aria-pressed="false">完成</button></div></div></article></li></ol><section class="box foot"><h2>出門前<small>12/4 五</small></h2><div class="bx"><ul class="pack"><li><button class="pk" data-act="pack" data-k="day2-0" aria-pressed="false"><i></i>NAAM 1608 訂河邊位</button></li><li><button class="pk" data-act="pack" data-k="day2-1" aria-pressed="false"><i></i>環保袋（貓展買嘢）</button></li><li><button class="pk" data-act="pack" data-k="day2-2" aria-pressed="false"><i></i>現金：按摩同貼士</button></li><li><button class="pk" data-act="pack" data-k="day2-3" aria-pressed="false"><i></i>尿袋</button></li></ul>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tree%202%20Massage%20On%20Nut%20Bangkok&amp;waypoints=Queen%20Sirikit%20National%20Convention%20Center%7CSong%20Wat%20Road%20Bangkok%7CNAAM%201608%20Bangkok" rel="noopener">全日路線地圖</a><button class="btn" data-act="copy" data-d="day2">複製行程去 WhatsApp</button></div></div></section><div class="dtitle"><b>工具</b><span>全部離線都睇得，導航要上網</span></div><div class="tools">
+  <section class="box" id="hotel"><h2>酒店<small>Asok</small></h2><div class="bx">
+   <label class="fl" for="hotelIn">酒店名（用嚟導航同泰文卡）</label>
+   <input id="hotelIn" type="text" autocomplete="off" placeholder="輸入酒店英文名" value="">
+   <p class="sm">未填會導航去 BTS Asok 站。</p>
+   <div class="acts"><a class="btn pri" data-h="transit" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=transit" rel="noopener">導航 · 公共交通</a><a class="btn" data-h="driving" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=driving" rel="noopener">導航 · 車程</a><button class="btn" data-act="hcard">酒店泰文卡</button></div>
+  </div></section>
+  <section class="box" id="fx"><h2>匯率<small>THB ⇄ HKD</small></h2><div class="bx">
+   <div class="fx"><label for="fxT">泰銖 THB<input id="fxT" type="number" inputmode="decimal" value="500"></label><label for="fxH">港幣 HKD<input id="fxH" type="number" inputmode="decimal"></label></div>
+   <div class="chips"><button class="btn sm" data-act="fx" data-v="100">฿100</button><button class="btn sm" data-act="fx" data-v="300">฿300</button><button class="btn sm" data-act="fx" data-v="500">฿500</button><button class="btn sm" data-act="fx" data-v="1000">฿1000</button><button class="btn sm" data-act="fx" data-v="2000">฿2000</button></div>
+   <label class="fl" for="fxR">1 THB = ? HKD（2026-12-01 參考價，可以自己改）</label><input id="fxR" type="number" inputmode="decimal" step="0.001" value="0.235">
+   <p class="sm" id="fxN">1 HKD ≈ 4.26 THB · 100 THB ≈ HK$23.5</p>
+  </div></section>
+  <section class="box wide" id="phr"><h2>泰文句子<span class="pp"><button data-act="p" data-v="m" aria-pressed="true">男 ครับ</button><button data-act="p" data-v="f" aria-pressed="false">女 ค่ะ</button></span></h2><div class="bx">
+   <ul class="phr"><li><button data-act="phr" data-i="0"><b>唔該去呢個地址</b><span lang="th">ช่วยไปส่งที่นี่หน่อยครับ</span><small>chuay pai song tee nee noi khrap</small></button></li><li><button data-act="phr" data-i="1"><b>請用咪錶</b><span lang="th">เปิดมิเตอร์ด้วยครับ</span><small>poet mi-toe duay khrap</small></button></li><li><button data-act="phr" data-i="2"><b>喺度停得喇</b><span lang="th">จอดตรงนี้ครับ</span><small>jot trong nee khrap</small></button></li><li><button data-act="phr" data-i="3"><b>幾多錢？</b><span lang="th">เท่าไหร่ครับ</span><small>tao rai khrap</small></button></li><li><button data-act="phr" data-i="4"><b>唔要辣</b><span lang="th">ไม่เผ็ดครับ</span><small>mai phet khrap</small></button></li><li><button data-act="phr" data-i="5"><b>少少辣</b><span lang="th">เผ็ดนิดหน่อยครับ</span><small>phet nit noi khrap</small></button></li><li><button data-act="phr" data-i="6"><b>唔要冰</b><span lang="th">ไม่ใส่น้ำแข็งครับ</span><small>mai sai nam khaeng khrap</small></button></li><li><button data-act="phr" data-i="7"><b>唔該埋單</b><span lang="th">เช็คบิลด้วยครับ</span><small>check bin duay khrap</small></button></li><li><button data-act="phr" data-i="8"><b>洗手間喺邊？</b><span lang="th">ห้องน้ำอยู่ที่ไหนครับ</span><small>hong nam yoo tee nai khrap</small></button></li><li><button data-act="phr" data-i="9"><b>大力啲</b><span lang="th">แรงขึ้นอีกหน่อยครับ</span><small>raeng khuen eek noi khrap</small></button></li><li><button data-act="phr" data-i="10"><b>細力啲</b><span lang="th">เบาลงหน่อยครับ</span><small>bao long noi khrap</small></button></li><li><button data-act="phr" data-i="11"><b>好痛</b><span lang="th">เจ็บครับ</span><small>jep khrap</small></button></li><li><button data-act="phr" data-i="12"><b>唔使喇</b><span lang="th">ไม่เอาครับ</span><small>mai ao khrap</small></button></li><li><button data-act="phr" data-i="13"><b>多謝</b><span lang="th">ขอบคุณครับ</span><small>khop khun khrap</small></button></li></ul>
+   <p class="sm">撳一句會全螢幕放大，畀對方睇。</p></div></section>
+  <section class="box" id="sos"><h2>緊急電話</h2><div class="bx"><ul class="sos"><li><a href="tel:1155"><b>1155</b><span>旅遊警察<small>有英文，24 小時</small></span></a></li><li><a href="tel:1669"><b>1669</b><span>救護車<small>醫療緊急</small></span></a></li><li><a href="tel:191"><b>191</b><span>報警<small>一般緊急</small></span></a></li><li><a href="tel:199"><b>199</b><span>火警</span></a></li><li><a href="tel:+8521868"><b>+852 1868</b><span>入境處協助在外香港居民<small>24 小時，亦有 WhatsApp</small></span></a></li></ul></div></section>
+  <section class="box" id="live"><h2>演唱會須知<small>3/12</small></h2><div class="bx"><ul class="info" style="--c:var(--r2)">
+   <li>BTS WORLD TOUR ‘ARIRANG’，Rajamangala，19:00 開騷</li><li>開騷前 2 小時到，預時間排隊同檢查袋</li><li>尿袋可以帶入場；透明袋或細袋最穩陣</li><li>帶細銀紙買嘢食同 merch</li><li>散場叫 Grab 可能等 30 分鐘以上：行開一兩條街先叫</li><li class="w">Shuttle 安排以主辦 Live Nation Tero 公布為準</li></ul></div></section>
+  <section class="box wide" id="tr"><h2>交通</h2><div class="bx">
+   <div class="lgd"><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS 綠線 Sukhumvit</span><span class="chip" style="--c:var(--b2);--on:var(--wt)">MRT 藍線</span><span class="chip" style="--c:var(--yellow);--on:var(--bn)">黃線 單軌</span><span class="chip" style="--c:var(--orange);--on:var(--bn)">Grab</span></div>
+   <ul class="info" style="--c:var(--g2)"><li>BTS 同 MRT 係兩套系統：Asok（BTS E4）同 Sukhumvit（MRT BL22）相連，但要出閘轉乘</li><li>黃線 Lat Phrao 站同 MRT 藍線 Lat Phrao 站相連</li><li>曼谷時間比香港慢 1 小時</li><li>Grab 上車前對清楚車牌</li></ul>
+   <div class="acts"><a class="btn" href="https://www.google.com/search?q=%E6%9B%BC%E8%B0%B7%E5%A4%A9%E6%B0%A3" rel="noopener">曼谷天氣</a><button class="btn" data-act="copyall">複製兩日行程</button></div>
+  </div></section><section class="box wide" id="off"><h2>離線使用</h2><div class="bx"><ol class="sw"><li>有網時用 Safari（iPhone）或 Chrome（Android）開一次呢頁</li><li>分享 → 加至主畫面</li><li>之後喺主畫面開，冇網都睇到行程、泰文卡、匯率同電話</li><li>導航要上網。出發前喺 Google Maps app 下載曼谷離線地圖，冇網時都可以睇揸車路線</li></ol></div></section></div></main>
+
+<nav class="dock" aria-label="快捷">
+  <div class="wrap">
+    <a class="dk" data-h="transit" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=transit" rel="noopener" style="--c:var(--green)"><i></i>返酒店</a>
+    <button class="dk" data-act="go" data-to="phr" style="--c:var(--yellow)"><i></i>泰文句子</button>
+    <button class="dk" data-act="go" data-to="fx" style="--c:var(--blue)"><i></i>匯率</button>
+    <button class="dk" data-act="go" data-to="sos" style="--c:var(--red)"><i></i>緊急電話</button>
+  </div>
+</nav>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovBig">
+  <div class="ovin">
+    <div class="ovtop"><span class="lab" id="ovLab"></span><button class="btn" id="ovClose" data-act="close">關閉</button></div>
+    <div class="ovband"><i style="background:var(--g2)"></i><i style="background:var(--b2)"></i><i style="background:var(--yellow)"></i><i style="background:var(--pink)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i></div>
+    <p class="ovhint" id="ovHint" lang="th"></p>
+    <p class="big" id="ovBig" lang="th"></p>
+    <p class="ovsub" id="ovSub" lang="th"></p>
+    <p class="ovzh" id="ovZh"></p>
+    <div class="acts" id="ovActs"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="offl" id="offl" hidden>而家離線：行程照睇，導航要等有網</div>
+<noscript><div class="wrap"><!--STATIC--></div></noscript>
+
+<script>
+{
+const DAYS=[
+{id:'day1',date:'2026-12-03',tab:'12/3 四',title:'12月3日 星期四',sub:'海洋館 → Siam → Ari → 演唱會',
+ pack:['演唱會門票（截圖備用）','護照','尿袋（場內可帶）','透明袋或細袋','細銀紙 20 / 100 THB','手機充滿電'],
+ stops:[
+ {id:'a1',t:'08:30',cat:'food',nm:'Asok 早餐',en:'酒店附近',search:'breakfast near BTS Asok Bangkok',legs:[['walk','','由酒店步行']],info:[]},
+ {id:'a2',t:'10:00',cat:'sight',nm:'SEA LIFE Bangkok',en:'SEA LIFE Bangkok Ocean World · Siam Paragon B1–B2',th:'ซีไลฟ์ แบงคอก โอเชียน เวิลด์',addr:'ชั้น B1–B2 สยามพารากอน 991 ถนนพระรามที่ 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'SEA LIFE Bangkok Ocean World',mode:'transit',legs:[['bts','E4→CEN','Asok → Siam · 4 站直達'],['walk','','Siam 站經天橋入 Siam Paragon']],info:['開放 10:00–20:00，最後入場 19:00','預留大約 2–3 小時']},
+ {id:'a3',t:'12:00',cat:'shop',nm:'Siam Paragon / Siam Center',en:'Siam 一帶行街',th:'สยามพารากอน / สยามเซ็นเตอร์',addr:'991 ถนนพระรามที่ 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ',q:'Siam Center Bangkok',mode:'walking',legs:[['walk','','同一座 / 隔籬，天橋相連']],info:[]},
+ {id:'a4',t:'13:30',cat:'food',nm:'Neua Neua BKK',en:'午餐 · Ari',th:'ร้าน Neua Neua BKK ย่านอารีย์',addr:'ย่านอารีย์ ใกล้ BTS อารีย์ ถนนพหลโยธิน กรุงเทพฯ',q:'Neua Neua BKK Ari Bangkok',mode:'transit',legs:[['bts','CEN→N5','Siam → Ari · 5 站，同一條綠線']],info:['!網上搵唔到呢間舖嘅資料：出發前撳「地圖」確認搵到啱間']},
+ {id:'a5',t:'17:00',cat:'event',nm:'Rajamangala Gate 1',en:'BTS WORLD TOUR ‘ARIRANG’ · 19:00 開騷',th:'ราชมังคลากีฬาสถาน ประตู 1',addr:'286 ถนนรามคำแหง แขวงหัวหมาก เขตบางกะปิ กรุงเทพฯ',q:'Rajamangala National Stadium',mode:'transit',legs:[['note','15:30','由 Ari 出發'],['bts','N5→N9','Ari → Ha Yaek Lat Phrao · 3 站'],['mrt','BL14→BL15','行去 MRT Phahon Yothin，坐 1 站到 Lat Phrao'],['yl','YL01→YL09','轉黃線到 Yaek Lam Sali · 8 站'],['bus','Shuttle','免費 shuttle 去球場']],info:['開騷前 2 小時到，排隊同檢查袋要時間','後備：黃線坐多 2 站到 Hua Mak（YL11），再 Grab 大約 10–15 分鐘','BTS 同 MRT 係兩套系統，轉線要出閘再入閘']},
+ {id:'a6',t:'散場',cat:'home',nm:'散場返酒店',hotel:true,mode:'driving',legs:[['car','Grab','散場後叫車返 Asok']],info:['散場叫 Grab 可能要等 30 分鐘以上','行開一兩條街先叫車，或者喺附近夜市坐陣等人散']}
+ ]},
+{id:'day2',date:'2026-12-04',tab:'12/4 五',title:'12月4日 星期五',sub:'貓展 → 唐人街河邊 → On Nut',
+ pack:['NAAM 1608 訂河邊位','環保袋（貓展買嘢）','現金：按摩同貼士','尿袋'],
+ stops:[
+ {id:'b1',t:'08:30',cat:'food',nm:'Asok 早餐',en:'酒店附近',search:'breakfast near BTS Asok Bangkok',legs:[['walk','','由酒店步行']],info:[]},
+ {id:'b2',t:'10:00',cat:'event',nm:'泰國貓展',en:'Cat Expo Thailand 2026 · QSNCC Hall 6（LG 層）',th:'งาน Cat Expo Thailand 2026 ศูนย์การประชุมแห่งชาติสิริกิติ์ ฮอลล์ 6 ชั้น LG',addr:'60 ถนนรัชดาภิเษก แขวงคลองเตย เขตคลองเตย กรุงเทพฯ',q:'Queen Sirikit National Convention Center',mode:'transit',legs:[['walk','','Asok 行去 MRT Sukhumvit'],['mrt','BL22→BL23','Sukhumvit → QSNCC · 1 站']],info:['展期 4–6 Dec，每日 10:00–20:00','QSNCC 站有地下通道直入會場','同日 Hall 7–8 有 MOC Expo，可能多人']},
+ {id:'b3',t:'14:00',cat:'sight',nm:'Song Wat Road',en:'唐人街河邊老街',th:'ถนนทรงวาด',addr:'ถนนทรงวาด แขวงสัมพันธวงศ์ เขตสัมพันธวงศ์ กรุงเทพฯ',q:'Song Wat Road Bangkok',mode:'transit',legs:[['mrt','BL23→BL29','QSNCC → Wat Mangkon · 6 站'],['walk','','出站步行去 Song Wat Road'],['car','或 Grab','直接叫車']],info:['老舖、咖啡店、壁畫，慢慢行']},
+ {id:'b4',t:'17:15',cat:'food',nm:'NAAM 1608',en:'河畔泰菜晚餐 · 1608 Song Wat Rd',th:'ร้านน้ำ 1608 (Naam 1608)',addr:'1608 ถนนทรงวาด (ซอยข้างวัดปทุมคงคา) แขวงสัมพันธวงศ์ เขตสัมพันธวงศ์ กรุงเทพฯ',q:'NAAM 1608 Bangkok',mode:'walking',phone:'0919361632',phoneT:'091-936-1632',legs:[['walk','','沿 Song Wat Road 行過去']],info:['星期二至日 11:00 開，大約 22:00 收；星期一休息','入口喺窄巷，近 Wat Pathum Khongkha','想坐河邊位最好打電話訂','日落前到，河景最靚']},
+ {id:'b5',t:'19:30',cat:'spa',nm:'Tree 2 Massage',en:'On Nut',th:'ร้านนวด Tree 2 Massage อ่อนนุช',addr:'ย่านอ่อนนุช ใกล้ BTS อ่อนนุช (สุขุมวิท 77) กรุงเทพฯ',q:'Tree 2 Massage On Nut Bangkok',mode:'driving',legs:[['car','Grab','由 Song Wat 叫車']],info:['!網上搵唔到呢間舖嘅資料：出發前撳「地圖」確認搵到啱間','「工具」入面有「大力啲 / 細力啲」泰文句子']},
+ {id:'b6',t:'21:30',cat:'home',nm:'返 Asok 酒店',hotel:true,mode:'transit',legs:[['bts','E9→E4','On Nut → Asok · 5 站']],info:[]}
+ ]}
+];
+const CAT={food:['食','var(--orange)','var(--bn)'],sight:['景點','var(--b2)','var(--wt)'],event:['活動','var(--r2)','var(--wt)'],shop:['購物','var(--p2)','var(--wt)'],spa:['按摩','var(--g2)','var(--wt)'],home:['酒店','var(--ink)','var(--paper)']};
+const LINE={bts:['BTS','var(--g2)','var(--wt)'],mrt:['MRT','var(--b2)','var(--wt)'],yl:['黃線','var(--yellow)','var(--bn)'],car:['','var(--orange)','var(--bn)'],bus:['','var(--p2)','var(--wt)'],note:['','var(--ink)','var(--paper)']};
+const ML={transit:'公共交通',walking:'步行',driving:'車程'};
+const PHR=[
+ ['唔該去呢個地址','ช่วยไปส่งที่นี่หน่อย','chuay pai song tee nee noi',0],
+ ['請用咪錶','เปิดมิเตอร์ด้วย','poet mi-toe duay',0],
+ ['喺度停得喇','จอดตรงนี้','jot trong nee',0],
+ ['幾多錢？','เท่าไหร่','tao rai',1],
+ ['唔要辣','ไม่เผ็ด','mai phet',0],
+ ['少少辣','เผ็ดนิดหน่อย','phet nit noi',0],
+ ['唔要冰','ไม่ใส่น้ำแข็ง','mai sai nam khaeng',0],
+ ['唔該埋單','เช็คบิลด้วย','check bin duay',0],
+ ['洗手間喺邊？','ห้องน้ำอยู่ที่ไหน','hong nam yoo tee nai',1],
+ ['大力啲','แรงขึ้นอีกหน่อย','raeng khuen eek noi',0],
+ ['細力啲','เบาลงหน่อย','bao long noi',0],
+ ['好痛','เจ็บ','jep',0],
+ ['唔使喇','ไม่เอา','mai ao',0],
+ ['多謝','ขอบคุณ','khop khun',0]
+];
+const EMG=[['1155','旅遊警察','有英文，24 小時','1155'],['1669','救護車','醫療緊急','1669'],['191','報警','一般緊急','191'],['199','火警','','199'],['+852 1868','入境處協助在外香港居民','24 小時，亦有 WhatsApp','+8521868']];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={view:'day1',done:new Set(ls.get('bkk-done',[])),pack:new Set(ls.get('bkk-pack',[])),hotel:ls.get('bkk-hotel',''),rate:ls.get('bkk-rate',0.235),p:ls.get('bkk-p','m')};
+const G='https://www.google.com/maps/';
+const navU=(q,m)=>G+'dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode='+(m||'transit');
+const mapU=q=>G+'search/?api=1&query='+encodeURIComponent(q);
+const hotelQ=()=>S.hotel.trim()?S.hotel.trim()+' Bangkok':'BTS Asok Bangkok';
+const qOf=s=>s.hotel?hotelQ():(s.q||s.search);
+const routeU=d=>{const p=d.stops.filter(s=>!s.search&&!s.hotel).map(s=>encodeURIComponent(qOf(s))),last=p.pop();return G+'dir/?api=1&destination='+last+'&waypoints='+p.slice(0,3).join('%7C')};
+const pt=q=>S.p==='m'?'ครับ':(q?'คะ':'ค่ะ');
+const ptr=()=>S.p==='m'?'khrap':'kha';
+const ext='rel="noopener"';
+let ST=false;
+const allStops=()=>DAYS.flatMap(d=>d.stops);
+
+const chip=l=>{const k=l[0];if(k==='walk')return '<span class="chip walk">步行</span>';const L=LINE[k];return `<span class="chip" style="--c:${L[1]};--on:${L[2]}">${L[0]?L[0]+' ':''}${l[1]}</span>`};
+const legH=l=>`<li>${chip(l)}<span class="lt">${l[2]}</span></li>`;
+const infoH=x=>x[0]==='!'?`<li class="w">${x.slice(1)}</li>`:`<li>${x}</li>`;
+const enOf=s=>s.hotel?(S.hotel.trim()?esc(S.hotel.trim()):'未填酒店名：去「工具」填，會導航得準啲'):(s.en||'');
+
+function actsH(s,big){
+  const on=S.done.has(s.id);let a='';
+  if(s.search){a+=`<a class="btn pri" href="${mapU(s.search)}" ${ext}>睇附近早餐</a>`}
+  else{
+    a+=`<a class="btn pri" ${s.hotel?`data-h="${s.mode}"`:''} href="${navU(qOf(s),s.mode)}" ${ext}>導航 · ${ML[s.mode]}</a>`;
+    if(!s.hotel&&!big)a+=`<a class="btn" href="${mapU(qOf(s))}" ${ext}>地圖</a>`;
+    if(!ST)a+=`<button class="btn" data-act="card" data-id="${s.id}">泰文卡</button>`;
+  }
+  if(ST)return a+(s.phone?`<a class="btn" href="tel:+66${s.phone.slice(1)}">致電 ${s.phoneT}</a>`:'');
+  if(s.phone&&!big)a+=`<a class="btn" href="tel:+66${s.phone.slice(1)}">致電 ${s.phoneT}</a>`;
+  a+=`<button class="btn ok" data-act="done" data-id="${s.id}" aria-pressed="${on}">${on?'已完成':'完成'}</button>`;
+  return a;
+}
+function stopH(s){
+  const c=CAT[s.cat],on=S.done.has(s.id),en=enOf(s);
+  return `<li class="st${on?' done':''}" style="--c:${c[1]};--on:${c[2]}"><div class="tm">${s.t}</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="hd"><h3 class="nm">${s.nm}</h3><span class="tag">${c[0]}</span></div>
+  ${en?`<p class="en">${en}</p>`:''}${s.th?`<p class="thai" lang="th">${s.th}</p>`:''}${ST&&s.addr?`<p class="addr" lang="th">${s.addr}</p>`:''}
+  <ol class="leg">${s.legs.map(legH).join('')}</ol>
+  ${s.info.length?`<ul class="info">${s.info.map(infoH).join('')}</ul>`:''}
+  <div class="acts">${actsH(s)}</div></div></article></li>`;
+}
+function nextH(d){
+  const n=d.stops.find(s=>!S.done.has(s.id)),k=d.stops.filter(s=>S.done.has(s.id)).length;
+  const eq=`<span class="eq" aria-label="完成 ${k} / ${d.stops.length}">${d.stops.map(s=>`<i class="${S.done.has(s.id)?'on':''}"></i>`).join('')}<span>${k}/${d.stops.length}</span></span>`;
+  if(!n)return `<section class="next" style="--c:var(--g2)"><div class="strip"></div><div class="nb"><div class="nh"><span class="lab">今日行程完成</span>${eq}</div><h2 class="nn">辛苦晒，返酒店休息</h2><div class="acts"><a class="btn pri" data-h="transit" href="${navU(hotelQ(),'transit')}" ${ext}>導航返酒店</a><button class="btn" data-act="hcard">酒店泰文卡</button></div></div></section>`;
+  const c=CAT[n.cat];
+  return `<section class="next" style="--c:${c[1]};--on:${c[2]}"><div class="strip"></div><div class="nb"><div class="nh"><span class="lab">下一站</span>${eq}</div>
+  <h2 class="nn"><small>${n.t}</small>${n.nm}</h2>${enOf(n)?`<p class="en">${enOf(n)}</p>`:''}
+  <ol class="leg">${n.legs.map(legH).join('')}</ol><div class="acts">${actsH(n,true)}</div></div></section>`;
+}
+function footH(d){
+  if(ST)return `<section class="box foot"><h2>出門前<small>${d.tab}</small></h2><div class="bx"><ul class="info">${d.pack.map(p=>`<li>${p}</li>`).join('')}</ul><div class="acts"><a class="btn pri" href="${routeU(d)}" ${ext}>全日路線地圖</a></div></div></section>`;
+  return `<section class="box foot"><h2>出門前<small>${d.tab}</small></h2><div class="bx"><ul class="pack">${d.pack.map((p,i)=>{const k=d.id+'-'+i,on=S.pack.has(k);return `<li><button class="pk" data-act="pack" data-k="${k}" aria-pressed="${on}"><i></i>${p}</button></li>`}).join('')}</ul>
+  <div class="acts"><a class="btn pri" href="${routeU(d)}" ${ext}>全日路線地圖</a><button class="btn" data-act="copy" data-d="${d.id}">複製行程去 WhatsApp</button></div></div></section>`;
+}
+function dayH(d){
+  return `<div class="dtitle"><b>${d.title}</b><span>${d.sub}</span></div>${nextH(d)}<p class="hint">時間係建議。撳「完成」，上面會自動跳去下一站；每個導航掣都係由你而家位置出發。</p><ol class="tl">${d.stops.map(stopH).join('')}</ol>${footH(d)}`;
+}
+function toolsH(){
+  return `<div class="dtitle"><b>工具</b><span>全部離線都睇得，導航要上網</span></div><div class="tools">
+  <section class="box" id="hotel"><h2>酒店<small>Asok</small></h2><div class="bx">
+   <label class="fl" for="hotelIn">酒店名（用嚟導航同泰文卡）</label>
+   <input id="hotelIn" type="text" autocomplete="off" placeholder="輸入酒店英文名" value="${esc(S.hotel)}">
+   <p class="sm">未填會導航去 BTS Asok 站。</p>
+   <div class="acts"><a class="btn pri" data-h="transit" href="${navU(hotelQ(),'transit')}" ${ext}>導航 · 公共交通</a><a class="btn" data-h="driving" href="${navU(hotelQ(),'driving')}" ${ext}>導航 · 車程</a><button class="btn" data-act="hcard">酒店泰文卡</button></div>
+  </div></section>
+  <section class="box" id="fx"><h2>匯率<small>THB ⇄ HKD</small></h2><div class="bx">
+   <div class="fx"><label for="fxT">泰銖 THB<input id="fxT" type="number" inputmode="decimal" value="500"></label><label for="fxH">港幣 HKD<input id="fxH" type="number" inputmode="decimal"></label></div>
+   <div class="chips">${[100,300,500,1000,2000].map(v=>`<button class="btn sm" data-act="fx" data-v="${v}">฿${v}</button>`).join('')}</div>
+   <label class="fl" for="fxR">1 THB = ? HKD（2026-12-01 參考價，可以自己改）</label><input id="fxR" type="number" inputmode="decimal" step="0.001" value="${S.rate}">
+   <p class="sm" id="fxN"></p>
+  </div></section>
+  <section class="box wide" id="phr"><h2>泰文句子<span class="pp"><button data-act="p" data-v="m" aria-pressed="${S.p==='m'}">男 ครับ</button><button data-act="p" data-v="f" aria-pressed="${S.p==='f'}">女 ค่ะ</button></span></h2><div class="bx">
+   <ul class="phr">${PHR.map((p,i)=>`<li><button data-act="phr" data-i="${i}"><b>${p[0]}</b><span lang="th">${p[1]}${pt(p[3])}</span><small>${p[2]} ${ptr()}</small></button></li>`).join('')}</ul>
+   <p class="sm">撳一句會全螢幕放大，畀對方睇。</p></div></section>
+  <section class="box" id="sos"><h2>緊急電話</h2><div class="bx"><ul class="sos">${EMG.map(e=>`<li><a href="tel:${e[3]}"><b>${e[0]}</b><span>${e[1]}${e[2]?`<small>${e[2]}</small>`:''}</span></a></li>`).join('')}</ul></div></section>
+  <section class="box" id="live"><h2>演唱會須知<small>3/12</small></h2><div class="bx"><ul class="info" style="--c:var(--r2)">
+   <li>BTS WORLD TOUR ‘ARIRANG’，Rajamangala，19:00 開騷</li><li>開騷前 2 小時到，預時間排隊同檢查袋</li><li>尿袋可以帶入場；透明袋或細袋最穩陣</li><li>帶細銀紙買嘢食同 merch</li><li>散場叫 Grab 可能等 30 分鐘以上：行開一兩條街先叫</li><li class="w">Shuttle 安排以主辦 Live Nation Tero 公布為準</li></ul></div></section>
+  <section class="box wide" id="tr"><h2>交通</h2><div class="bx">
+   <div class="lgd">${chip(['bts','綠線 Sukhumvit'])}${chip(['mrt','藍線'])}${chip(['yl','單軌'])}${chip(['car','Grab'])}</div>
+   <ul class="info" style="--c:var(--g2)"><li>BTS 同 MRT 係兩套系統：Asok（BTS E4）同 Sukhumvit（MRT BL22）相連，但要出閘轉乘</li><li>黃線 Lat Phrao 站同 MRT 藍線 Lat Phrao 站相連</li><li>曼谷時間比香港慢 1 小時</li><li>Grab 上車前對清楚車牌</li></ul>
+   <div class="acts"><a class="btn" href="https://www.google.com/search?q=%E6%9B%BC%E8%B0%B7%E5%A4%A9%E6%B0%A3" ${ext}>曼谷天氣</a>${ST?'':'<button class="btn" data-act="copyall">複製兩日行程</button>'}</div>
+  </div></section>${offH()}</div>`;
+}
+function offH(){
+  return `<section class="box wide" id="off"><h2>離線使用</h2><div class="bx"><ol class="sw"><li>有網時用 Safari（iPhone）或 Chrome（Android）開一次呢頁</li><li>分享 → 加至主畫面</li><li>之後喺主畫面開，冇網都睇到行程、泰文卡、匯率同電話</li><li>導航要上網。出發前喺 Google Maps app 下載曼谷離線地圖，冇網時都可以睇揸車路線</li></ol></div></section>`;
+}
+function staticHTML(){
+  ST=true;
+  const days=DAYS.map(d=>`<div class="dtitle"><b>${d.title}</b><span>${d.sub}</span></div><ol class="tl">${d.stops.map(stopH).join('')}</ol>${footH(d)}`).join('');
+  const fxT=`<section class="box"><h2>匯率<small>1 THB ≈ ${S.rate} HKD</small></h2><div class="bx"><table class="ft">${[100,300,500,1000,2000,5000].map(v=>`<tr><td>฿${v}</td><td>HK$${(v*S.rate).toFixed(0)}</td></tr>`).join('')}</table></div></section>`;
+  const t=toolsH().replace(/<section class="box" id="hotel">[\s\S]*?<\/section>/,'').replace(/<section class="box" id="fx">[\s\S]*?<\/section>/,fxT).replace(/<span class="pp">[\s\S]*?<\/span><\/h2>/,'</h2>').replace(/<p class="sm">撳一句[^<]*<\/p>/,'').replace(/<div class="dtitle"><b>工具<\/b>[\s\S]*?<\/div>/,'<div class="dtitle"><b>工具</b><span>泰文句子 · 匯率 · 緊急電話</span></div>').replace(/<section class="box wide" id="off">[\s\S]*?<\/section>/,'');
+  ST=false;
+  return days+t;
+}
+window.__staticHTML=staticHTML;
+function render(){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===S.view));
+  const d=DAYS.find(x=>x.id===S.view);
+  $('#view').innerHTML=d?dayH(d):toolsH();
+  if(!d)fx('T');
+  syncHotel();
+}
+function syncHotel(){document.querySelectorAll('a[data-h]').forEach(a=>{a.href=navU(hotelQ(),a.dataset.h)})}
+function setView(v,keep){
+  const was=S.view;S.view=v;render();
+  if(location.hash!=='#'+v){try{location.hash=v}catch(e){}}
+  const h=$('.hero').offsetHeight;
+  if(!keep&&was!==v&&window.scrollY>h)window.scrollTo(0,h);
+}
+function fx(src){
+  const T=$('#fxT'),H=$('#fxH'),R=$('#fxR'),N=$('#fxN');if(!T)return;
+  const r=parseFloat(R.value);
+  if(!(r>0)){N.textContent='請輸入正確匯率';return}
+  if(src==='H'){const h=parseFloat(H.value);T.value=isFinite(h)?Math.round(h/r):''}
+  else{const t=parseFloat(T.value);H.value=isFinite(t)?(t*r).toFixed(1):''}
+  N.textContent=`1 HKD ≈ ${(1/r).toFixed(2)} THB · 100 THB ≈ HK$${(100*r).toFixed(1)}`;
+}
+function openOv(o){
+  $('#ovLab').textContent=o.lab||'';$('#ovHint').textContent=o.hint||'';$('#ovBig').textContent=o.big||'';$('#ovSub').textContent=o.sub||'';$('#ovZh').textContent=o.zh||'';$('#ovActs').innerHTML=o.acts||'';
+  $('#ov').hidden=false;document.body.style.overflow='hidden';$('#ovClose').focus();
+}
+function closeOv(){$('#ov').hidden=true;document.body.style.overflow=''}
+function hotelCard(){
+  const h=S.hotel.trim();
+  openOv({lab:'畀司機睇',hint:'ช่วยไปส่งที่โรงแรมนี้หน่อย'+pt(0),big:h||'โรงแรมย่านอโศก',sub:'ย่านอโศก ใกล้ BTS อโศก / MRT สุขุมวิท',zh:'返酒店'+(h?'':'（未填酒店名，可以去「工具」填）'),
+   acts:`<a class="btn pri" href="${navU(hotelQ(),'driving')}" ${ext}>導航返酒店</a><button class="btn" data-act="cp" data-t="${esc((h||'โรงแรมย่านอโศก')+' ย่านอโศก')}">複製</button>`});
+}
+function stopCard(s){
+  if(s.hotel)return hotelCard();
+  openOv({lab:'畀司機睇',hint:'ช่วยไปส่งที่นี่หน่อย'+pt(0),big:s.th,sub:s.addr,zh:s.nm+(s.en&&!s.en.startsWith(s.nm)?' · '+s.en:''),
+   acts:`<a class="btn pri" href="${navU(qOf(s),s.mode)}" ${ext}>導航 · ${ML[s.mode]}</a><button class="btn" data-act="cp" data-t="${esc(s.th+' '+s.addr)}">複製泰文地址</button>`});
+}
+function dayText(d){
+  return `【${d.title}】\n`+d.stops.map(s=>{
+    const legs=s.legs.map(l=>(l[0]==='walk'?'步行':(LINE[l[0]][0]?LINE[l[0]][0]+' ':'')+l[1])+' '+l[2]).join(' → ');
+    const u=s.search?mapU(s.search):navU(qOf(s),s.mode);
+    return `${s.t}  ${s.nm}${s.en&&!s.hotel?'（'+s.en+'）':''}\n   ${legs}\n   ${u}`;
+  }).join('\n');
+}
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+function fallbackCopy(x){const a=document.createElement('textarea');a.value=x;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?'已複製':'複製唔到，請長按文字')}
+function copy(x){try{navigator.clipboard.writeText(x).then(()=>toast('已複製'),()=>fallbackCopy(x))}catch(e){fallbackCopy(x)}}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='tab')setView(b.dataset.v);
+  else if(a==='done'){const id=b.dataset.id;S.done.has(id)?S.done.delete(id):S.done.add(id);ls.set('bkk-done',[...S.done]);render();if(S.done.has(id))toast('完成，下一站已更新')}
+  else if(a==='card'){const s=allStops().find(x=>x.id===b.dataset.id);if(s)stopCard(s)}
+  else if(a==='hcard')hotelCard();
+  else if(a==='phr'){const p=PHR[+b.dataset.i];openOv({lab:'泰文句子',big:p[1]+pt(p[3]),sub:p[2]+' '+ptr(),zh:p[0],acts:`<button class="btn" data-act="cp" data-t="${esc(p[1]+pt(p[3]))}">複製</button>`})}
+  else if(a==='close')closeOv();
+  else if(a==='cp')copy(b.dataset.t);
+  else if(a==='copy'){const d=DAYS.find(x=>x.id===b.dataset.d);if(d)copy(dayText(d))}
+  else if(a==='copyall')copy(DAYS.map(dayText).join('\n\n'));
+  else if(a==='pack'){const k=b.dataset.k;S.pack.has(k)?S.pack.delete(k):S.pack.add(k);ls.set('bkk-pack',[...S.pack]);b.setAttribute('aria-pressed',S.pack.has(k))}
+  else if(a==='fx'){const T=$('#fxT');if(T){T.value=b.dataset.v;fx('T')}}
+  else if(a==='p'){S.p=b.dataset.v;ls.set('bkk-p',S.p);render();const el=document.getElementById('phr');if(el)el.scrollIntoView({block:'start'})}
+  else if(a==='go'){if(S.view!=='tools')setView('tools',true);requestAnimationFrame(()=>{const el=document.getElementById(b.dataset.to);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})})}
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='hotelIn'){S.hotel=e.target.value;ls.set('bkk-hotel',S.hotel);syncHotel()}
+  else if(id==='fxT')fx('T');
+  else if(id==='fxH')fx('H');
+  else if(id==='fxR'){const r=parseFloat(e.target.value);if(r>0){S.rate=r;ls.set('bkk-rate',r)}fx('T')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeOv()});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['day1','day2','tools'].includes(v)&&v!==S.view){S.view=v;render()}});
+
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  const now=Date.now(),b=new Date(now+7*36e5),h=new Date(now+8*36e5);
+  $('#tB').textContent=pad(b.getUTCHours())+':'+pad(b.getUTCMinutes());
+  $('#tH').textContent=pad(h.getUTCHours())+':'+pad(h.getUTCMinutes());
+  const diff=Date.UTC(2026,11,3,12,0)-now,cd=$('#cd');
+  if(diff>0){const d=Math.floor(diff/864e5),hh=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);cd.innerHTML=`BTS 演唱會倒數 <b>${d?d+' 日 ':''}${hh} 小時${d?'':' '+m+' 分'}</b>`}
+  else if(diff>-4*36e5)cd.innerHTML='<b>演唱會進行中</b>';
+  else cd.textContent='';
+  return b;
+}
+{const p=[];for(let i=0;i<48;i++){const a=i*Math.PI/24-Math.PI/2,r=i%2?41:50;p.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}$('#sealP').setAttribute('points',p.join(' '))}
+const bk=tick();setInterval(tick,20000);
+const today=bk.getUTCFullYear()+'-'+pad(bk.getUTCMonth()+1)+'-'+pad(bk.getUTCDate());
+const hv=location.hash.slice(1);
+S.view=['day1','day2','tools'].includes(hv)?hv:(today==='2026-12-04'?'day2':'day1');
+render();
+const offl=()=>{$('#offl').hidden=navigator.onLine!==false};
+window.addEventListener('online',offl);window.addEventListener('offline',offl);offl();
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
