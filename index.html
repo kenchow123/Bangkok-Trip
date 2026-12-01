@@ -1095,8 +1095,8 @@ function toolsH(){
    ${(S.pc==='全部'?PHC.slice(1):[S.pc]).map(c=>`<h3 class="phc">${c}</h3><ul class="phr">${phrIdx(c).map(i=>phrLi(i)).join('')}</ul>`).join('')}
    <p class="sm">撳一句會全螢幕放大，畀對方睇。揀「女」會自動用 ค่ะ，問題句用 คะ。</p></div></section>
 ${drvH()}
-  <section class="box" id="live"><h2>演唱會須知<small>12/3</small></h2><div class="bx"><ul class="info" style="--c:var(--r2)">
-   <li>BTS WORLD TOUR ‘ARIRANG’，Rajamangala，19:00 開騷</li><li>開騷前 2 小時到，預時間排隊同檢查袋</li><li>尿袋可以帶入場；透明袋或細袋最穩陣</li><li>散場坐黃線往 Lat Phrao，再轉藍線往 Lak Song 方向返 Sukhumvit</li><li>藍線 Lat Phrao 往 Lak Song 尾班 23:42，錯過就要 Grab</li><li>散場叫 Grab 可能等 30 分鐘以上：行開一兩條街先叫</li><li class="w">Shuttle 安排以主辦 Live Nation Tero 公布為準</li></ul></div></section>
+${S.skin.startsWith('xmas')?'':`  <section class="box" id="live"><h2>演唱會須知<small>12/3</small></h2><div class="bx"><ul class="info" style="--c:var(--r2)">
+   <li>BTS WORLD TOUR ‘ARIRANG’，Rajamangala，19:00 開騷</li><li>開騷前 2 小時到，預時間排隊同檢查袋</li><li>尿袋可以帶入場；透明袋或細袋最穩陣</li><li>散場坐黃線往 Lat Phrao，再轉藍線往 Lak Song 方向返 Sukhumvit</li><li>藍線 Lat Phrao 往 Lak Song 尾班 23:42，錯過就要 Grab</li><li>散場叫 Grab 可能等 30 分鐘以上：行開一兩條街先叫</li><li class="w">Shuttle 安排以主辦 Live Nation Tero 公布為準</li></ul></div></section>`}
   <section class="box wide" id="tr"><h2>曼谷交通</h2><div class="bx">
    <div class="lgd">${chip(['bts','綠線 Sukhumvit'])}${chip(['mrt','藍線'])}${chip(['yl','單軌'])}${chip(['car','Grab'])}</div>
    <ul class="info" style="--c:var(--g2)"><li>BTS 同 MRT 係兩套系統：Asok（BTS E4）同 Sukhumvit（MRT BL22）相連，但要出閘轉乘</li><li>黃線 Lat Phrao 站同 MRT 藍線 Lat Phrao 站相連</li><li>曼谷時間比香港慢 1 小時</li><li>Grab 上車前對清楚車牌</li></ul>
@@ -1173,7 +1173,7 @@ document.addEventListener('click',e=>{
   else if(a==='gomall'){S.sm='mall';ls.set('bkk-sm','mall');setView('shop',true);requestAnimationFrame(()=>{const el=document.getElementById('m-'+b.dataset.m);if(el)el.scrollIntoView({block:'start'})})}
   else if(a==='sm'){S.sm=b.dataset.v;ls.set('bkk-sm',S.sm);render()}
   else if(a==='pc'){S.pc=b.dataset.v;ls.set('bkk-pc',S.pc);render();const el=document.getElementById('phr');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})}
-  else if(a==='skin'){S.skin=b.dataset.v;ls.set('bkk-skin',S.skin);ls.set('bkk-skin-t',Date.now());if(S.skin.startsWith('xmas'))ls.set('bkk-xmas',S.skin);document.documentElement.dataset.skin=S.skin;render();toast('已轉 '+(SKINS.find(x=>x[0]===S.skin)||['',''])[1])}
+  else if(a==='skin'){S.skin=b.dataset.v;ls.set('bkk-skin',S.skin);ls.set('bkk-skin-t',Date.now());if(S.skin.startsWith('xmas'))ls.set('bkk-xmas',S.skin);document.documentElement.dataset.skin=S.skin;render();tick();toast('已轉 '+(SKINS.find(x=>x[0]===S.skin)||['',''])[1])}
   else if(a==='qty'){const id=b.dataset.id;S.qty[id]=Math.max(1,(S.qty[id]||1)+(+b.dataset.d));ls.set('bkk-qty',S.qty);render()}
   else if(a==='buy'){const id=b.dataset.id;S.bought.has(id)?S.bought.delete(id):S.bought.add(id);ls.set('bkk-bought',[...S.bought]);render();if(S.bought.has(id))toast('已買，剔咗')}
   else if(a==='icard'){const it=ITEMS.find(x=>x.id===b.dataset.id);if(it)openOv({lab:it.browse?'問路':'畀店員睇',img:it.img,hint:(it.browse?'ร้านนี้อยู่ที่ไหน':'มีอันนี้ไหม')+pt(1),big:it.th,sub:it.thv,zh:it.nm+' · '+it.v,acts:`<a class="btn pri" href="${it.url}" ${ext}>${it.ul}</a><button class="btn" data-act="cp" data-t="${esc(it.th+' '+it.thv)}">複製</button>`+(it.cat==='衫'?['有冇細碼啲？','有冇大碼啲？','有冇其他顏色？','可唔可以試？']:it.browse?['幾多錢？','可唔可以碌卡？','唔該畀退稅表（VAT Refund）','唔要膠袋']:['仲有冇貨？','有冇其他顏色？','幾多錢？','可唔可以碌卡？']).map(z=>`<button class="btn" data-act="phr" data-i="${phI(z)}" data-from="${it.id}">${z}</button>`).join('')})}
@@ -1203,13 +1203,13 @@ function tick(){
   const now=Date.now(),b=bkNow(),h=new Date(now+8*36e5);
   $('#tB').textContent=pad(b.getUTCHours())+':'+pad(b.getUTCMinutes());
   $('#tH').textContent=pad(h.getUTCHours())+':'+pad(h.getUTCMinutes());
-  const diff=Date.UTC(2026,11,3,12,0)-now,cd=$('#cd'),iso=isoOf(b),idx=DAYS.findIndex(d=>d.date===iso);
-  if(diff>0){const d=Math.floor(diff/864e5),hh=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);cd.innerHTML=`BTS 演唱會倒數 <b>${d?d+' 日 ':''}${hh} 小時${d?'':' '+m+' 分'}</b>`}
-  else if(diff>-4*36e5)cd.innerHTML='<b>演唱會進行中</b>';
+  const es=effSkin();if(es!==S.skin){S.skin=es;document.documentElement.dataset.skin=es;if(S.view==='tools')render();toast('已轉聖誕主題')}
+  const xm=S.skin.startsWith('xmas'),diff=Date.UTC(2026,11,3,12,0)-now,cd=$('#cd'),iso=isoOf(b),idx=DAYS.findIndex(d=>d.date===iso);
+  if(!xm&&diff>0){const d=Math.floor(diff/864e5),hh=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);cd.innerHTML=`BTS 演唱會倒數 <b>${d?d+' 日 ':''}${hh} 小時${d?'':' '+m+' 分'}</b>`}
+  else if(!xm&&diff>-4*36e5)cd.innerHTML='<b>演唱會進行中</b>';
   else if(idx>=0)cd.innerHTML=`旅程第 <b>${idx+1}</b> 日，仲有 <b>${DAYS.length-idx-1}</b> 日`;
   else cd.textContent='';
-  if(S.skin.startsWith('xmas')){const xd=Math.ceil((Date.UTC(2026,11,24,17,0)-now)/864e5);if(xd>0)cd.innerHTML+=(cd.innerHTML?' · ':'')+`聖誕倒數 <b>${xd}</b> 日`}
-  const es=effSkin();if(es!==S.skin){S.skin=es;document.documentElement.dataset.skin=es;if(S.view==='tools')render();toast('已轉聖誕主題')}
+  if(xm){const xd=Math.ceil((Date.UTC(2026,11,24,17,0)-now)/864e5);if(xd>0)cd.innerHTML+=(cd.innerHTML?' · ':'')+`聖誕倒數 <b>${xd}</b> 日`}
   ltTick();
 }
 {const p=[];for(let i=0;i<48;i++){const a=i*Math.PI/24-Math.PI/2,r=i%2?41:50;p.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}$('#sealP').setAttribute('points',p.join(' '))}
