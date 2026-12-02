@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>泰國七日行程</title>
-<script>try{var g=function(n){try{return JSON.parse(localStorage.getItem(n))}catch(e){return null}},k=g("bkk-skin"),X=Date.UTC(2026,11,3,17,0);if(Date.now()>=X&&(g("bkk-skin-t")||0)<X)k=g("bkk-xmas")||"xmas";var q=(location.search.match(/[?&]skin=(purple|sakura|xmas2?)(?:&|$)/)||[])[1];if(q)k=q;if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
+<script>try{var g=function(n){try{return JSON.parse(localStorage.getItem(n))}catch(e){return null}},SC={"2026-12-03":"purple","2026-12-04":"cat","2026-12-05":"xmas","2026-12-06":"grey","2026-12-07":"xmas2","2026-12-08":"mango","2026-12-09":"xmascat"},n=Date.now(),B=Math.floor((n+36e5)/864e5)*864e5-36e5,d=new Date(n+36e5).toISOString().slice(0,10),k=d<"2026-12-03"?"purple":d>"2026-12-09"?"xmascat":SC[d];if((g("bkk-skin-t")||0)>=B&&g("bkk-skin"))k=g("bkk-skin");var q=(location.search.match(/[?&]skin=(purple|sakura|xmas(?:2|cat)?|cat|grey|mango)(?:&|$)/)||[])[1];if(q)k=q;document.documentElement.dataset.skin=k}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@500&family=Noto+Sans+HK:wght@500;700;900&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
@@ -28,6 +28,43 @@
 :root[data-skin=xmas]{--paper:light-dark(#FBF4E8,#10201A);--paper2:light-dark(#F0E2CB,#1A3027);--ink:light-dark(#163A2B,#F7EEDC);--mut:light-dark(#4D6A5B,#BFD2C4);--rule:light-dark(rgba(22,58,43,.26),rgba(247,238,220,.22));--shadow:light-dark(#163A2B,#000);--red:#C8102E;--r2:#B01030;--pink:#E0607A;--p2:#A8323E;--orange:#D9A441;--yellow:#EBCB6B;--bn:#163A2B;--d1:#C8102E;--d1on:#FFF8EC;--d2:#1E6B47;--d2on:#FFF8EC;--d3:#D9A441;--d3on:#163A2B;--d4:#A50E25;--d4on:#FFF8EC;--d5:#247A4D;--d5on:#FFF8EC;--d6:#EBCB6B;--d6on:#163A2B;--d7:#7A1020;--d7on:#FFF8EC;--t1:#1E6B47;--t2:#C8102E;--t3:#E3B04B;--t4:#FFF8EC;--tk:#6B3E26;--ts:#F2C14E;--artbg:#B01030;--xsb:#FFF8EC;--xsc:#163A2B}
 :root[data-skin=xmas2]{--paper:light-dark(#EEF3F9,#0A1630);--paper2:light-dark(#DAE5F1,#132650);--ink:light-dark(#0F2147,#EEF3F9);--mut:light-dark(#4A5E85,#B5C4DE);--rule:light-dark(rgba(15,33,71,.25),rgba(238,243,249,.22));--shadow:light-dark(#0F2147,#000);--red:#A32035;--r2:#A32035;--pink:#8FB8DE;--p2:#2F5BA8;--orange:#C9A227;--yellow:#E6CF7A;--bn:#0F2147;--d1:#8FB8DE;--d1on:#0F2147;--d2:#5E8FCB;--d2on:#0F2147;--d3:#2F5BA8;--d3on:#FFF8EC;--d4:#1D3F7A;--d4on:#FFF8EC;--d5:#C9A227;--d5on:#0F2147;--d6:#E6CF7A;--d6on:#0F2147;--d7:#A32035;--d7on:#FFF8EC;--t1:#F4F8FD;--t2:#8FB8DE;--t3:#C9A227;--t4:#2F5BA8;--tk:#6B4A2E;--ts:#E6CF7A;--artbg:#0F2147;--xsb:#C9A227;--xsc:#0F2147}
 .xtree,.stamp.xs{display:none}
+:root[data-skin=cat]{--paper:light-dark(#FBF5EC,#1E1712);--paper2:light-dark(#F2E4CF,#2B2119);--ink:light-dark(#4A3426,#F6EBDD);--mut:light-dark(#7B6352,#CDB8A2);--rule:light-dark(rgba(74,52,38,.26),rgba(246,235,221,.22));--shadow:light-dark(#4A3426,#000);--red:#D9822B;--r2:#B8642A;--pink:#E7A3A6;--p2:#B5656B;--orange:#E9A35B;--yellow:#F2CF8A;--bn:#4A3426;--d1:#E9A35B;--d1on:#4A3426;--d2:#7B8BA3;--d2on:#FFF8EC;--d3:#B8642A;--d3on:#FFF8EC;--d4:#9AA7B8;--d4on:#2E3440;--d5:#D9822B;--d5on:#FFF8EC;--d6:#5E6878;--d6on:#FFF8EC;--d7:#C9785A;--d7on:#FFF8EC;--csb:#FFF8EC;--csc:#4A3426}
+:root[data-skin=grey]{--paper:light-dark(#F3F4F7,#14171D);--paper2:light-dark(#E2E6EC,#1F242D);--ink:light-dark(#2E3440,#EEF1F5);--mut:light-dark(#5E6878,#B7C0CC);--rule:light-dark(rgba(46,52,64,.25),rgba(238,241,245,.22));--shadow:light-dark(#2E3440,#000);--red:#C98A1E;--r2:#A8731A;--pink:#C9A0A8;--p2:#8C6A72;--orange:#E3AE52;--yellow:#F0D08A;--bn:#2E3440;--d1:#9AA5B5;--d1on:#2E3440;--d2:#D89A2B;--d2on:#2E3440;--d3:#5E6878;--d3on:#FFF8EC;--d4:#A8731A;--d4on:#FFF8EC;--d5:#7D8798;--d5on:#FFF8EC;--d6:#F0D08A;--d6on:#2E3440;--d7:#3E4656;--d7on:#FFF8EC;--csb:#D89A2B;--csc:#2E3440}
+:root[data-skin=mango]{--paper:light-dark(#FFF6EA,#1F150D);--paper2:light-dark(#FCE4C8,#2E1F13);--ink:light-dark(#4B2E1A,#FCEBD8);--mut:light-dark(#80614A,#D7BEA5);--rule:light-dark(rgba(75,46,26,.26),rgba(252,235,216,.22));--shadow:light-dark(#4B2E1A,#000);--red:#E5702A;--r2:#C85A1E;--pink:#F2A7A0;--p2:#C0605A;--orange:#F29A4A;--yellow:#F7C873;--bn:#4B2E1A;--d1:#F7C873;--d1on:#4B2E1A;--d2:#E5702A;--d2on:#FFF8EC;--d3:#6E9E5A;--d3on:#FFF8EC;--d4:#F29A4A;--d4on:#4B2E1A;--d5:#C85A1E;--d5on:#FFF8EC;--d6:#4F7E43;--d6on:#FFF8EC;--d7:#A8471A;--d7on:#FFF8EC;--csb:#E5702A;--csc:#FFF8EC}
+:root[data-skin=xmascat]{--paper:light-dark(#FFF7EE,#1A120D);--paper2:light-dark(#F7E7D4,#27201A);--ink:light-dark(#3B2418,#FAEEDF);--mut:light-dark(#76584A,#D2BCAA);--rule:light-dark(rgba(59,36,24,.26),rgba(250,238,223,.22));--shadow:light-dark(#3B2418,#000);--red:#C8102E;--r2:#B01030;--pink:#E9A35B;--p2:#2F7A4F;--orange:#E9A35B;--yellow:#EBCB6B;--bn:#3B2418;--d1:#C8102E;--d1on:#FFF8EC;--d2:#E9A35B;--d2on:#3B2418;--d3:#2F7A4F;--d3on:#FFF8EC;--d4:#9AA5B5;--d4on:#3B2418;--d5:#B01030;--d5on:#FFF8EC;--d6:#EBCB6B;--d6on:#3B2418;--d7:#1F4D36;--d7on:#FFF8EC;--t1:#2F7A4F;--t2:#C8102E;--t3:#E9C46A;--t4:#FFF8EC;--tk:#6B3E26;--ts:#F2C14E;--artbg:#1F4D36;--xsb:#C8102E;--xsc:#FFF8EC}
+.cph,.stamp.cs,.xcats{display:none}
+:root[data-skin=cat] .cph-cat,:root[data-skin=grey] .cph-grey,:root[data-skin=mango] .cph-mango{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:root[data-skin=cat] .cph-cat{object-position:50% 50%}
+:root[data-skin=grey] .cph-grey{object-position:50% 75%}
+:root[data-skin=mango] .cph-mango{object-position:50% 45%}
+:root:is([data-skin=cat],[data-skin=grey],[data-skin=mango]) :is(.rib,.seal,.stamp:not(.cs)){display:none}
+:root:is([data-skin=cat],[data-skin=grey],[data-skin=mango]) .art{min-height:190px}
+:root:is([data-skin=cat],[data-skin=grey],[data-skin=mango]) .stamp.cs{display:block;background:var(--csb);color:var(--csc);z-index:1}
+.stamp.cs span{display:none}
+:root[data-skin=cat] .cs-cat,:root[data-skin=grey] .cs-grey,:root[data-skin=mango] .cs-mango{display:block}
+:root[data-skin=xmascat] .xcats{display:flex;position:absolute;left:8px;bottom:6px;height:56%;gap:2px;align-items:flex-end;z-index:1}
+:root[data-skin=xmascat] .stamp.xs{top:12px;bottom:auto}
+:root[data-skin=xmascat] .art{min-height:180px}
+@media(min-width:601px){:root[data-skin=xmascat] .xcats{height:31%}}
+.xc{position:relative;height:100%}
+.xc img{display:block;height:100%;width:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.xc .hat,.pet .hat{position:absolute;pointer-events:none}
+.xc.g .hat{left:34%;top:-24%;width:38%;transform:rotate(4deg)}
+.xc.o{height:92%}
+.xc.o .hat{left:30%;top:-20%;width:44%;transform:rotate(-6deg)}
+.pets{position:fixed;inset:0;pointer-events:none;z-index:31;overflow:hidden}
+.pet{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;will-change:transform}
+.pet.drag{cursor:grabbing}
+.pet .pb{position:relative;transform-origin:50% 100%}
+.pet img{display:block;height:var(--ph);width:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.28));-webkit-user-drag:none;pointer-events:none}
+.pet .hat{display:none}
+:root[data-skin^=xmas] .pet .hat{display:block}
+.bub{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translate(-50%,6px) scale(.6);opacity:0;transition:opacity .18s,transform .18s;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font:800 14px/1 var(--body);padding:5px 8px;border-radius:12px;white-space:nowrap;pointer-events:none}
+.bub.on{opacity:1;transform:translate(-50%,0) scale(1)}
+body:has(#ov:not([hidden])) .pets{display:none}
+@media print{.pets{display:none}}
+.skp small{font:500 12px/1 var(--mono);color:var(--mut)}
+.skp button[aria-pressed=true] small{color:inherit;opacity:.8}
 :root[data-skin^=xmas] .rib,:root[data-skin^=xmas] .seal,:root[data-skin^=xmas] .stamp:not(.xs){display:none}
 :root[data-skin^=xmas] .art{background-color:var(--artbg);background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.3px,transparent 1.9px),radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.75) 1.8px,transparent 2.4px);background-size:26px 31px,17px 19px,53px 47px;background-position:0 0,9px 6px,21px 13px}
 :root[data-skin^=xmas] .xtree{display:block;position:absolute;right:10px;bottom:0;height:94%;aspect-ratio:160/200;width:auto}
@@ -349,6 +386,11 @@ button.dchip{border:0;cursor:pointer;font:500 13px/1 var(--mono)}
       <div class="stamp">BTS ARIRANG<small>3/12 · 19:00 · Rajamangala</small></div>
       <svg class="xtree" viewBox="0 0 160 200"><defs><clipPath id="xtc"><polygon points="80,28 20,178 140,178"/></clipPath></defs><rect x="6" y="188" width="148" height="12" rx="6" fill="#FFFFFF"/><rect x="69" y="176" width="22" height="16" fill="var(--tk)"/><g clip-path="url(#xtc)"><g transform="rotate(-14 80 100)"><rect x="-60" y="8" width="280" height="14" fill="var(--t1)"/><rect x="-60" y="22" width="280" height="14" fill="var(--t2)"/><rect x="-60" y="36" width="280" height="14" fill="var(--t1)"/><rect x="-60" y="50" width="280" height="14" fill="var(--t3)"/><rect x="-60" y="64" width="280" height="14" fill="var(--t1)"/><rect x="-60" y="78" width="280" height="14" fill="var(--t4)"/><rect x="-60" y="92" width="280" height="14" fill="var(--t1)"/><rect x="-60" y="106" width="280" height="14" fill="var(--t2)"/><rect x="-60" y="120" width="280" height="14" fill="var(--t1)"/><rect x="-60" y="134" width="280" height="14" fill="var(--t3)"/><rect x="-60" y="148" width="280" height="14" fill="var(--t1)"/><rect x="-60" y="162" width="280" height="14" fill="var(--t4)"/><rect x="-60" y="176" width="280" height="14" fill="var(--t1)"/></g></g><circle cx="60" cy="128" r="4.6" fill="var(--t4)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="97" cy="100" r="4.6" fill="var(--t3)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="80" cy="154" r="4.6" fill="var(--t3)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="112" cy="146" r="4.6" fill="var(--t4)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="46" cy="162" r="4.6" fill="var(--t2)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="86" cy="70" r="4.6" fill="var(--t4)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="70" cy="96" r="4.6" fill="var(--t2)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="118" cy="168" r="4.6" fill="var(--t3)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><polygon points="80.0,7.0 83.6,17.0 94.3,17.4 85.9,23.9 88.8,34.1 80.0,28.2 71.2,34.1 74.1,23.9 65.7,17.4 76.4,17.0" fill="var(--ts)" stroke="rgba(0,0,0,.25)" stroke-width="1.2" stroke-linejoin="round"/></svg>
       <div class="stamp xs">MERRY XMAS<small>12.04 — 12.09 · 曼谷 · 考艾</small></div>
+      <img class="cph cph-cat" src="img/h_cat.jpg" alt="" loading="lazy" decoding="async">
+      <img class="cph cph-grey" src="img/h_grey.jpg" alt="" loading="lazy" decoding="async">
+      <img class="cph cph-mango" src="img/h_mango.jpg" alt="" loading="lazy" decoding="async">
+      <div class="stamp cs"><span class="cs-cat">MEOW MEOW<small>兩隻貓 · 貓展日</small></span><span class="cs-grey">GREY CAT DAY<small>灰貓主場</small></span><span class="cs-mango">GINGER CAT DAY<small>橙貓主場</small></span></div>
+      <div class="xcats"><span class="xc g"><img src="img/c_g_base.webp" alt="" loading="lazy" decoding="async"><svg class="hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M7 40C11 20 30 5 52 9C50 21 54 31 57 40Z" fill="#C8102E"/><path d="M30 14C40 9 47 8 52 9C49 13 44 15 38 16Z" fill="rgba(0,0,0,.14)"/><rect x="2" y="35" width="59" height="14" rx="7" fill="#FFF"/><circle cx="52" cy="10" r="7.5" fill="#FFF"/></svg></span><span class="xc o"><img src="img/c_o_base.webp" alt="" loading="lazy" decoding="async"><svg class="hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M7 40C11 20 30 5 52 9C50 21 54 31 57 40Z" fill="#C8102E"/><path d="M30 14C40 9 47 8 52 9C49 13 44 15 38 16Z" fill="rgba(0,0,0,.14)"/><rect x="2" y="35" width="59" height="14" rx="7" fill="#FFF"/><circle cx="52" cy="10" r="7.5" fill="#FFF"/></svg></span></div>
     </div>
     <div class="wxs" id="wx" aria-label="七日天氣"></div>
     <p class="wxn" id="wxn"></p>
@@ -688,7 +730,8 @@ button.dchip{border:0;cursor:pointer;font:500 13px/1 var(--mono)}
   </div></article></li></ul>
   <section class="box" id="sphr"><h2>購物泰文<span class="pp"><button data-act="p" data-v="m" aria-pressed="true">男 ครับ</button><button data-act="p" data-v="f" aria-pressed="false">女 ค่ะ</button></span></h2><div class="bx"><ul class="phr"><li><button data-act="phr" data-i="9"><b>有冇呢件？</b><span lang="th">มีอันนี้ไหมครับ</span><small>mee an nee mai khrap</small></button></li><li><button data-act="phr" data-i="10"><b>幾多錢？</b><span lang="th">เท่าไหร่ครับ</span><small>tao rai khrap</small></button></li><li><button data-act="phr" data-i="11"><b>有冇細碼啲？</b><span lang="th">มีไซซ์เล็กกว่านี้ไหมครับ</span><small>mee sai lek kwa nee mai khrap</small></button></li><li><button data-act="phr" data-i="12"><b>有冇大碼啲？</b><span lang="th">มีไซซ์ใหญ่กว่านี้ไหมครับ</span><small>mee sai yai kwa nee mai khrap</small></button></li><li><button data-act="phr" data-i="13"><b>有冇其他顏色？</b><span lang="th">มีสีอื่นไหมครับ</span><small>mee see uen mai khrap</small></button></li><li><button data-act="phr" data-i="14"><b>可唔可以試？</b><span lang="th">ลองได้ไหมครับ</span><small>long dai mai khrap</small></button></li><li><button data-act="phr" data-i="15"><b>試身室喺邊？</b><span lang="th">ห้องลองอยู่ที่ไหนครับ</span><small>hong long yoo tee nai khrap</small></button></li><li><button data-act="phr" data-i="16"><b>仲有冇貨？</b><span lang="th">ยังมีของไหมครับ</span><small>yang mee khong mai khrap</small></button></li><li><button data-act="phr" data-i="17"><b>平啲得唔得？</b><span lang="th">ลดหน่อยได้ไหมครับ</span><small>lot noi dai mai khrap</small></button></li><li><button data-act="phr" data-i="18"><b>可唔可以碌卡？</b><span lang="th">จ่ายบัตรเครดิตได้ไหมครับ</span><small>jai bat credit dai mai khrap</small></button></li><li><button data-act="phr" data-i="19"><b>唔該畀退稅表（VAT Refund）</b><span lang="th">ขอแบบฟอร์มคืนภาษี (VAT Refund) ด้วยครับ</span><small>kho baep form khuen pha-see duay khrap</small></button></li><li><button data-act="phr" data-i="20"><b>可唔可以包禮物？</b><span lang="th">ห่อของขวัญได้ไหมครับ</span><small>ho khong khwan dai mai khrap</small></button></li><li><button data-act="phr" data-i="21"><b>要呢件</b><span lang="th">เอาอันนี้ครับ</span><small>ao an nee khrap</small></button></li><li><button data-act="phr" data-i="22"><b>唔要膠袋</b><span lang="th">ไม่รับถุงครับ</span><small>mai rap tung khrap</small></button></li></ul><p class="sm">撳一句會全螢幕放大，畀店員睇。商場定價舖一般唔講價。退稅要揀有 VAT Refund for Tourists 標誌嘅舖，同一日同一間舖買夠最低消費先有得攞表，最低金額問店員。</p></div></section>
   <section class="box foot"><h2>分享</h2><div class="bx"><div class="acts"><button class="btn pri" data-act="copyshop">複製購物清單去 WhatsApp</button></div></div></section><div class="dtitle"><b>工具</b><span>酒店 · 匯率 · 泰文 · 自駕 · 緊急電話</span></div><div class="tools">
-  <section class="box wide" id="skin"><h2>主題<small>顏色</small></h2><div class="bx"><div class="pp skp"><button data-act="skin" data-v="purple" aria-pressed="true"><i class="sw" style="--a:#E3CCF7;--b:#8E52D4;--c:#4C1D86"></i>BTS 紫</button><button data-act="skin" data-v="sakura" aria-pressed="false"><i class="sw" style="--a:#F1E6CB;--b:#3D9F47;--c:#E5392A"></i>原本米色</button><button data-act="skin" data-v="xmas" aria-pressed="false"><i class="sw" style="--a:#C8102E;--b:#1E6B47;--c:#E3B04B"></i>聖誕紅綠</button><button data-act="skin" data-v="xmas2" aria-pressed="false"><i class="sw" style="--a:#0F2147;--b:#F4F8FD;--c:#C9A227"></i>雪夜藍金</button></div><p class="sm">12/4（睇完 BTS 翌日）00:00 起會自動轉聖誕主題，預設「聖誕紅綠」；如果你之前揀咗「雪夜藍金」，就用雪夜藍金。轉咗之後你再揀其他主題，會跟你揀。而家撳可以預覽。交通線顏色（BTS 綠、MRT 藍、黃線）所有主題都保留。</p></div></section>
+  <section class="box wide" id="skin"><h2>主題<small>顏色</small></h2><div class="bx"><div class="pp skp"><button data-act="skin" data-v="purple" aria-pressed="true"><i class="sw" style="--a:#E3CCF7;--b:#8E52D4;--c:#4C1D86"></i>BTS 紫<small>12/3</small></button><button data-act="skin" data-v="cat" aria-pressed="false"><i class="sw" style="--a:#F6E7D2;--b:#D98A3D;--c:#7B8BA3"></i>兩隻貓<small>12/4</small></button><button data-act="skin" data-v="xmas" aria-pressed="false"><i class="sw" style="--a:#C8102E;--b:#1E6B47;--c:#E3B04B"></i>聖誕紅綠<small>12/5</small></button><button data-act="skin" data-v="grey" aria-pressed="false"><i class="sw" style="--a:#E2E6EC;--b:#5E6878;--c:#D89A2B"></i>灰貓<small>12/6</small></button><button data-act="skin" data-v="xmas2" aria-pressed="false"><i class="sw" style="--a:#0F2147;--b:#F4F8FD;--c:#C9A227"></i>雪夜藍金<small>12/7</small></button><button data-act="skin" data-v="mango" aria-pressed="false"><i class="sw" style="--a:#FCE4C8;--b:#E5702A;--c:#6E9E5A"></i>橙貓<small>12/8</small></button><button data-act="skin" data-v="xmascat" aria-pressed="false"><i class="sw" style="--a:#1F4D36;--b:#C8102E;--c:#E9A35B"></i>聖誕貓<small>12/9</small></button><button data-act="skin" data-v="sakura" aria-pressed="false"><i class="sw" style="--a:#F1E6CB;--b:#3D9F47;--c:#E5392A"></i>原本米色</button></div><p class="sm">每日 06:00（曼谷時間，即香港 07:00）自動轉當日主題：12/3 BTS 紫 → 12/4 兩隻貓（貓展日）→ 12/5 聖誕紅綠 → 12/6 灰貓 → 12/7 雪夜藍金（Midwinter 聖誕樹）→ 12/8 橙貓 → 12/9 聖誕貓。自己撳咗嘅主題會用到下一個 06:00，之後再跟返每日主題。交通線顏色（BTS 綠、MRT 藍、黃線）所有主題都保留。</p></div></section>
+  <section class="box wide" id="petbox"><h2>貓貓<small>兩隻</small></h2><div class="bx"><div class="pp"><button data-act="pets" data-v="1" aria-pressed="true">出嚟玩</button><button data-act="pets" data-v="0" aria-pressed="false">收埋</button></div><p class="sm">兩隻貓會喺下面條快捷列上面行嚟行去、打喊露、瞓覺。撳一下佢會跳起再走開；按住可以拎起佢，拋出去會跌返落嚟。聖誕主題會戴聖誕帽。</p></div></section>
   <section class="box wide" id="hotel"><h2>酒店<small>4 間</small></h2><div class="bx hs"><div class="hr"><p class="hn"><b>Asok 酒店</b><span>12/3–12/4 晚</span></p>
   <label class="fl" for="h-asok">酒店名（英文名最準）</label><input id="h-asok" data-hk="asok" type="text" autocomplete="off" placeholder="輸入酒店名" value=""><p class="sm">未填會導航去 BTS Asok 站</p>
   <div class="acts"><a class="btn pri" data-h="driving" data-hk="asok" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=driving" rel="noopener">導航</a><button class="btn" data-act="hcard" data-hk="asok">泰文卡</button></div></div><div class="hr"><p class="hn"><b>大城酒店</b><span>12/5 晚</span></p>
@@ -957,10 +1000,14 @@ const ITEMS=[
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const XS=Date.UTC(2026,11,3,17,0);
-const skinQ=()=>(location.search.match(/[?&]skin=(purple|sakura|xmas2?)(?:&|$)/)||[])[1];
-const effSkin=()=>skinQ()||(Date.now()>=XS&&ls.get('bkk-skin-t',0)<XS?ls.get('bkk-xmas','xmas'):ls.get('bkk-skin','purple'));
-const SKINS=[['purple','BTS 紫',['#E3CCF7','#8E52D4','#4C1D86']],['sakura','原本米色',['#F1E6CB','#3D9F47','#E5392A']],['xmas','聖誕紅綠',['#C8102E','#1E6B47','#E3B04B']],['xmas2','雪夜藍金',['#0F2147','#F4F8FD','#C9A227']]];
+const SCH={'2026-12-03':'purple','2026-12-04':'cat','2026-12-05':'xmas','2026-12-06':'grey','2026-12-07':'xmas2','2026-12-08':'mango','2026-12-09':'xmascat'};
+const swB=n=>Math.floor((n+36e5)/864e5)*864e5-36e5;
+const schedSkin=n=>{const d=new Date(n+36e5).toISOString().slice(0,10);return d<'2026-12-03'?'purple':d>'2026-12-09'?'xmascat':SCH[d]};
+const skinQ=()=>(location.search.match(/[?&]skin=(purple|sakura|xmas(?:2|cat)?|cat|grey|mango)(?:&|$)/)||[])[1];
+const isX=k=>k.startsWith('xmas'),isB=k=>k==='purple'||k==='sakura';
+const effSkin=()=>{const n=Date.now(),k=ls.get('bkk-skin',null);return skinQ()||(k&&ls.get('bkk-skin-t',0)>=swB(n)?k:schedSkin(n))};
+const SKINS=[['purple','BTS 紫',['#E3CCF7','#8E52D4','#4C1D86'],'12/3'],['cat','兩隻貓',['#F6E7D2','#D98A3D','#7B8BA3'],'12/4'],['xmas','聖誕紅綠',['#C8102E','#1E6B47','#E3B04B'],'12/5'],['grey','灰貓',['#E2E6EC','#5E6878','#D89A2B'],'12/6'],['xmas2','雪夜藍金',['#0F2147','#F4F8FD','#C9A227'],'12/7'],['mango','橙貓',['#FCE4C8','#E5702A','#6E9E5A'],'12/8'],['xmascat','聖誕貓',['#1F4D36','#C8102E','#E9A35B'],'12/9'],['sakura','原本米色',['#F1E6CB','#3D9F47','#E5392A'],'']];
+const skinNm=k=>(SKINS.find(x=>x[0]===k)||['',k])[1];
 const S={ptr:{},ni:null,view:'day1',done:new Set(ls.get('bkk-done',[])),pack:new Set(ls.get('bkk-pack',[])),hotels:ls.get('bkk-hotels',{asok:ls.get('bkk-hotel',''),ayt:''}),rate:ls.get('bkk-rate',0.235),p:ls.get('bkk-p','m'),skin:effSkin(),bought:new Set(ls.get('bkk-bought',[])),qty:ls.get('bkk-qty',{}),sm:ls.get('bkk-sm','item'),pc:ls.get('bkk-pc','全部'),car:ls.get('bkk-car',{})};
 let W=ls.get('bkk-wx',null);
 const G='https://www.google.com/maps/';
@@ -1247,7 +1294,8 @@ function drvH(){
 }
 function toolsH(){
   return `<div class="dtitle"><b>工具</b><span>酒店 · 匯率 · 泰文 · 自駕 · 緊急電話</span></div><div class="tools">
-  <section class="box wide" id="skin"><h2>主題<small>顏色</small></h2><div class="bx"><div class="pp skp">${SKINS.map(x=>`<button data-act="skin" data-v="${x[0]}" aria-pressed="${S.skin===x[0]}"><i class="sw" style="--a:${x[2][0]};--b:${x[2][1]};--c:${x[2][2]}"></i>${x[1]}</button>`).join('')}</div><p class="sm">12/4（睇完 BTS 翌日）00:00 起會自動轉聖誕主題，預設「聖誕紅綠」；如果你之前揀咗「雪夜藍金」，就用雪夜藍金。轉咗之後你再揀其他主題，會跟你揀。而家撳可以預覽。交通線顏色（BTS 綠、MRT 藍、黃線）所有主題都保留。</p></div></section>
+  <section class="box wide" id="skin"><h2>主題<small>顏色</small></h2><div class="bx"><div class="pp skp">${SKINS.map(x=>`<button data-act="skin" data-v="${x[0]}" aria-pressed="${S.skin===x[0]}"><i class="sw" style="--a:${x[2][0]};--b:${x[2][1]};--c:${x[2][2]}"></i>${x[1]}${x[3]?`<small>${x[3]}</small>`:''}</button>`).join('')}</div><p class="sm">每日 06:00（曼谷時間，即香港 07:00）自動轉當日主題：12/3 BTS 紫 → 12/4 兩隻貓（貓展日）→ 12/5 聖誕紅綠 → 12/6 灰貓 → 12/7 雪夜藍金（Midwinter 聖誕樹）→ 12/8 橙貓 → 12/9 聖誕貓。自己撳咗嘅主題會用到下一個 06:00，之後再跟返每日主題。交通線顏色（BTS 綠、MRT 藍、黃線）所有主題都保留。</p></div></section>
+  <section class="box wide" id="petbox"><h2>貓貓<small>兩隻</small></h2><div class="bx"><div class="pp"><button data-act="pets" data-v="1" aria-pressed="${PT.on}">出嚟玩</button><button data-act="pets" data-v="0" aria-pressed="${!PT.on}">收埋</button></div><p class="sm">兩隻貓會喺下面條快捷列上面行嚟行去、打喊露、瞓覺。撳一下佢會跳起再走開；按住可以拎起佢，拋出去會跌返落嚟。聖誕主題會戴聖誕帽。</p></div></section>
   <section class="box wide" id="hotel"><h2>酒店<small>4 間</small></h2><div class="bx hs">${['asok','ayt','muthi','qld'].map(hotelRow).join('')}</div></section>
   <section class="box" id="fx"><h2>匯率<small>THB ⇄ HKD</small></h2><div class="bx">
    <div class="fx"><label for="fxT">泰銖 THB<input id="fxT" type="number" inputmode="decimal" value="500"></label><label for="fxH">港幣 HKD<input id="fxH" type="number" inputmode="decimal"></label></div>
@@ -1261,7 +1309,7 @@ function toolsH(){
    ${(S.pc==='全部'?PHC.slice(1):[S.pc]).map(c=>`<h3 class="phc">${c}</h3><ul class="phr">${phrIdx(c).map(i=>phrLi(i)).join('')}</ul>`).join('')}
    <p class="sm">撳一句會全螢幕放大，畀對方睇。揀「女」會自動用 ค่ะ，問題句用 คะ。</p></div></section>
 ${drvH()}
-${S.skin.startsWith('xmas')?'':`  <section class="box" id="live"><h2>演唱會須知<small>12/3</small></h2><div class="bx"><ul class="info" style="--c:var(--r2)">
+${!isB(S.skin)?'':`  <section class="box" id="live"><h2>演唱會須知<small>12/3</small></h2><div class="bx"><ul class="info" style="--c:var(--r2)">
    <li>BTS WORLD TOUR ‘ARIRANG’，Rajamangala，19:00 開騷</li><li>開騷前 2 小時到，預時間排隊同檢查袋</li><li>尿袋可以帶入場；透明袋或細袋最穩陣</li><li>散場坐黃線往 Lat Phrao，再轉藍線往 Lak Song 方向返 Sukhumvit</li><li>藍線 Lat Phrao 往 Lak Song 尾班 23:42，錯過就要 Grab</li><li>散場叫 Grab 可能等 30 分鐘以上：行開一兩條街先叫</li><li class="w">Shuttle 安排以主辦 Live Nation Tero 公布為準</li></ul></div></section>`}
   <section class="box wide" id="tr"><h2>曼谷交通</h2><div class="bx">
    <div class="lgd">${chip(['bts','綠線 Sukhumvit'])}${chip(['mrt','藍線'])}${chip(['yl','單軌'])}${chip(['car','Grab'])}</div>
@@ -1344,7 +1392,8 @@ document.addEventListener('click',e=>{
   else if(a==='gomall'){S.sm='mall';ls.set('bkk-sm','mall');setView('shop',true);requestAnimationFrame(()=>{const el=document.getElementById('m-'+b.dataset.m);if(el)el.scrollIntoView({block:'start'})})}
   else if(a==='sm'){S.sm=b.dataset.v;ls.set('bkk-sm',S.sm);render()}
   else if(a==='pc'){S.pc=b.dataset.v;ls.set('bkk-pc',S.pc);render();const el=document.getElementById('phr');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'})}
-  else if(a==='skin'){if(skinQ()){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}S.skin=b.dataset.v;ls.set('bkk-skin',S.skin);ls.set('bkk-skin-t',Date.now());if(S.skin.startsWith('xmas'))ls.set('bkk-xmas',S.skin);document.documentElement.dataset.skin=S.skin;render();tick();toast('已轉 '+(SKINS.find(x=>x[0]===S.skin)||['',''])[1])}
+  else if(a==='skin'){if(skinQ()){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}S.skin=b.dataset.v;ls.set('bkk-skin',S.skin);ls.set('bkk-skin-t',Date.now());document.documentElement.dataset.skin=S.skin;render();tick();toast('已轉 '+skinNm(S.skin)+'（用到下一個 06:00）')}
+  else if(a==='pets'){PT.on=b.dataset.v==='1';ls.set('bkk-pets',PT.on);PT.on?petsMount():petsUnmount();render();toast(PT.on?'貓貓出嚟喇':'貓貓收埋咗')}
   else if(a==='qty'){const id=b.dataset.id;S.qty[id]=Math.max(1,(S.qty[id]||1)+(+b.dataset.d));ls.set('bkk-qty',S.qty);render()}
   else if(a==='buy'){const id=b.dataset.id;S.bought.has(id)?S.bought.delete(id):S.bought.add(id);ls.set('bkk-bought',[...S.bought]);render();if(S.bought.has(id))toast('已買，剔咗')}
   else if(a==='icard'){const it=ITEMS.find(x=>x.id===b.dataset.id);if(it)openOv({lab:it.browse?'問路':'畀店員睇',img:it.img,hint:(it.browse?'ร้านนี้อยู่ที่ไหน':'มีอันนี้ไหม')+pt(1),big:it.th,sub:it.thv,zh:it.nm+' · '+it.v,acts:`<a class="btn pri" href="${it.url}" ${ext}>${it.ul}</a><button class="btn" data-act="cp" data-t="${esc(it.th+' '+it.thv)}">複製</button>`+(it.cat==='衫'?['有冇細碼啲？','有冇大碼啲？','有冇其他顏色？','可唔可以試？']:it.browse?['幾多錢？','可唔可以碌卡？','唔該畀退稅表（VAT Refund）','唔要膠袋']:['仲有冇貨？','有冇其他顏色？','幾多錢？','可唔可以碌卡？']).map(z=>`<button class="btn" data-act="phr" data-i="${phI(z)}" data-from="${it.id}">${z}</button>`).join('')})}
@@ -1370,15 +1419,89 @@ document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeOv()});
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS().includes(v)&&v!==S.view){S.view=v;render()}});
 
+const HAT='<svg class="hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M7 40C11 20 30 5 52 9C50 21 54 31 57 40Z" fill="#C8102E"/><path d="M30 14C40 9 47 8 52 9C49 13 44 15 38 16Z" fill="rgba(0,0,0,.14)"/><rect x="2" y="35" width="59" height="14" rx="7" fill="#FFF"/><circle cx="52" cy="10" r="7.5" fill="#FFF"/></svg>';
+const PETS=[
+ {id:'g',sp:{base:['img/c_g_base.webp',[33,-24,38,4]],react:['img/c_g_react.webp',[20,-15,46,-16]],sleep:['img/c_g_sleep.webp',[38,-17,46,12]]},say:['喵','喵～','👀','❓']},
+ {id:'o',sp:{base:['img/c_o_base.webp',[28,-20,46,-4]],react:['img/c_o_react.webp',[28,-17,46,-4]],yawn:['img/c_o_yawn.webp',[30,-17,46,0]],sleep:['img/c_o_sleep.webp',[34,-13,38,0]]},say:['喵！','😾','…','喵嗚']}
+];
+const PT={on:ls.get('bkk-pets',true),L:[],raf:0,t0:0,box:null,rm:!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
+const pvw=()=>document.documentElement.clientWidth;
+function pFloor(){const d=document.querySelector('.dock');return d?d.getBoundingClientRect().top+6:innerHeight}
+function petSay(p,t,ms){const b=p.bub;b.textContent=t;b.classList.add('on');clearTimeout(p.bt);if(ms)p.bt=setTimeout(()=>b.classList.remove('on'),ms)}
+function petImg(p,k){if(p.k===k)return;const sp=p.cfg.sp[k]||p.cfg.sp.base;p.k=k;p.img.src=sp[0];const h=sp[1];p.hat.style.cssText=`left:${h[0]}%;top:${h[1]}%;width:${h[2]}%;transform:rotate(${h[3]}deg)`}
+function petsMount(){
+  if(PT.box||!PT.on)return;
+  PETS.forEach(c=>Object.values(c.sp).forEach(v=>{const i=new Image();i.src=v[0]}));
+  const box=document.createElement('div');box.className='pets';box.setAttribute('aria-hidden','true');document.body.appendChild(box);PT.box=box;
+  const W=pvw(),now=performance.now();
+  PT.L=PETS.map((c,i)=>{const el=document.createElement('div');el.className='pet';el.style.setProperty('--ph',(W<600?58:70)+'px');
+    el.innerHTML=`<div class="pb"><img alt="" draggable="false">${HAT}</div><span class="bub"></span>`;box.appendChild(el);
+    const p={cfg:c,el,pb:el.firstChild,img:el.querySelector('img'),hat:el.querySelector('.hat'),bub:el.querySelector('.bub'),x:W*(i?.74:.24),y:-200,vx:0,vy:0,dir:i?-1:1,mode:PT.rm?'idle':'air',after:'idle',until:now+2000+i*2500,tx:0,ph:0,k:'',css:''};
+    petImg(p,'base');petBind(p);return p});
+  PT.t0=0;PT.raf=requestAnimationFrame(petLoop);
+}
+function petsUnmount(){cancelAnimationFrame(PT.raf);PT.raf=0;if(PT.box){PT.box.remove();PT.box=null}PT.L=[]}
+function petLand(p,t,W){
+  const w=p.img.offsetWidth||60;
+  if(p.after==='run'){p.tx=p.x<W/2?W*.58+Math.random()*Math.max(10,W*.42-w):w/2+4+Math.random()*Math.max(10,W*.42-w);p.mode='run'}
+  else{p.mode='idle';petImg(p,'base');p.until=t+1500+Math.random()*2500}
+}
+function petTap(p){
+  const k=S.skin,L=isX(k)?['🎄','喵～','🎅','❤️']:k==='purple'?['💜','喵～','💜','🎤']:p.cfg.say.concat(['❤️']);
+  petSay(p,L[Math.floor(Math.random()*L.length)],1300);petImg(p,'react');
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  if(PT.rm){p.mode='idle';p.until=performance.now()+1300;return}
+  p.mode='air';p.vy=-560;p.vx=0;p.after='run';
+}
+function petBind(p){
+  const el=p.el;
+  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}p.press={x:e.clientX,y:e.clientY,ox:e.clientX-p.x,oy:e.clientY-p.y,lx:e.clientX,lt:performance.now()};p.moved=false});
+  el.addEventListener('pointermove',e=>{const pr=p.press;if(!pr)return;
+    if(!p.moved&&Math.hypot(e.clientX-pr.x,e.clientY-pr.y)>8){p.moved=true;p.mode='drag';el.classList.add('drag');petImg(p,'react');petSay(p,'喵！？')}
+    if(p.moved){const n=performance.now(),dt=Math.max(8,n-pr.lt);p.vx=(e.clientX-pr.lx)/dt*1000;pr.lx=e.clientX;pr.lt=n;p.x=e.clientX-pr.ox;p.y=Math.min(e.clientY-pr.oy,pFloor()-(p.img.offsetHeight||58))}});
+  const up=()=>{if(!p.press)return;p.press=null;el.classList.remove('drag');
+    if(!p.moved)petTap(p);else{p.mode='air';p.vy=0;p.vx=Math.max(-700,Math.min(700,p.vx||0));p.after='idle';petSay(p,'喵～',1000)}};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+}
+function petLoop(t){
+  PT.raf=requestAnimationFrame(petLoop);
+  if(document.hidden){PT.t0=t;return}
+  const dt=Math.min(.05,PT.t0?(t-PT.t0)/1000:0);PT.t0=t;
+  const W=pvw(),F=pFloor();
+  for(const p of PT.L){
+    const w=p.img.offsetWidth||60,h=p.img.offsetHeight||58,fy=F-h,minX=w/2+4,maxX=W-w/2-4;
+    let bob=0,tilt=0;
+    if(p.mode==='drag'){tilt=Math.max(-14,Math.min(14,p.vx/60))}
+    else if(p.mode==='air'){p.vy+=1900*dt;p.y+=p.vy*dt;p.x+=p.vx*dt;tilt=p.vx/80;
+      if(p.x<minX||p.x>maxX)p.vx=-p.vx*.5;
+      if(p.y>=fy){p.y=fy;if(p.vy>500&&!p.bn){p.vy=-p.vy*.32;p.vx*=.5;p.bn=1}else{p.vy=0;p.vx=0;p.bn=0;petLand(p,t,W)}}}
+    else{p.y=fy;
+      if(p.mode==='walk'||p.mode==='run'){const r=p.mode==='run',sp=r?250:48,d=p.tx-p.x,st=sp*dt;p.dir=d<0?-1:1;
+        if(Math.abs(d)<=st){p.x=p.tx;p.mode='idle';petImg(p,'base');p.until=t+2500+Math.random()*5000}else p.x+=Math.sign(d)*st;
+        p.ph+=dt*(r?24:11);bob=-Math.abs(Math.sin(p.ph))*(r?8:4);tilt=Math.sin(p.ph)*(r?8:4)}
+      else if(t>p.until){
+        if(p.mode==='yawn'){p.mode='sleep';petImg(p,'sleep');petSay(p,'Zzz');p.until=t+7000+Math.random()*8000}
+        else if(p.mode==='sleep'){p.mode='idle';petImg(p,'base');p.bub.classList.remove('on');p.until=t+1500+Math.random()*3000}
+        else if(PT.rm)p.until=t+1e9;
+        else{const r=Math.random();
+          if(r<.6){p.tx=minX+Math.random()*(maxX-minX);p.mode='walk'}
+          else if(r<.8){if(p.cfg.sp.yawn){p.mode='yawn';petImg(p,'yawn');p.until=t+1500}else{p.mode='sleep';petImg(p,'sleep');petSay(p,'Zzz');p.until=t+7000+Math.random()*8000}}
+          else p.until=t+2000+Math.random()*4000}}}
+    if(p.mode!=='drag')p.x=Math.max(minX,Math.min(maxX,p.x));
+    const css=`translate3d(${(p.x-w/2).toFixed(1)}px,${(p.y+bob).toFixed(1)}px,0)|scaleX(${p.dir<0?-1:1}) rotate(${tilt.toFixed(1)}deg)`;
+    if(css!==p.css){p.css=css;const c=css.split('|');p.el.style.transform=c[0];p.pb.style.transform=c[1]}
+  }
+}
+
 function tick(){
   const now=Date.now(),b=bkNow(),h=new Date(now+8*36e5);
   $('#tB').textContent=pad(b.getUTCHours())+':'+pad(b.getUTCMinutes());
   $('#tH').textContent=pad(h.getUTCHours())+':'+pad(h.getUTCMinutes());
-  const es=effSkin();if(es!==S.skin){S.skin=es;document.documentElement.dataset.skin=es;if(S.view==='tools')render();toast('已轉聖誕主題')}
-  const xm=S.skin.startsWith('xmas'),diff=Date.UTC(2026,11,3,12,0)-now,cd=$('#cd'),iso=isoOf(b),idx=DAYS.findIndex(d=>d.date===iso);
-  if(!xm&&diff>0){const d=Math.floor(diff/864e5),hh=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);cd.innerHTML=`BTS 演唱會倒數 <b>${d?d+' 日 ':''}${hh} 小時${d?'':' '+m+' 分'}</b>`}
-  else if(!xm&&diff>-4*36e5)cd.innerHTML='<b>演唱會進行中</b>';
-  else if(idx>=0)cd.innerHTML=`旅程第 <b>${idx+1}</b> 日，仲有 <b>${DAYS.length-idx-1}</b> 日`;
+  const es=effSkin();if(es!==S.skin){S.skin=es;document.documentElement.dataset.skin=es;if(S.view==='tools')render();toast('今日主題：'+skinNm(es))}
+  const xm=isX(S.skin),bt=isB(S.skin),diff=Date.UTC(2026,11,3,12,0)-now,cd=$('#cd'),iso=isoOf(b),idx=DAYS.findIndex(d=>d.date===iso);
+  if(bt&&diff>0){const d=Math.floor(diff/864e5),hh=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);cd.innerHTML=`BTS 演唱會倒數 <b>${d?d+' 日 ':''}${hh} 小時${d?'':' '+m+' 分'}</b>`}
+  else if(bt&&diff>-4*36e5)cd.innerHTML='<b>演唱會進行中</b>';
+  else if(idx>=0)cd.innerHTML=idx===DAYS.length-1?`旅程第 <b>${idx+1}</b> 日 · 最後一日`:`旅程第 <b>${idx+1}</b> 日，仲有 <b>${DAYS.length-idx-1}</b> 日`;
   else cd.textContent='';
   if(xm){const xd=Math.ceil((Date.UTC(2026,11,24,17,0)-now)/864e5);if(xd>0)cd.innerHTML+=(cd.innerHTML?' · ':'')+`聖誕倒數 <b>${xd}</b> 日`}
   const dv=dayOf(S.view);if(dv&&S.ptr[dv.id]==null){const n2=nowIdx(dv);if(S.ni!==null&&n2!==S.ni)render();S.ni=n2}
@@ -1391,6 +1514,7 @@ const hv=location.hash.slice(1),td=todayDay();
 S.view=VIEWS().includes(hv)?hv:(td?td.id:'day1');
 render();
 loadWx();
+petsMount();
 }
 </script>
 </body>
