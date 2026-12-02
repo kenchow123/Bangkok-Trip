@@ -66,8 +66,17 @@
 .mpk{position:absolute;right:0;top:0;z-index:3;pointer-events:auto;cursor:pointer;transform:translateX(115%);transition:transform .5s cubic-bezier(.3,1.3,.5,1);-webkit-tap-highlight-color:transparent}
 .mpk.on{transform:translateX(0)}
 .mpk img{display:block;height:var(--mh);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));pointer-events:none}
+.amb{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;top:0;left:var(--x);opacity:var(--o);font-style:normal;line-height:1;will-change:transform;animation:ambf var(--d) linear var(--dl) infinite}
+.amb i.up{animation-name:ambu}
+.amb .sn{width:var(--z);height:var(--z);border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(60,90,135,.7),0 0 1px rgba(60,90,135,.9)}
+.amb .lb{width:18px;height:18px;border-radius:50%;color:#fff;font:700 9px/18px system-ui,sans-serif;text-align:center;box-shadow:inset -2px -3px 4px rgba(0,0,0,.25),inset 2px 2px 3px rgba(255,255,255,.45)}
+.amb .em{font-size:var(--fs)}
+@keyframes ambf{from{transform:translate3d(0,-6vh,0) rotate(0deg)}to{transform:translate3d(var(--dx),106vh,0) rotate(var(--r))}}
+@keyframes ambu{from{transform:translate3d(0,106vh,0) rotate(0deg)}to{transform:translate3d(var(--dx),-6vh,0) rotate(var(--r))}}
 .hrain{position:absolute;left:0;top:0;font-size:26px;line-height:1;pointer-events:none;will-change:transform}
 .fbw .fstick{display:block;height:44px;width:auto;filter:drop-shadow(0 0 6px rgba(181,123,232,.9))}
+.ovimg .bko{width:100%;max-height:52vh;overflow:auto}.ovimg .bko img{width:100%;height:auto;max-width:none;border:0;background:none}
 .ovimg .drawc{display:flex;justify-content:center;width:100%}.ovimg .drawc img{height:min(46vh,300px);width:auto;max-width:100%;background:none;border:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 .bub{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translate(-50%,6px) scale(.6);opacity:0;transition:opacity .18s,transform .18s;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font:800 14px/1 var(--body);padding:5px 8px;border-radius:12px;white-space:nowrap;pointer-events:none}
 .bub.on{opacity:1;transform:translate(-50%,0) scale(1)}
@@ -439,11 +448,11 @@ button.dchip{border:0;cursor:pointer;font:500 13px/1 var(--mono)}
 
 <nav class="tabs" aria-label="揀日子"><div class="wrap" role="tablist" id="tabs"><button class="tab" role="tab" data-act="tab" data-v="day1" style="--c:var(--d1);--on:var(--d1on)" aria-selected="false"><b>12/3 四</b><small>曼谷</small></button><button class="tab" role="tab" data-act="tab" data-v="day2" style="--c:var(--d2);--on:var(--d2on)" aria-selected="false"><b>12/4 五</b><small>曼谷</small></button><button class="tab" role="tab" data-act="tab" data-v="day3" style="--c:var(--d3);--on:var(--d3on)" aria-selected="false"><b>12/5 六</b><small>曼谷→大城</small></button><button class="tab" role="tab" data-act="tab" data-v="day4" style="--c:var(--d4);--on:var(--d4on)" aria-selected="false"><b>12/6 日</b><small>大城→考艾</small></button><button class="tab" role="tab" data-act="tab" data-v="day5" style="--c:var(--d5);--on:var(--d5on)" aria-selected="false"><b>12/7 一</b><small>考艾</small></button><button class="tab" role="tab" data-act="tab" data-v="day6" style="--c:var(--d6);--on:var(--d6on)" aria-selected="false"><b>12/8 二</b><small>考艾→那空那育</small></button><button class="tab" role="tab" data-act="tab" data-v="day7" style="--c:var(--d7);--on:var(--d7on)" aria-selected="false"><b>12/9 三</b><small>考艾→曼谷</small></button><button class="tab" role="tab" data-act="tab" data-v="shop" style="--c:var(--p2);--on:var(--wt)" aria-selected="false"><b>購物</b><small>12 樣</small></button><button class="tab" role="tab" data-act="tab" data-v="tools" style="--c:var(--ink);--on:var(--paper)" aria-selected="false"><b>工具</b><small>酒店 · 匯率</small></button></div></nav>
 
-<main class="wrap" id="view"><p class="hint nojs"><b>如果「‹ ›」「泰文卡」啲掣撳唔郁，請用 Chrome 或 Safari 打開。</b>導航掣照樣用得。</p><div class="dtitle"><b>12月3日 星期四</b><span>SEA LIFE · Siam · Rajamangala 演唱會</span></div><div class="dstrip" aria-label="今日會去"><button class="dsi" data-act="jump" data-id="a2" style="--c:var(--b2);--on:var(--wt)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dasyatidae_Urogymnus_polylepis_1.1.jpg?width=250" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><small>10:30</small><b>SEA LIFE</b></button><button class="dsi" data-act="jump" data-id="a3" style="--c:var(--p2);--on:var(--wt)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thailand_Bangkok_SiamParagon_Night.jpg?width=250" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><small>12:00</small><b>Siam</b></button><button class="dsi" data-act="jump" data-id="a4" style="--c:var(--orange);--on:var(--bn)"><span class="de" aria-hidden="true">🍽️</span><small>14:00</small><b>Neua Neua</b></button><button class="dsi" data-act="jump" data-id="a5" style="--c:var(--r2);--on:var(--wt)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rajamangala_Stadium_Panorama.jpg?width=250" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><small>16:45</small><b>BTS 演唱會</b></button></div><div class="dwx" id="dwx"><div class="dwc"><div class="dw"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cl" d="M11 31h18.5a6 6 0 0 0 .4-12A8.5 8.5 0 0 0 13.6 17 7 7 0 0 0 11 31z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"></path></svg><div><b>曼谷</b><span>未有預報，<a href="https://www.google.com/search?q=%E6%9B%BC%E8%B0%B7%20%E5%A4%A9%E6%B0%A3" target="_blank" rel="noopener">睇天氣</a></span></div></div></div></div><section class="next" style="--c:var(--orange);--on:var(--bn)"><div class="strip"></div><div class="nb"><div class="nh"><span class="lab">第一站</span><span class="pv"><button data-act="ptr" data-d="day1" data-v="-1" aria-label="上一站" disabled="">‹</button><span>1/6</span><button data-act="ptr" data-d="day1" data-v="1" aria-label="下一站">›</button></span></div>
+<main class="wrap" id="view"><p class="hint nojs"><b>如果「‹ ›」「泰文卡」啲掣撳唔郁，請用 Chrome 或 Safari 打開。</b>導航掣照樣用得。</p><div class="dtitle"><b>12月3日 星期四</b><span>SEA LIFE · Siam · Rajamangala 演唱會</span></div><div class="dstrip" aria-label="今日會去"><button class="dsi" data-act="jump" data-id="a2" style="--c:var(--b2);--on:var(--wt)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dasyatidae_Urogymnus_polylepis_1.1.jpg?width=250" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><small>10:30</small><b>SEA LIFE</b></button><button class="dsi" data-act="jump" data-id="a3" style="--c:var(--p2);--on:var(--wt)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thailand_Bangkok_SiamParagon_Night.jpg?width=250" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><small>12:00</small><b>Siam</b></button><button class="dsi" data-act="jump" data-id="a4" style="--c:var(--orange);--on:var(--bn)"><span class="de" aria-hidden="true">🍽️</span><small>14:00</small><b>Neua Neua</b></button><button class="dsi" data-act="jump" data-id="a5" style="--c:var(--r2);--on:var(--wt)"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rajamangala_Stadium_Panorama.jpg?width=250" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><small>16:45</small><b>BTS 演唱會</b></button></div><div class="dwx" id="dwx"><div class="dwc"><div class="dw"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cl" d="M11 31h18.5a6 6 0 0 0 .4-12A8.5 8.5 0 0 0 13.6 17 7 7 0 0 0 11 31z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"></path></svg><div><b>曼谷</b><span>未有預報，<a href="https://www.google.com/search?q=%E6%9B%BC%E8%B0%B7%20%E5%A4%A9%E6%B0%A3" target="_blank" rel="noopener">睇天氣</a></span></div></div></div></div><section class="next" style="--c:var(--orange);--on:var(--bn)"><div class="strip"></div><div class="nb"><div class="nh"><span class="lab">而家（按時間估）</span><span class="pv"><button data-act="ptr" data-d="day1" data-v="-1" aria-label="上一站" disabled="">‹</button><span>1/6</span><button data-act="ptr" data-d="day1" data-v="1" aria-label="下一站">›</button></span></div>
   <h2 class="nn"><small>09:30</small>Asok 早餐</h2><p class="en">酒店附近</p>
   <ol class="leg"><li><span class="chip walk">步行</span><span class="lt">由酒店步行</span></li></ol><div class="acts"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=breakfast%20near%20BTS%20Asok%20Bangkok" target="_blank" rel="noopener">睇附近早餐</a></div>
   <button class="nxl" data-act="ptr" data-d="day1" data-v="1"><span>之後</span><b>10:30 SEA LIFE Bangkok</b><i>›</i></button>
-  <div class="near"><span>附近搵</span><a href="https://www.google.com/maps/search/?api=1&amp;query=restaurant" target="_blank" rel="noopener">餐廳</a><a href="https://www.google.com/maps/search/?api=1&amp;query=cafe" target="_blank" rel="noopener">咖啡</a><a href="https://www.google.com/maps/search/?api=1&amp;query=7-Eleven" target="_blank" rel="noopener">7-Eleven</a><a href="https://www.google.com/maps/search/?api=1&amp;query=toilet" target="_blank" rel="noopener">洗手間</a><a href="https://www.google.com/maps/search/?api=1&amp;query=pharmacy" target="_blank" rel="noopener">藥房</a><a href="https://www.google.com/maps/search/?api=1&amp;query=ATM" target="_blank" rel="noopener">ATM</a></div></div></section><p class="hint">唔使跟足行程：上面會按時間估你而家去到邊，撳 ‹ › 前後睇。撳相睇大圖；「點去 · 資料」撳開先見交通同細節。</p><ol class="tl"><li class="st" id="st-a1" style="--c:var(--orange);--on:var(--bn)"><div class="tm">09:30</div><article class="card"><div class="strip"></div><div class="cb">
+  <div class="near"><span>附近搵</span><a href="https://www.google.com/maps/search/?api=1&amp;query=restaurant" target="_blank" rel="noopener">餐廳</a><a href="https://www.google.com/maps/search/?api=1&amp;query=cafe" target="_blank" rel="noopener">咖啡</a><a href="https://www.google.com/maps/search/?api=1&amp;query=7-Eleven" target="_blank" rel="noopener">7-Eleven</a><a href="https://www.google.com/maps/search/?api=1&amp;query=toilet" target="_blank" rel="noopener">洗手間</a><a href="https://www.google.com/maps/search/?api=1&amp;query=pharmacy" target="_blank" rel="noopener">藥房</a><a href="https://www.google.com/maps/search/?api=1&amp;query=ATM" target="_blank" rel="noopener">ATM</a></div></div></section><p class="hint">唔使跟足行程：上面會按時間估你而家去到邊，撳 ‹ › 前後睇。撳相睇大圖；「點去 · 資料」撳開先見交通同細節。</p><ol class="tl"><li class="st now" id="st-a1" style="--c:var(--orange);--on:var(--bn)"><div class="tm">09:30<em>而家</em></div><article class="card"><div class="strip"></div><div class="cb">
   <div class="hd"><h3 class="nm">Asok 早餐</h3><span class="tag">食</span></div>
   <p class="en">酒店附近</p>
   <details class="more"><summary><span class="mc"><span class="chip walk">步行</span></span><span class="ml">點去</span></summary><ol class="leg"><li><span class="chip walk">步行</span><span class="lt">由酒店步行</span></li></ol></details>
@@ -771,8 +780,8 @@ button.dchip{border:0;cursor:pointer;font:500 13px/1 var(--mono)}
   <section class="box" id="sphr"><h2>購物泰文<span class="pp"><button data-act="p" data-v="m" aria-pressed="true">男 ครับ</button><button data-act="p" data-v="f" aria-pressed="false">女 ค่ะ</button></span></h2><div class="bx"><ul class="phr"><li><button data-act="phr" data-i="9"><b>有冇呢件？</b><span lang="th">มีอันนี้ไหมครับ</span><small>mee an nee mai khrap</small></button></li><li><button data-act="phr" data-i="10"><b>幾多錢？</b><span lang="th">เท่าไหร่ครับ</span><small>tao rai khrap</small></button></li><li><button data-act="phr" data-i="11"><b>有冇細碼啲？</b><span lang="th">มีไซซ์เล็กกว่านี้ไหมครับ</span><small>mee sai lek kwa nee mai khrap</small></button></li><li><button data-act="phr" data-i="12"><b>有冇大碼啲？</b><span lang="th">มีไซซ์ใหญ่กว่านี้ไหมครับ</span><small>mee sai yai kwa nee mai khrap</small></button></li><li><button data-act="phr" data-i="13"><b>有冇其他顏色？</b><span lang="th">มีสีอื่นไหมครับ</span><small>mee see uen mai khrap</small></button></li><li><button data-act="phr" data-i="14"><b>可唔可以試？</b><span lang="th">ลองได้ไหมครับ</span><small>long dai mai khrap</small></button></li><li><button data-act="phr" data-i="15"><b>試身室喺邊？</b><span lang="th">ห้องลองอยู่ที่ไหนครับ</span><small>hong long yoo tee nai khrap</small></button></li><li><button data-act="phr" data-i="16"><b>仲有冇貨？</b><span lang="th">ยังมีของไหมครับ</span><small>yang mee khong mai khrap</small></button></li><li><button data-act="phr" data-i="17"><b>平啲得唔得？</b><span lang="th">ลดหน่อยได้ไหมครับ</span><small>lot noi dai mai khrap</small></button></li><li><button data-act="phr" data-i="18"><b>可唔可以碌卡？</b><span lang="th">จ่ายบัตรเครดิตได้ไหมครับ</span><small>jai bat credit dai mai khrap</small></button></li><li><button data-act="phr" data-i="19"><b>唔該畀退稅表（VAT Refund）</b><span lang="th">ขอแบบฟอร์มคืนภาษี (VAT Refund) ด้วยครับ</span><small>kho baep form khuen pha-see duay khrap</small></button></li><li><button data-act="phr" data-i="20"><b>可唔可以包禮物？</b><span lang="th">ห่อของขวัญได้ไหมครับ</span><small>ho khong khwan dai mai khrap</small></button></li><li><button data-act="phr" data-i="21"><b>要呢件</b><span lang="th">เอาอันนี้ครับ</span><small>ao an nee khrap</small></button></li><li><button data-act="phr" data-i="22"><b>唔要膠袋</b><span lang="th">ไม่รับถุงครับ</span><small>mai rap tung khrap</small></button></li></ul><p class="sm">撳一句會全螢幕放大，畀店員睇。商場定價舖一般唔講價。退稅要揀有 VAT Refund for Tourists 標誌嘅舖，同一日同一間舖買夠最低消費先有得攞表，最低金額問店員。</p></div></section>
   <section class="box foot"><h2>分享</h2><div class="bx"><div class="acts"><button class="btn pri" data-act="copyshop">複製購物清單去 WhatsApp</button></div></div></section><div class="dtitle"><b>工具</b><span>酒店 · 匯率 · 泰文 · 自駕 · 緊急電話</span></div><div class="tools">
 
-  <section class="box wide" id="petbox"><h2>貓貓<small>頭頭 · 金金</small></h2><div class="bx"><div class="pp"><button data-act="pets" data-v="1" aria-pressed="true">出嚟玩</button><button data-act="pets" data-v="0" aria-pressed="false">收埋</button></div></div></section>
-<section class="box wide" id="stkbook"><h2>貼紙簿<small>0/7</small></h2><div class="bx"><div class="stkg"><div class="stkc lock"><span aria-hidden="true">🔒</span><b>12/3</b><small>撳貓 0/10</small></div><div class="stkc lock"><span aria-hidden="true">🔒</span><b>12/4</b><small>撳貓 0/10</small></div><div class="stkc lock"><span aria-hidden="true">🔒</span><b>12/5</b><small>撳貓 0/10</small></div><div class="stkc lock"><span aria-hidden="true">🔒</span><b>12/6</b><small>撳貓 0/10</small></div><div class="stkc lock"><span aria-hidden="true">🔒</span><b>12/7</b><small>撳貓 0/10</small></div><div class="stkc lock"><span aria-hidden="true">🔒</span><b>12/8</b><small>撳貓 0/10</small></div><div class="stkc lock"><span aria-hidden="true">🔒</span><b>12/9</b><small>撳貓 0/10</small></div></div><p class="sm">喺嗰日嘅主題撳貓夠 10 下，就解鎖嗰日嘅貼紙；集齊七張有驚喜。</p><div class="acts"><button class="btn" data-act="mc">睇今日早晨卡</button></div></div></section>
+  <section class="box wide" id="petbox"><h2>貓貓<small>頭頭 · 金金</small></h2><div class="bx"><div class="pp"><button data-act="pets" data-v="1" aria-pressed="true">出嚟玩</button><button data-act="pets" data-v="0" aria-pressed="false">收埋</button></div><div class="acts"><button class="btn" data-act="mc">睇今日提示卡</button></div></div></section>
+
   <section class="box wide" id="hotel"><h2>酒店<small>4 間</small></h2><div class="bx hs"><div class="hr"><p class="hn"><b>Asok 酒店</b><span>12/3–12/4 晚</span></p>
   <label class="fl" for="h-asok">酒店名（英文名最準）</label><input id="h-asok" data-hk="asok" type="text" autocomplete="off" placeholder="輸入酒店名" value=""><p class="sm">未填會導航去 BTS Asok 站</p>
   <div class="acts"><a class="btn pri" data-h="driving" data-hk="asok" href="https://www.google.com/maps/dir/?api=1&amp;destination=BTS%20Asok%20Bangkok&amp;travelmode=driving" target="_blank" rel="noopener">導航</a><button class="btn" data-act="hcard" data-hk="asok">泰文卡</button></div></div><div class="hr"><p class="hn"><b>大城酒店</b><span>12/5 晚</span></p>
@@ -804,7 +813,8 @@ button.dchip{border:0;cursor:pointer;font:500 13px/1 var(--mono)}
   <div class="acts"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=gas%20station" target="_blank" rel="noopener">搵最近油站</a><button class="btn" data-act="phr" data-i="26">入滿油 95 泰文</button><button class="btn" data-act="phr" data-i="27">入滿柴油泰文</button></div>
   <h3 class="sh">路上</h3><ul class="info" style="--c:var(--orange)"><li>泰國同香港一樣靠左行車</li><li>帶齊香港車牌、國際車牌（IDP）同護照</li><li>好多路口唔可以右轉，要過咗路口先搵「กลับรถ」掉頭位</li><li>12/5–12/7 長週末，出城同考艾可能塞車</li><li>考艾一帶夜晚路暗，盡量日頭揸</li><li>出事打公路警察 1193</li></ul>
   </div></section>
-
+  <section class="box" id="live"><h2>演唱會須知<small>12/3</small></h2><div class="bx"><ul class="info" style="--c:var(--r2)">
+   <li>BTS WORLD TOUR ‘ARIRANG’，Rajamangala，19:00 開騷</li><li>開騷前 2 小時到，預時間排隊同檢查袋</li><li>尿袋可以帶入場；透明袋或細袋最穩陣</li><li>散場坐黃線往 Lat Phrao，再轉藍線往 Lak Song 方向返 Sukhumvit</li><li>藍線 Lat Phrao 往 Lak Song 尾班 23:42，錯過就要 Grab</li><li>散場叫 Grab 可能等 30 分鐘以上：行開一兩條街先叫</li><li class="w">Shuttle 安排以主辦 Live Nation Tero 公布為準</li></ul></div></section>
   <section class="box wide" id="tr"><h2>曼谷交通</h2><div class="bx">
    <div class="lgd"><span class="chip" style="--c:var(--g2);--on:var(--wt)">BTS 綠線 Sukhumvit</span><span class="chip" style="--c:var(--b2);--on:var(--wt)">MRT 藍線</span><span class="chip" style="--c:var(--yl);--on:#3A2516">黃線 單軌</span><span class="chip" style="--c:var(--orange);--on:var(--bn)">Grab</span></div>
    <ul class="info" style="--c:var(--g2)"><li>BTS 同 MRT 係兩套系統：Asok（BTS E4）同 Sukhumvit（MRT BL22）相連，但要出閘轉乘</li><li>黃線 Lat Phrao 站同 MRT 藍線 Lat Phrao 站相連</li><li>曼谷時間比香港慢 1 小時</li><li>Grab 上車前對清楚車牌</li></ul>
@@ -1337,8 +1347,8 @@ function drvH(){
 function toolsH(){
   return `<div class="dtitle"><b>工具</b><span>酒店 · 匯率 · 泰文 · 自駕 · 緊急電話</span></div><div class="tools">
 
-  <section class="box wide" id="petbox"><h2>貓貓<small>頭頭 · 金金</small></h2><div class="bx"><div class="pp"><button data-act="pets" data-v="1" aria-pressed="${PT.on}">出嚟玩</button><button data-act="pets" data-v="0" aria-pressed="${!PT.on}">收埋</button></div>${S.skin==='purple'?`<h3 class="sh">12/3 BTS 日</h3><ul class="info" style="--c:var(--orange)"><li>撳佢：大叫打氣，或者有人行埋嚟同佢揮手、比心、送花、擊掌、遮遮、自拍</li><li>連撳三下：全部人一齊出嚟，落紫色心心雨</li><li>右邊間中有人探頭出嚟，撳佢會行埋去搵佢</li><li>拖隻貓去佢度放低，佢會攬住隻貓</li><li>左下角螢光棒：撳一下拋出去，兩隻貓搶，搶到嗰隻咬住走</li></ul><div class="acts"><button class="btn" data-act="draw">今晚邊個望住你？</button></div>`:''}${xtra()?`<h3 class="sh">12/4–12/9 每日唔同</h3><ul class="info" style="--c:var(--orange)"><li>左下角玩具：12/4 老鼠公仔（兩隻拔河）、12/5 禮物盒（搶到坐入盒）、12/6 激光筆（追紅點）、12/7 雪球（擲中會暈）、12/8 蝴蝶（跳起捉）、12/9 逗貓棒</li><li>佢同貓：12/4 攬貓、12/5 送禮物、12/6 同頭頭擊掌、12/7 打雪仗、12/8 同金金擊掌、12/9 晚上 6 點後多謝卡</li><li>按住隻貓唔郁：摸頭，佢會瞇眼呼嚕</li><li>撳隻貓兩下：反肚</li><li>間中有隻貓喺右邊探頭，撳佢有獎</li><li>追完間中會打交、爭住入紙箱；夜晚兩隻攬住瞓</li><li>連撳佢三下：一齊跳，落心心</li><li>爸爸媽媽都喺度：爸爸最錫金金（托上膊頭、餵魚仔餅），媽媽最錫頭頭（攬攬）</li><li>撳爸爸：影相（閃一下），或者行去搵金金；揸車日佢會話「我嚟揸車」；下晝會瞌眼瞓</li><li>撳媽媽：提你飲水、防曬、帶遮，購物站叫你買多件；或者行去搵頭頭</li><li>拖金金去爸爸度、頭頭去媽媽度放低，會即刻黐埋一齊</li><li>每日有 12 張當日限定貼紙（合照、搗蛋、瞓覺、食嘢、出遊），撳人、撳貓或者連撳三下會出，佢哋自己都會間中出</li></ul>`:''}</div></section>
-${stkBookH()}
+  <section class="box wide" id="petbox"><h2>貓貓<small>頭頭 · 金金</small></h2><div class="bx"><div class="pp"><button data-act="pets" data-v="1" aria-pressed="${PT.on}">出嚟玩</button><button data-act="pets" data-v="0" aria-pressed="${!PT.on}">收埋</button></div><div class="acts"><button class="btn" data-act="mc">睇今日提示卡</button></div></div></section>
+
   <section class="box wide" id="hotel"><h2>酒店<small>4 間</small></h2><div class="bx hs">${['asok','ayt','muthi','qld'].map(hotelRow).join('')}</div></section>
   <section class="box" id="fx"><h2>匯率<small>THB ⇄ HKD</small></h2><div class="bx">
    <div class="fx"><label for="fxT">泰銖 THB<input id="fxT" type="number" inputmode="decimal" value="500"></label><label for="fxH">港幣 HKD<input id="fxH" type="number" inputmode="decimal"></label></div>
@@ -1438,7 +1448,7 @@ document.addEventListener('click',e=>{
   else if(a==='stk'){const sk=b.dataset.v,x=SKINS.find(q=>q[0]===sk);openOv({lab:(x?x[3]:'')+' 貼紙',imgH:cardH(sk,1),zh:pdayOf(sk).msg,acts:'<button class="btn pri" data-act="close">收埋</button>'})}
   else if(a==='mc')mcShow(true);
   else if(a==='draw'){drawOv()}
-  else if(a==='mcbook'){closeOv();if(S.view!=='tools')setView('tools',true);requestAnimationFrame(()=>{const el=document.getElementById('stkbook');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})})}
+  else if(a==='mcbook'){bookOv()}
   else if(a==='pets'){PT.on=b.dataset.v==='1';ls.set('bkk-pets',PT.on);PT.on?petsMount():petsUnmount();render();toast(PT.on?'貓貓出嚟喇':'貓貓收埋咗')}
   else if(a==='qty'){const id=b.dataset.id;S.qty[id]=Math.max(1,(S.qty[id]||1)+(+b.dataset.d));ls.set('bkk-qty',S.qty);render()}
   else if(a==='buy'){const id=b.dataset.id;S.bought.has(id)?S.bought.delete(id):S.bought.add(id);ls.set('bkk-bought',[...S.bought]);render();if(S.bought.has(id)){toast('已買，剔咗');petsCheer('買到喇！🛍️',['🛍️','✨','❤️'])}}
@@ -1478,16 +1488,16 @@ const SPR={
  g_sit:['img/c2_g_sit.webp',[26,-16,48,0]],g_walk:['img/c2_g_walk.webp',[62,1,30,10]],g_yawn:['img/c2_g_yawn.webp',[27,-15,46,0]],g_tongue:['img/c2_g_tongue.webp',[27,-15,46,0]],g_nap:['img/c2_g_nap.webp',[40,5,26,8]],g_surp:['img/c2_g_surp.webp',[25,-15,50,0]],
  g_wa1:['img/c3_g_wa1.webp',[60,-3,30,10]],g_wa2:['img/c3_g_wa2.webp',[60,-3,30,10]],g_wa3:['img/c3_g_wa3.webp',[60,-3,30,10]],g_wa4:['img/c3_g_wa4.webp',[60,-3,30,10]],
  g_wb1:['img/c3_g_wb1.webp',[62,0,30,10]],g_wb2:['img/c3_g_wb2.webp',[62,0,30,10]],g_wb3:['img/c3_g_wb3.webp',[62,0,30,10]],g_wb4:['img/c3_g_wb4.webp',[62,0,30,10]],
- g_eat:['img/c4_g_eat.webp',[44,16,30,10]],g_stretch:['img/c4_g_stretch.webp',[12,24,36,-14]],g_glow:['img/c4_g_glow.webp',[26,-14,48,0]],g_umb:['img/c4_g_umb.webp',null],g_sun:['img/c4_g_sun.webp',[28,-12,44,0]],
+ g_eat:['img/c4_g_eat.webp',[46,30,30,10]],g_stretch:['img/c4_g_stretch.webp',[11,35,34,-14]],g_glow:['img/c4_g_glow.webp',[26,-14,48,0]],g_umb:['img/c4_g_umb.webp',null],g_sun:['img/c4_g_sun.webp',[28,-12,44,0]],
  o_walk:['img/c2_o_walk.webp',[61,-6,32,10]],o_jump:['img/c2_o_jump.webp',[30,-12,34,-8]],o_surp:['img/c2_o_surp.webp',[24,-15,52,0]],
  o_w1:['img/c4_o_w1.webp',[60,-2,30,10]],o_w2:['img/c4_o_w2.webp',[60,-2,30,10]],o_w3:['img/c4_o_w3.webp',[60,-2,30,10]],o_w4:['img/c4_o_w4.webp',[60,-2,30,10]],
- o_eat:['img/c4_o_eat.webp',[40,14,30,10]],o_stretch:['img/c4_o_stretch.webp',[12,30,36,-12]],o_glow:['img/c4_o_glow.webp',[26,-14,48,0]],o_umb:['img/c4_o_umb.webp',null],o_sun:['img/c4_o_sun.webp',[28,-12,44,0]],
+ o_eat:['img/c4_o_eat.webp',[42,26,30,10]],o_stretch:['img/c4_o_stretch.webp',[14,32,34,-12]],o_glow:['img/c4_o_glow.webp',[26,-14,48,0]],o_umb:['img/c4_o_umb.webp',null],o_sun:['img/c4_o_sun.webp',[28,-12,44,0]],
  g_gm:['img/b_k_g_gm.webp',null],o_gm:['img/b_k_o_gm.webp',null],
  f_w1:['img/b_f_w1.webp',[24,-6,52,8],1.22],f_w2:['img/b_f_w2.webp',[24,-6,52,8],1.22],f_w3:['img/b_f_w3.webp',[22,-6,50,8],1.22],f_w4:['img/b_f_w4.webp',[22,-6,50,8],1.22],
  d_w1:['img/b_p_d_w1.webp',null],d_w2:['img/b_p_d_w2.webp',null],d_w3:['img/b_p_d_w3.webp',null],d_w4:['img/b_p_d_w4.webp',null],d_photo:['img/b_p_d_photo.webp',null,.95],d_doze:['img/b_p_d_doze.webp',null,.9],
  m_w1:['img/b_p_m_w1.webp',null],m_w2:['img/b_p_m_w2.webp',null],m_w3:['img/b_p_m_w3.webp',null],m_w4:['img/b_p_m_w4.webp',null],m_fan:['img/b_p_m_fan.webp',null,.9],m_water:['img/b_p_m_water.webp',null,.9],m_umb:['img/b_p_m_umb.webp',null,.95],
- g_pounce:['img/b_t_g_pounce.webp',null,.95,1],o_pounce:['img/b_t_o_pounce.webp',null,.95,1],g_bat:['img/b_t_g_bat.webp',null,1.05],o_bat:['img/b_t_o_bat.webp',null,1.05],g_roll:['img/b_t_g_roll.webp',null,.85],o_roll:['img/b_t_o_roll.webp',null,.85],g_box:['img/b_t_g_box.webp',null,1.1],o_box:['img/b_t_o_box.webp',null,1.1],
- g_dizzy:['img/b_k_g_dizzy.webp',null,1.1],o_dizzy:['img/b_k_o_dizzy.webp',null,1.1],g_pet:['img/b_k_g_pet.webp',null,1.05],o_pet:['img/b_k_o_pet.webp',null,1.05],g_hi5:['img/b_k_g_hi5.webp',null,1.05],o_hi5:['img/b_k_o_hi5.webp',null,1.05],
+ g_pounce:['img/b_t_g_pounce.webp',[3,-2,30,-14],.95,1],o_pounce:['img/b_t_o_pounce.webp',[7,14,30,-12],.95,1],g_bat:['img/b_t_g_bat.webp',[23,-10,44,4],1.05],o_bat:['img/b_t_o_bat.webp',[20,-12,44,4],1.05],g_roll:['img/b_t_g_roll.webp',null,.85],o_roll:['img/b_t_o_roll.webp',null,.85],g_box:['img/b_t_g_box.webp',[27,-14,46,0],1.1],o_box:['img/b_t_o_box.webp',[27,-14,44,0],1.1],
+ g_dizzy:['img/b_k_g_dizzy.webp',[27,-2,44,0],1.1],o_dizzy:['img/b_k_o_dizzy.webp',[28,-4,44,0],1.1],g_pet:['img/b_k_g_pet.webp',null,1.05],o_pet:['img/b_k_o_pet.webp',null,1.05],g_hi5:['img/b_k_g_hi5.webp',[9,-8,46,-4],1.05],o_hi5:['img/b_k_o_hi5.webp',[10,-8,46,-4],1.05],
  f_glow:['img/b_f_glow.webp',null],f_jump:['img/b_f_jump.webp',[30,-4,42,0],1.12],f_heart:['img/b_f_heart.webp',[22,-10,56,0]],f_sign:['img/b_f_sign.webp',null],f_cry:['img/b_f_cry.webp',null],f_hugg:['img/b_f_hugg.webp',null],f_hugo:['img/b_f_hugo.webp',null],f_tired:['img/b_f_tired.webp',null],
  f_tiger:['img/b_f_tiger.webp',null],f_ham:['img/b_f_ham.webp',null],f_sqr:['img/b_f_sqr.webp',null],f_surp:['img/b_f_surp.webp',[22,-10,56,0]],f_scream:['img/b_f_scream.webp',[24,-10,52,-6]],f_eyes:['img/b_f_eyes.webp',[22,-10,56,0]],f_melt:['img/b_f_melt.webp',null,.8],
  o_happy:['img/c_o_base.webp',[28,-20,46,-4]],o_cross:['img/c_o_react.webp',[28,-17,46,-4]],o_yawn:['img/c_o_yawn.webp',[30,-17,46,0]],o_sleep:['img/c_o_sleep.webp',[34,-13,38,0]]
@@ -1499,14 +1509,15 @@ const era=()=>!!skinQ()||S.skin==='purple'||isoOf(bkNow())>='2026-12-03';
 const DAD={id:'d',nm:'爸爸',hum:1,par:1,sp:{base:'d_w1',walk:'d_w1',walkF:['d_w1','d_w2','d_w3','d_w4'],react:'d_photo',jump:'d_w2',sleep:'d_doze',photo:'d_photo',stretch:'d_w1'}};
 const MOM={id:'m',nm:'媽媽',hum:1,par:1,sp:{base:'m_w1',walk:'m_w1',walkF:['m_w1','m_w2','m_w3','m_w4'],react:'m_fan',jump:'m_w2',sleep:'m_fan',fan:'m_fan',water:'m_water',umb:'m_umb',stretch:'m_w1'}};
 const DAYI={cat:4,xmas:5,grey:6,xmas2:7,mango:8,xmascat:9},ICAP={4:['攬住兩隻 🐱🐱','金金攞冠軍，爸爸幫佢影相 🏅','媽媽幫頭頭按摩 💆','全家戴貓耳 🐾'],5:['頭頭戴聖誕帽 🎅','爸爸揸車，金金坐前座 🚗','媽媽掃貨，頭頭喺袋度 🛍️','Merry Christmas 🎄'],6:['頭頭加冕 👑','爸爸同金金分大頭蝦 🦐','媽媽攬住頭頭皇帝 👑','大城古蹟合照 ✌️'],7:['太陽花田 🌻','金金餵長頸鹿 🦒','媽媽同頭頭圍住條頸巾 🧣','一齊砌雪人 ⛄'],8:['同金金擊掌 ✋','爸爸舉起金金冠軍 🏆','媽媽同頭頭野餐 🧺','一齊行山 🎒'],9:['唔捨得走 🥹','金金坐喼返屋企 🧳','媽媽送禮物畀頭頭 🎁','全家大攬 ❤️']};
-const JW={c:'go',n:{4:'dg',5:'mo',6:'mg',7:'do',8:'mg',9:'do'},r:{4:'fdmgo',5:'go',6:'fdmgo',7:'go',8:'fdmgo',9:'fdmgo'},food:'go',gd:'fd',gm:'fm',dm:'dmgo',gr:'fgo'};
+const JW={c:'go',n:{4:'dg',5:'mo',6:'mg',7:'do',8:'mg',9:'do'},r:{4:'dmgo',5:'go',6:'fdmgo',7:'go',8:'fdmgo',9:'fdmgo'},food:'go',gd:'fd',gm:'fm',dm:'dmgo',gr:'fgo'};
 const JCAP={4:{c:'貓展冠軍 🏅🏅',n:'頭頭偷爸爸頂帽 🧢',r:'泰式按摩好舒服 💆',food:'泰式奶茶 + 蛋糕 🧋',gd:'同爸爸自拍 🤳',gm:'同媽媽揀貓玩具 🧶',dm:'爸爸攬金金，媽媽攬頭頭 🐱',gr:'扮貓！兩隻嚇親 🙀'},
  5:{c:'購物車坐滿 🛒',n:'金金喺媽媽個籃度 🧺',r:'聖誕樹下瞓覺 🎄',food:'船麵 🍜',gd:'爸爸攞到車匙 🔑',gm:'同媽媽買衫 👚',dm:'聖誕帽 + 鹿角 🦌',gr:'拆禮物，兩隻跳咗入去 🎁'},
  6:{c:'泰國小背心 ✨',n:'頭頭偷媽媽隻蝦 🦐',r:'車上瞓晒 😴',food:'大頭蝦！🦐',gd:'古蹟前 ✌️',gm:'同媽媽食大頭蝦 🦐',dm:'一齊坐船 🚣',gr:'我戴皇冠，頭頭妒忌 👑'},
  7:{c:'太陽花皇冠 🌻',n:'金金偷爸爸串燒 🍢',r:'攬住冚被 ❄️',food:'芒果糯米飯 🥭',gd:'同爸爸餵長頸鹿 🦒',gm:'太陽花田影相 📸',dm:'聖誕燈 ✨',gr:'擲雪球！兩隻匿埋 ❄️'},
  8:{c:'見到小鹿 🦌',n:'頭頭坐媽媽背囊 🎒',r:'一齊睇星 ⭐',food:'椰青 🥥',gd:'望遠鏡 🔭',gm:'瀑布玩水 💦',dm:'湖邊野餐 🧺',gr:'我戴皇冠，金金妒忌 👑'},
  9:{c:'喼入面 🧳',n:'金金坐爸爸購物車 🛒',r:'機場瞓晒 💤',food:'芒果乾 🥭',gd:'還車 🔑 拜拜',gm:'最後掃貨 🛍️',dm:'拉喼返屋企 🧳',gr:'登機證，兩隻拜拜 👋'}};
-const DST={};[4,5,6,7,8,9].forEach(n=>{DST[n]=[['f','fgo',0],['d','do',1],['m','mg',2],['all','fdmgo',3]].map(([k,w,i])=>({src:`img/b_i_${n}_${k}.webp`,who:w,cap:ICAP[n][i]})).concat(Object.keys(JW).map(k=>({src:`img/b_j_${n}_${k}.webp`,who:typeof JW[k]==='string'?JW[k]:JW[k][n],cap:JCAP[n][k]})))});
+const IFW={5:'fg',6:'fg',8:'fo'};
+const DST={};[4,5,6,7,8,9].forEach(n=>{DST[n]=[['f',IFW[n]||'fgo',0],['d','do',1],['m','mg',2],['all','fdmgo',3]].map(([k,w,i])=>({src:`img/b_i_${n}_${k}.webp`,who:w,cap:ICAP[n][i]})).concat(Object.keys(JW).map(k=>({src:`img/b_j_${n}_${k}.webp`,who:typeof JW[k]==='string'?JW[k]:JW[k][n],cap:JCAP[n][k]})))});
 const has=(...c)=>s=>c.every(x=>s.who.includes(x));
 const NAMES={d1:'',d2:'',d3:''},parOn=()=>xtra(),parP=id=>PT.L.find(p=>p.cfg.id===id);
 const fanDay=()=>era()&&S.skin!=='sakura',isBts=()=>S.skin==='purple',xtra=()=>era()&&S.skin!=='purple'&&S.skin!=='sakura',fanP=()=>PT.L.find(p=>p.cfg.fan);
@@ -1524,14 +1535,14 @@ const GRP=['g_peace','g_cheer','g_heart','g_point','g_bow','g_faint','g_jump','g
 const CHEER=['金泰亨！🐯','金碩珍！🐹','鄭號錫！🐿️','Borahae 💜','今晚衝呀！','ARMY 集合！💜'];
 const WB=['g_wb1','g_wb2','g_wb3','g_wb4'];
 const PDAY={
- purple:{acc:{g:'bow',o:'bow'},sp:{g:{react:'g_tongue'}},say:{g:['頭頭 💜','💜 ARMY 貓','喵～🎤'],o:['金金 💜','💜 今晚睇騷！','喵！🎤'],f:CHEER},fx:['💜','✨','💜','🎵'],act:'dance',msg:'今日有佢陪兩隻貓 💜 撳佢會打氣、有人同佢互動；連撳三下有驚喜。左下角螢光棒拋出去，兩隻貓會搶。晚上 7 點開騷一齊揮螢光棒 💜'},
+ purple:{acc:{g:'bow',o:'bow'},sp:{g:{react:'g_tongue'}},say:{g:['頭頭 💜','💜 ARMY 貓','喵～🎤'],o:['金金 💜','💜 今晚睇騷！','喵！🎤'],f:CHEER},fx:['💜','✨','💜','🎵'],act:'dance',msg:'今日 BTS 日 💜 撳下佢哋，睇吓有咩事'},
  sakura:{say:{g:['頭頭！','喵～'],o:['金金！','喵！']},fx:['❤️','✨'],msg:''},
- cat:{sp:{g:{base:'g_tongue',walkF:WB},o:{base:'o_surp'}},say:{g:['頭頭喺度！','喵～','👀','貓展見！'],o:['金金喺度！','喵！','😾','買罐罐！']},fx:['🐾','🐟','❤️'],act:'chase',msg:'貓展日！兩隻成日追嚟追去 🐾 佢都喺度，間中會攬貓。左下角老鼠公仔拋出去，兩隻搶到拔河 🐭'},
- xmas:{acc:{g:'santa',o:'santa',f:'santa'},sp:{o:{base:'o_cross'}},say:{g:['Merry Xmas！','頭頭 🎄','喵～'],o:['Ho ho ho！','金金 🎁','喵！']},fx:['🎁','🎄','⭐'],act:'gift',msg:'戴聖誕帽，間中送禮物畀你 🎁 左下角禮物盒撳一下會由天跌落嚟，搶到嗰隻會坐入盒'},
- grey:{acc:{g:'crown'},sp:{g:{react:'g_tongue',walkF:WB}},star:'g',say:{g:['頭獎！🎉','頭頭中咗頭獎！','今日我主場 👑'],o:['金金…','Zzz','唔好嘈 😾']},fx:['🪙','🎉','✨'],msg:'頭頭戴皇冠（頭獎），行得特別多；金金成日瞓 👑 左下角激光筆，兩隻追紅點；頭頭間中同佢擊掌 🔴'},
- xmas2:{acc:{g:'beanie',o:'beanie',f:'beanie'},sp:{g:{base:'g_surp',jump:'g_tongue'}},say:{g:['好凍呀','頭頭 ❄️','捉雪花！'],o:['落雪喇！','金金 ⛄','喵！']},fx:['❄️','✨','❄️'],msg:'戴冷帽，撳佢會落雪 ❄️ 左下角雪球擲隻貓，擲中會暈；佢都會同貓打雪仗'},
- mango:{acc:{o:'crown'},sp:{o:{base:'o_surp'},g:{base:'g_tongue',walkF:WB}},star:'o',say:{o:['金多寶！💰','今日我主場 👑','金金到！'],g:['頭頭…','Zzz','瞓緊覺']},fx:['🪙','💰','✨'],msg:'金金戴皇冠（金多寶），行得特別多；頭頭成日瞓 👑 左下角放蝴蝶，兩隻會跳起捉；金金間中同佢擊掌 🦋'},
- xmascat:{acc:{g:'santa',o:'antler',f:'santa'},say:{g:['頭頭 🎅','Merry Xmas！','最後一日喇'],o:['金金 🦌','Ho ho ho！','唔捨得走']},fx:['🎁','🎄','❤️'],act:'chase',msg:'最後一日：頭頭聖誕帽、金金鹿角，追嚟追去 🎄 左下角逗貓棒；晚上 6 點後有多謝卡'}
+ cat:{sp:{g:{base:'g_tongue',walkF:WB},o:{base:'o_surp'}},say:{g:['頭頭喺度！','喵～','👀','貓展見！'],o:['金金喺度！','喵！','😾','買罐罐！']},fx:['🐾','🐟','❤️'],act:'chase',msg:'貓展日 🐾 左下角有新玩具，試下撳'},
+ xmas:{acc:{g:'santa',o:'santa',f:'santa'},sp:{o:{base:'o_cross'}},say:{g:['Merry Xmas！','頭頭 🎄','喵～'],o:['Ho ho ho！','金金 🎁','喵！']},fx:['🎁','🎄','⭐'],act:'gift',msg:'Merry Xmas 🎄 左下角有份禮物'},
+ grey:{acc:{g:'crown'},sp:{g:{react:'g_tongue',walkF:WB}},star:'g',say:{g:['頭獎！🎉','頭頭中咗頭獎！','今日我主場 👑'],o:['金金…','Zzz','唔好嘈 😾']},fx:['🪙','🎉','✨'],msg:'頭頭主場 👑 左下角有支激光筆'},
+ xmas2:{acc:{g:'beanie',o:'beanie',f:'beanie'},sp:{g:{base:'g_surp',jump:'g_tongue'}},say:{g:['好凍呀','頭頭 ❄️','捉雪花！'],o:['落雪喇！','金金 ⛄','喵！']},fx:['❄️','✨','❄️'],msg:'落雪喇 ❄️ 左下角有雪球'},
+ mango:{acc:{o:'crown'},sp:{o:{base:'o_surp'},g:{base:'g_tongue',walkF:WB}},star:'o',say:{o:['金多寶！💰','今日我主場 👑','金金到！'],g:['頭頭…','Zzz','瞓緊覺']},fx:['🪙','💰','✨'],msg:'金金主場 👑 左下角有隻蝴蝶'},
+ xmascat:{acc:{g:'santa',o:'antler',f:'santa'},say:{g:['頭頭 🎅','Merry Xmas！','最後一日喇'],o:['金金 🦌','Ho ho ho！','唔捨得走']},fx:['🎁','🎄','❤️'],act:'chase',msg:'最後一日 🎄 夜晚有驚喜'}
 };
 const STOPL={a2:[['睇鯊魚！🦈','企鵝呀 🐧','好多魚 🐟'],['🐟','🐠','🦈']],a3:[['買嘢！🛍️','行街 👜'],['🛍️','✨']],a4:[['食飯 🍖'],['🍖','😋']],a5:[['準備入場 💜','ARIRANG！🎤'],['💜','🎵']],
  b2:[['同類好多 🐱','買罐罐！🥫'],['🐾','🐱']],b3:[['飲咖啡 ☕','影相 📸'],['☕','📸']],b4:[['河邊好靚 🌅','食泰菜 🍛'],['🌅','🍛']],b5:[['大力啲 💆','好舒服～'],['💆','✨']],
@@ -1777,6 +1788,7 @@ function pairShow(src,hid,cx,ms,txt,t,after,H){
   du.style.setProperty('--dh',H+'px');img.src=src;du.style.display='block';du.classList.remove('on');
   const place=()=>{const w=img.offsetWidth||H*1.1,x=Math.max(4,Math.min(W-w-4,cx-w/2));du.style.transform=`translate3d(${x.toFixed(0)}px,${(F-H).toFixed(0)}px,0)`};
   place();if(!img.complete)img.onload=place;requestAnimationFrame(()=>du.classList.add('on'));
+  if(isBts()&&PT.mz&&!PT.mz.cat){PT.mpk.classList.remove('on');PT.mz=null;PT.mpkN=t+8000}
   hid.forEach(p=>{if(PT.mz&&PT.mz.cat===p){PT.mpk.classList.remove('on');PT.mz=null;PT.mpkN=t+30000}p.press=null;p.el.classList.remove('drag');clearTimeout(p.lpT);p.vx=0;p.vy=0;p.bn=0;p.hid=1;p.el.style.visibility='hidden';p.bub.classList.remove('on');p.mode='pose';p.until=t+ms+400;p.chase=null;p.seek=0;p.carry=0;p.toF=0});
   PT.dz={until:t+ms,hid,after};clearTimeout(PT.dbt);if(txt){b.textContent=txt;b.classList.add('on')}else b.classList.remove('on');
 }
@@ -1914,18 +1926,19 @@ const sDay=()=>{const x=SKINS.find(q=>q[0]===S.skin);return x&&x[3]||''};
 function stkTap(){const k=sDay();if(!k||skinQ()||SCH[schDate()]!==S.skin)return;const T=ls.get('bkk-tap',{});T[k]=(T[k]||0)+1;ls.set('bkk-tap',T);
   if(T[k]===10){const U=new Set(ls.get('bkk-stk',[]));U.add(k);ls.set('bkk-stk',[...U]);setTimeout(()=>petsCheer('解鎖 '+k+' 貼紙！',['🎉','⭐','✨']),700);toast('🎉 解鎖 '+k+' 貼紙，去「工具 → 貼紙簿」睇');if(U.size===7)setTimeout(stkEgg,2200);if(S.view==='tools')render()}}
 function stkEgg(){petsCheer('集齊七張！🎉',['🎉','💜','🎄','🐱','⭐','❤️']);openOv({lab:'集齊七張 🎉',imgH:`<span class="stkall">${SKINS.filter(x=>x[3]).map(x=>cardH(x[0])).join('')}</span>`,zh:'頭頭同金金多謝你陪佢哋去泰國 🇹🇭',acts:'<button class="btn pri" data-act="close">喵 ❤️</button>'})}
+function bookOv(){const U=new Set(ls.get('bkk-stk',[])),T=ls.get('bkk-tap',{});openOv({lab:'貼紙簿',imgH:`<div class="stkg bko">${SKINS.filter(x=>x[3]).map(x=>U.has(x[3])?`<button class="stkc" data-act="stk" data-v="${x[0]}" aria-label="${x[3]} 貼紙">${cardH(x[0])}</button>`:`<div class="stkc lock"><span aria-hidden="true">🔒</span><b>${x[3]}</b><small>${Math.min(10,T[x[3]]||0)}/10</small></div>`).join('')}</div>`,zh:`集咗 ${U.size}/7 張`,acts:'<button class="btn pri" data-act="close">好</button>'})}
 function stkBookH(){const U=new Set(ls.get('bkk-stk',[])),T=ls.get('bkk-tap',{});
   return `<section class="box wide" id="stkbook"><h2>貼紙簿<small>${U.size}/7</small></h2><div class="bx"><div class="stkg">${SKINS.filter(x=>x[3]).map(x=>U.has(x[3])?`<button class="stkc" data-act="stk" data-v="${x[0]}" aria-label="${x[3]} 貼紙">${cardH(x[0])}</button>`:`<div class="stkc lock"><span aria-hidden="true">🔒</span><b>${x[3]}</b><small>撳貓 ${Math.min(10,T[x[3]]||0)}/10</small></div>`).join('')}</div><p class="sm">喺嗰日嘅主題撳貓夠 10 下，就解鎖嗰日嘅貼紙；集齊七張有驚喜。</p><div class="acts"><button class="btn" data-act="mc">睇今日早晨卡</button></div></div></section>`}
 const schDate=()=>new Date(Date.now()+36e5).toISOString().slice(0,10);
 function mcShow(force){
   const iso=schDate(),d=DAYS.find(x=>x.date===iso);
-  if(!d){if(force)toast('12/3 至 12/9 先有早晨卡');return}
+  if(!d){if(force)toast('12/3 至 12/9 先有今日提示卡');return}
   if(!force&&ls.get('bkk-mc','')===iso)return;
   if(!force&&!$('#ov').hidden)return;
   ls.set('bkk-mc',iso);
   const sk=SCH[iso],k=d.wx[0],w=wxGet(k,d.date),o=w?wxOf(w[0]):null,day=(SKINS.find(x=>x[0]===sk)||[])[3],n=Math.min(10,(ls.get('bkk-tap',{})[day]||0));
   const wl=w?`${WXL[k][2]}：${o[1]}，${Math.round(w[1])}° / ${Math.round(w[2])}°，降雨機會 ${w[3]==null?'–':w[3]+'%'}${w[6]!=null&&w[6]>=8?'，UV 高記得防曬':''}${w[3]>=50?'，記得帶遮':''}`:'';
-  openOv({lab:'早晨 ☀️',imgH:cardH(sk,1),zh:d.title+' · '+d.sub,
+  openOv({lab:'今日提示 ☀️',imgH:cardH(sk,1),zh:d.title+' · '+d.sub,
     acts:`<p class="mcm">${pdayOf(sk).msg}</p>${wl?`<p class="mcm">${wl}</p>`:''}<p class="mcm sm">撳貓 10 下解鎖今日貼紙（${n}/10）</p><button class="btn pri" data-act="close">開始今日行程</button><button class="btn" data-act="mcbook">貼紙簿</button>`});
 }
 
@@ -1933,7 +1946,7 @@ function tick(){
   const now=Date.now(),b=bkNow(),h=new Date(now+8*36e5);
   $('#tB').textContent=pad(b.getUTCHours())+':'+pad(b.getUTCMinutes());
   $('#tH').textContent=pad(h.getUTCHours())+':'+pad(h.getUTCMinutes());
-  const es=effSkin();if(es!==S.skin){S.skin=es;document.documentElement.dataset.skin=es;petsTheme();if(S.view==='tools')render();toast('已轉今日主題');if(!skinMan())setTimeout(()=>mcShow(),600)}
+  const es=effSkin();if(es!==S.skin){S.skin=es;document.documentElement.dataset.skin=es;petsTheme();ambient();if(S.view==='tools')render();toast('已轉今日主題');if(!skinMan())setTimeout(()=>mcShow(),600)}
   const xm=isX(S.skin),bt=isB(S.skin),diff=Date.UTC(2026,11,3,12,0)-now,cd=$('#cd'),iso=isoOf(b),idx=DAYS.findIndex(d=>d.date===iso);
   if(bt&&diff>0){const d=Math.floor(diff/864e5),hh=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4);cd.innerHTML=`BTS 演唱會倒數 <b>${d?d+' 日 ':''}${hh} 小時${d?'':' '+m+' 分'}</b>`}
   else if(bt&&diff>-4*36e5)cd.innerHTML='<b>演唱會進行中</b>';
@@ -1944,7 +1957,19 @@ function tick(){
   ltTick();petRemind();
 }
 {const p=[];for(let i=0;i<48;i++){const a=i*Math.PI/24-Math.PI/2,r=i%2?41:50;p.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}$('#sealP').setAttribute('points',p.join(' '))}
-document.documentElement.dataset.skin=S.skin;
+function ambient(){
+  document.querySelectorAll('.amb').forEach(e=>e.remove());if(PT.rm)return;
+  const k=S.skin,A={xmas:[['sn',30],['big',4]],xmas2:[['sn',42],['big',8]],xmascat:[['sn',26],['big',3],['em',4,['🐾','❤️']]],cat:[['em',10,['🐾'],1]],grey:[['lb',12]],mango:[['em',12,['🪙','🪙','🥭','✨']]]}[k];if(!A)return;
+  const box=document.createElement('div');box.className='amb';box.setAttribute('aria-hidden','true');const R=(a,b)=>a+Math.random()*(b-a),LB=['#E23B3B','#2D6CDF','#1E9E55'];
+  for(const [t,n,em,up] of A)for(let i=0;i<n;i++){const e=document.createElement('i');let d=R(9,16),o=R(.55,.95);
+    if(t==='sn'||t==='big'){e.className='sn';const z=t==='big'?R(10,14):R(5,10);e.style.setProperty('--z',z.toFixed(1)+'px');d=R(8,15)*(t==='big'?.8:1)}
+    else if(t==='lb'){e.className='lb';e.textContent=1+Math.floor(Math.random()*49);e.style.background=LB[i%3];o=R(.5,.8);d=R(11,18)}
+    else{e.className='em'+(up?' up':'');e.textContent=em[i%em.length];e.style.setProperty('--fs',R(12,20).toFixed(0)+'px');o=up?R(.18,.32):R(.45,.8);d=up?R(16,26):R(10,17)}
+    e.style.setProperty('--x',R(0,98).toFixed(1)+'vw');e.style.setProperty('--dx',R(-40,40).toFixed(0)+'px');e.style.setProperty('--r',R(-200,200).toFixed(0)+'deg');
+    e.style.setProperty('--d',d.toFixed(1)+'s');e.style.setProperty('--dl',(-R(0,d)).toFixed(1)+'s');e.style.setProperty('--o',o.toFixed(2));box.appendChild(e)}
+  document.body.appendChild(box);
+}
+document.documentElement.dataset.skin=S.skin;ambient();
 tick();setInterval(tick,20000);
 const hv=location.hash.slice(1),td=todayDay();
 S.view=VIEWS().includes(hv)?hv:(td?td.id:'day1');
