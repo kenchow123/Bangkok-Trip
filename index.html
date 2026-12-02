@@ -1432,18 +1432,20 @@ const ACC={
 const ACCADJ={santa:[0,0,1,0],beanie:[0,3,1,0],crown:[.06,7,.85,0],bow:[.45,5,.7,18],antler:[-.25,8,1.5,0]};
 const SPR={
  g_sit:['img/c2_g_sit.webp',[26,-16,48,0]],g_walk:['img/c2_g_walk.webp',[62,1,30,10]],g_yawn:['img/c2_g_yawn.webp',[27,-15,46,0]],g_tongue:['img/c2_g_tongue.webp',[27,-15,46,0]],g_nap:['img/c2_g_nap.webp',[40,5,26,8]],g_surp:['img/c2_g_surp.webp',[25,-15,50,0]],
+ g_wa1:['img/c3_g_wa1.webp',[60,-3,30,10]],g_wa2:['img/c3_g_wa2.webp',[60,-3,30,10]],g_wa3:['img/c3_g_wa3.webp',[60,-3,30,10]],g_wa4:['img/c3_g_wa4.webp',[60,-3,30,10]],
+ g_wb1:['img/c3_g_wb1.webp',[62,0,30,10]],g_wb2:['img/c3_g_wb2.webp',[62,0,30,10]],g_wb3:['img/c3_g_wb3.webp',[62,0,30,10]],g_wb4:['img/c3_g_wb4.webp',[62,0,30,10]],
  o_walk:['img/c2_o_walk.webp',[61,-6,32,10]],o_jump:['img/c2_o_jump.webp',[30,-12,34,-8]],o_surp:['img/c2_o_surp.webp',[24,-15,52,0]],
  o_happy:['img/c_o_base.webp',[28,-20,46,-4]],o_cross:['img/c_o_react.webp',[28,-17,46,-4]],o_yawn:['img/c_o_yawn.webp',[30,-17,46,0]],o_sleep:['img/c_o_sleep.webp',[34,-13,38,0]]
 };
-const PETS=[{id:'g',nm:'頭頭',sp:{base:'g_sit',walk:'g_walk',react:'g_surp',jump:'g_surp',yawn:'g_yawn',sleep:'g_nap'}},{id:'o',nm:'金金',sp:{base:'o_happy',walk:'o_walk',react:'o_surp',jump:'o_jump',yawn:'o_yawn',sleep:'o_sleep'}}];
+const PETS=[{id:'g',nm:'頭頭',sp:{base:'g_sit',walk:'g_walk',walkF:['g_wa1','g_wa2','g_wa3','g_wa4'],react:'g_surp',jump:'g_surp',yawn:'g_yawn',sleep:'g_nap'}},{id:'o',nm:'金金',sp:{base:'o_happy',walk:'o_walk',react:'o_surp',jump:'o_jump',yawn:'o_yawn',sleep:'o_sleep'}}];
 const PDAY={
  purple:{acc:{g:'bow',o:'bow'},sp:{g:{react:'g_tongue'}},say:{g:['頭頭 💜','💜 ARMY 貓','喵～🎤'],o:['金金 💜','💜 今晚睇騷！','喵！🎤']},fx:['💜','✨','💜','🎵'],act:'dance'},
  sakura:{say:{g:['頭頭！','喵～'],o:['金金！','喵！']},fx:['❤️','✨']},
- cat:{sp:{g:{base:'g_tongue'},o:{base:'o_surp'}},say:{g:['頭頭喺度！','喵～','👀','貓展見！'],o:['金金喺度！','喵！','😾','買罐罐！']},fx:['🐾','🐟','❤️'],act:'chase'},
+ cat:{sp:{g:{base:'g_tongue',walkF:['g_wb1','g_wb2','g_wb3','g_wb4']},o:{base:'o_surp'}},say:{g:['頭頭喺度！','喵～','👀','貓展見！'],o:['金金喺度！','喵！','😾','買罐罐！']},fx:['🐾','🐟','❤️'],act:'chase'},
  xmas:{acc:{g:'santa',o:'santa'},sp:{o:{base:'o_cross'}},say:{g:['Merry Xmas！','頭頭 🎄','喵～'],o:['Ho ho ho！','金金 🎁','喵！']},fx:['🎁','🎄','⭐'],act:'gift'},
- grey:{acc:{g:'crown'},sp:{g:{react:'g_tongue'}},star:'g',say:{g:['頭獎！🎉','頭頭中咗頭獎！','今日我主場 👑'],o:['金金…','Zzz','唔好嘈 😾']},fx:['🪙','🎉','✨']},
+ grey:{acc:{g:'crown'},sp:{g:{react:'g_tongue',walkF:['g_wb1','g_wb2','g_wb3','g_wb4']}},star:'g',say:{g:['頭獎！🎉','頭頭中咗頭獎！','今日我主場 👑'],o:['金金…','Zzz','唔好嘈 😾']},fx:['🪙','🎉','✨']},
  xmas2:{acc:{g:'beanie',o:'beanie'},sp:{g:{base:'g_surp',jump:'g_tongue'}},say:{g:['好凍呀','頭頭 ❄️','捉雪花！'],o:['落雪喇！','金金 ⛄','喵！']},fx:['❄️','✨','❄️']},
- mango:{acc:{o:'crown'},sp:{o:{base:'o_surp'},g:{base:'g_tongue'}},star:'o',say:{o:['金多寶！💰','今日我主場 👑','金金到！'],g:['頭頭…','Zzz','瞓緊覺']},fx:['🪙','💰','✨']},
+ mango:{acc:{o:'crown'},sp:{o:{base:'o_surp'},g:{base:'g_tongue',walkF:['g_wb1','g_wb2','g_wb3','g_wb4']}},star:'o',say:{o:['金多寶！💰','今日我主場 👑','金金到！'],g:['頭頭…','Zzz','瞓緊覺']},fx:['🪙','💰','✨']},
  xmascat:{acc:{g:'santa',o:'antler'},say:{g:['頭頭 🎅','Merry Xmas！','最後一日喇'],o:['金金 🦌','Ho ho ho！','唔捨得走']},fx:['🎁','🎄','❤️'],act:'chase'}
 };
 const pday=()=>PDAY[S.skin]||PDAY.sakura;
@@ -1452,14 +1454,16 @@ const pvw=()=>document.documentElement.clientWidth;
 function pFloor(){const d=document.querySelector('.dock');return d?d.getBoundingClientRect().top+8:innerHeight}
 function petSay(p,t,ms){const b=p.bub;b.textContent=t;b.classList.add('on');clearTimeout(p.bt);if(ms)p.bt=setTimeout(()=>b.classList.remove('on'),ms)}
 function spKey(p,k){const o=(pday().sp||{})[p.cfg.id]||{};return o[k]||p.cfg.sp[k]||(k==='jump'?o.react||p.cfg.sp.react:null)||o.base||p.cfg.sp.base}
+const walkF=p=>((pday().sp||{})[p.cfg.id]||{}).walkF||p.cfg.sp.walkF;
 const hasSp=(p,k)=>!!((pday().sp||{})[p.cfg.id]||{})[k]||!!p.cfg.sp[k];
-function petImg(p,k,force){if(p.k===k&&!force)return;const sp=SPR[spKey(p,k)];p.k=k;if(p.img.getAttribute('src')!==sp[0])p.img.src=sp[0];
+function petImg(p,k,force){if(p.k===k&&!force)return;const wf=k==='walk'&&walkF(p),sp=SPR[wf?wf[0]:spKey(p,k)];p.k=k;p.fi=0;p.fp=0;if(p.img.getAttribute('src')!==sp[0])p.img.src=sp[0];
   const a=(pday().acc||{})[p.cfg.id];if(!a){p.acc.style.display='none';return}
   const h=sp[1],d=ACCADJ[a];p.acc.style.cssText=`left:${(h[0]+h[2]*d[0]).toFixed(1)}%;top:${h[1]+d[1]}%;width:${(h[2]*d[2]).toFixed(1)}%;transform:rotate(${h[3]+d[3]}deg)`}
+function petFrame(p,i){const wf=walkF(p);if(!wf||p.fi===i)return;p.fi=i;const sp=SPR[wf[i%wf.length]];if(p.img.getAttribute('src')!==sp[0])p.img.src=sp[0]}
 function petsTheme(){for(const p of PT.L){const a=(pday().acc||{})[p.cfg.id];p.acc.innerHTML=a?ACC[a]:'';p.chase=null;petImg(p,p.mode==='sleep'?'sleep':'base',1)}PT.next=performance.now()+6000}
 function petsMount(){
   if(PT.box||!PT.on)return;
-  Object.values(SPR).forEach(v=>{const i=new Image();i.src=v[0]});
+  PT.pre=Object.values(SPR).map(v=>{const i=new Image();i.src=v[0];try{i.decode().catch(()=>{})}catch(e){}return i});
   const box=document.createElement('div');box.className='pets';box.setAttribute('aria-hidden','true');document.body.appendChild(box);PT.box=box;
   const W=pvw(),now=performance.now();
   PT.L=PETS.map((c,i)=>{const el=document.createElement('div');el.className='pet';el.style.setProperty('--ph',(W<600?86:104)+'px');
@@ -1524,7 +1528,7 @@ function petLoop(t){
         if(p.chase){const c=p.chase;if(c.mode!=='run'){p.chase=null;p.mode='idle';petImg(p,'base');p.until=t+2000+Math.random()*3000}else p.tx=c.x-c.dir*(c.img.offsetWidth||60)*.9}
         if(p.mode==='walk'||p.mode==='run'){const sp=(r?(p.chase?270:250):48)*(star?1.4:1),dd=p.tx-p.x,st=sp*dt;p.dir=dd<0?-1:1;
           if(Math.abs(dd)<=st){p.x=p.tx;if(!p.chase){p.mode='idle';petImg(p,'base');p.until=t+2500+Math.random()*5000}}else p.x+=Math.sign(dd)*st;
-          p.ph+=dt*(r?24:11);bob=-Math.abs(Math.sin(p.ph))*(r?8:4);tilt=Math.sin(p.ph)*(r?8:4)}}
+          p.ph+=dt*(r?24:11);const wf=p.k==='walk'&&walkF(p);if(wf){p.fp+=dt*(r?15:8);petFrame(p,Math.floor(p.fp)%wf.length);bob=-Math.abs(Math.sin(p.ph))*(r?3:1.5);tilt=Math.sin(p.ph)*(r?2:1)}else{bob=-Math.abs(Math.sin(p.ph))*(r?8:4);tilt=Math.sin(p.ph)*(r?8:4)}}}
       else if(t>p.until){
         if(p.mode==='yawn'){p.mode='sleep';petImg(p,'sleep');petSay(p,'Zzz');p.until=t+(7000+Math.random()*8000)*(lazy?2:1)}
         else if(p.mode==='sleep'){p.mode='idle';petImg(p,'base');p.bub.classList.remove('on');p.until=t+1500+Math.random()*3000}
