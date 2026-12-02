@@ -60,10 +60,10 @@
 .pet .acc{position:absolute;pointer-events:none}
 .pet .acc svg{display:block;width:100%;height:auto;overflow:visible}
 .pfx{position:fixed;font-size:22px;line-height:1;pointer-events:none;will-change:transform,opacity}
-.duo{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;display:none}
+.duo{position:absolute;left:0;top:0;z-index:3;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;display:none}
 .duo img{display:block;height:var(--dh);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));pointer-events:none;transform:scale(.3);opacity:0;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .duo.on img{transform:scale(1);opacity:1}
-.mpk{position:absolute;right:0;top:0;pointer-events:auto;cursor:pointer;transform:translateX(115%);transition:transform .5s cubic-bezier(.3,1.3,.5,1);-webkit-tap-highlight-color:transparent}
+.mpk{position:absolute;right:0;top:0;z-index:3;pointer-events:auto;cursor:pointer;transform:translateX(115%);transition:transform .5s cubic-bezier(.3,1.3,.5,1);-webkit-tap-highlight-color:transparent}
 .mpk.on{transform:translateX(0)}
 .mpk img{display:block;height:var(--mh);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));pointer-events:none}
 .hrain{position:absolute;left:0;top:0;font-size:26px;line-height:1;pointer-events:none;will-change:transform}
@@ -1337,7 +1337,7 @@ function drvH(){
 function toolsH(){
   return `<div class="dtitle"><b>工具</b><span>酒店 · 匯率 · 泰文 · 自駕 · 緊急電話</span></div><div class="tools">
   <section class="box wide" id="skin"><h2>主題<small>顏色</small></h2><div class="bx"><div class="pp skp">${SKINS.map(x=>`<button data-act="skin" data-v="${x[0]}" aria-pressed="${S.skin===x[0]}"><i class="sw" style="--a:${x[2][0]};--b:${x[2][1]};--c:${x[2][2]}"></i>${x[3]||'原本'}</button>`).join('')}<button data-act="skinauto" aria-pressed="${!skinMan()}">跟返每日自動</button></div><p class="sm">每日 06:00（曼谷時間，即香港 07:00）自動轉當日主題；12/2 香港時間 22:00 前係貓貓主題，22:00 起轉 BTS。想睇其他日子：撳上面日子，即刻睇到嗰日嘅顏色、大圖同貓貓造型；睇完撳「跟返每日自動」。自己揀嘅主題最多用到下一個 06:00。交通線顏色（BTS 綠、MRT 藍、黃線）所有主題都保留。</p></div></section>
-  <section class="box wide" id="petbox"><h2>貓貓<small>頭頭 · 金金</small></h2><div class="bx"><div class="pp"><button data-act="pets" data-v="1" aria-pressed="${PT.on}">出嚟玩</button><button data-act="pets" data-v="0" aria-pressed="${!PT.on}">收埋</button></div><p class="sm">頭頭（頭獎，灰貓）同金金（金多寶，橙貓）會喺下面條快捷列上面行嚟行去、打喊露、瞓覺。撳一下會跳起、講嘢、噴啲嘢出嚟再走開；按住可以拎起佢，拋出去會跌返落嚟。</p><ul class="info" style="--c:var(--orange)"><li>12/3 紫色蝴蝶結，間中一齊跳舞；仲有佢陪住（見下面）</li><li>12/4 貓展日：兩隻追嚟追去</li><li>12/5 戴聖誕帽，間中送禮物</li><li>12/6 頭頭戴皇冠（頭獎）行得特別多，金金成日瞓</li><li>12/7 戴冷帽，撳佢落雪</li><li>12/8 金金戴皇冠（金多寶）行得特別多，頭頭成日瞓</li><li>12/9 頭頭聖誕帽、金金鹿角，追嚟追去</li></ul>${S.skin==='purple'?`<h3 class="sh">12/3 BTS 日</h3><ul class="info" style="--c:var(--orange)"><li>撳佢：大叫打氣，或者有人行埋嚟同佢揮手、比心、送花、擊掌、遮遮、自拍</li><li>連撳三下：全部人一齊出嚟，落紫色心心雨</li><li>右邊間中有人探頭出嚟，撳佢會行埋去搵佢</li><li>拖隻貓去佢度放低，佢會攬住隻貓</li><li>左下角螢光棒：撳一下拋出去，兩隻貓搶，搶到嗰隻咬住走</li></ul><div class="acts"><button class="btn" data-act="draw">今晚邊個望住你？</button></div>`:''}<h3 class="sh">仲有</h3><ul class="info" style="--c:var(--orange)"><li>左下角個碗（12/3 係螢光棒）：撳一下拋罐罐，最近嗰隻會跑去食，記低今日餵咗幾多粒</li><li>12/3 19:00–22:30 演唱會模式：兩隻揸螢光棒左右搖，快捷列閃紫光；散場後好攰成日瞓</li><li>朝早 06:00–10:00 第一次開會伸懶腰講早晨；22:30 後成日瞓</li><li>預報落雨會撐遮、UV 高會戴太陽眼鏡</li><li>去到邊站就講嗰站嘅嘢（鯊魚、咖啡、大頭蝦、太陽花…）</li><li>尾班車前 30 分鐘、國家公園閂閘前、DMK 還車前會出嚟提你，撳佢直接跳去嗰站</li><li>購物清單剔「已買」，兩隻會跳起慶祝</li></ul></div></section>
+  <section class="box wide" id="petbox"><h2>貓貓<small>頭頭 · 金金</small></h2><div class="bx"><div class="pp"><button data-act="pets" data-v="1" aria-pressed="${PT.on}">出嚟玩</button><button data-act="pets" data-v="0" aria-pressed="${!PT.on}">收埋</button></div><p class="sm">頭頭（頭獎，灰貓）同金金（金多寶，橙貓）會喺下面條快捷列上面行嚟行去、打喊露、瞓覺。撳一下會跳起、講嘢、噴啲嘢出嚟再走開；按住可以拎起佢，拋出去會跌返落嚟。</p><ul class="info" style="--c:var(--orange)"><li>12/3 紫色蝴蝶結，間中一齊跳舞；仲有佢陪住（見下面）</li><li>12/4 貓展日：兩隻追嚟追去</li><li>12/5 戴聖誕帽，間中送禮物</li><li>12/6 頭頭戴皇冠（頭獎）行得特別多，金金成日瞓</li><li>12/7 戴冷帽，撳佢落雪</li><li>12/8 金金戴皇冠（金多寶）行得特別多，頭頭成日瞓</li><li>12/9 頭頭聖誕帽、金金鹿角，追嚟追去</li></ul>${S.skin==='purple'?`<h3 class="sh">12/3 BTS 日</h3><ul class="info" style="--c:var(--orange)"><li>撳佢：大叫打氣，或者有人行埋嚟同佢揮手、比心、送花、擊掌、遮遮、自拍</li><li>連撳三下：全部人一齊出嚟，落紫色心心雨</li><li>右邊間中有人探頭出嚟，撳佢會行埋去搵佢</li><li>拖隻貓去佢度放低，佢會攬住隻貓</li><li>左下角螢光棒：撳一下拋出去，兩隻貓搶，搶到嗰隻咬住走</li></ul><div class="acts"><button class="btn" data-act="draw">今晚邊個望住你？</button></div>`:''}${xtra()?`<h3 class="sh">12/4–12/9 每日唔同</h3><ul class="info" style="--c:var(--orange)"><li>左下角玩具：12/4 老鼠公仔（兩隻拔河）、12/5 禮物盒（搶到坐入盒）、12/6 激光筆（追紅點）、12/7 雪球（擲中會暈）、12/8 蝴蝶（跳起捉）、12/9 逗貓棒</li><li>佢同貓：12/4 攬貓、12/5 送禮物、12/6 同頭頭擊掌、12/7 打雪仗、12/8 同金金擊掌、12/9 晚上 6 點後多謝卡</li><li>按住隻貓唔郁：摸頭，佢會瞇眼呼嚕</li><li>撳隻貓兩下：反肚</li><li>間中有隻貓喺右邊探頭，撳佢有獎</li><li>追完間中會打交、爭住入紙箱；夜晚兩隻攬住瞓</li><li>連撳佢三下：一齊跳，落心心</li></ul>`:''}<h3 class="sh">仲有</h3><ul class="info" style="--c:var(--orange)"><li>左下角個碗（12/3 係螢光棒）：撳一下拋罐罐，最近嗰隻會跑去食，記低今日餵咗幾多粒</li><li>12/3 19:00–22:30 演唱會模式：兩隻揸螢光棒左右搖，快捷列閃紫光；散場後好攰成日瞓</li><li>朝早 06:00–10:00 第一次開會伸懶腰講早晨；22:30 後成日瞓</li><li>預報落雨會撐遮、UV 高會戴太陽眼鏡</li><li>去到邊站就講嗰站嘅嘢（鯊魚、咖啡、大頭蝦、太陽花…）</li><li>尾班車前 30 分鐘、國家公園閂閘前、DMK 還車前會出嚟提你，撳佢直接跳去嗰站</li><li>購物清單剔「已買」，兩隻會跳起慶祝</li></ul></div></section>
 ${stkBookH()}
   <section class="box wide" id="hotel"><h2>酒店<small>4 間</small></h2><div class="bx hs">${['asok','ayt','muthi','qld'].map(hotelRow).join('')}</div></section>
   <section class="box" id="fx"><h2>匯率<small>THB ⇄ HKD</small></h2><div class="bx">
@@ -1485,15 +1485,27 @@ const SPR={
  o_w1:['img/c4_o_w1.webp',[60,-2,30,10]],o_w2:['img/c4_o_w2.webp',[60,-2,30,10]],o_w3:['img/c4_o_w3.webp',[60,-2,30,10]],o_w4:['img/c4_o_w4.webp',[60,-2,30,10]],
  o_eat:['img/c4_o_eat.webp',[40,14,30,10]],o_stretch:['img/c4_o_stretch.webp',[12,30,36,-12]],o_glow:['img/c4_o_glow.webp',[26,-14,48,0]],o_umb:['img/c4_o_umb.webp',null],o_sun:['img/c4_o_sun.webp',[28,-12,44,0]],
  g_gm:['img/b_k_g_gm.webp',null],o_gm:['img/b_k_o_gm.webp',null],
- f_w1:['img/b_f_w1.webp',null,1.22],f_w2:['img/b_f_w2.webp',null,1.22],f_w3:['img/b_f_w3.webp',null,1.22],f_w4:['img/b_f_w4.webp',null,1.22],
- f_glow:['img/b_f_glow.webp',null],f_jump:['img/b_f_jump.webp',null,1.12],f_heart:['img/b_f_heart.webp',null],f_sign:['img/b_f_sign.webp',null],f_cry:['img/b_f_cry.webp',null],f_hugg:['img/b_f_hugg.webp',null],f_hugo:['img/b_f_hugo.webp',null],f_tired:['img/b_f_tired.webp',null],
- f_tiger:['img/b_f_tiger.webp',null],f_ham:['img/b_f_ham.webp',null],f_sqr:['img/b_f_sqr.webp',null],f_surp:['img/b_f_surp.webp',null],f_scream:['img/b_f_scream.webp',null],f_eyes:['img/b_f_eyes.webp',null],f_melt:['img/b_f_melt.webp',null,.8],
+ f_w1:['img/b_f_w1.webp',[24,-6,52,8],1.22],f_w2:['img/b_f_w2.webp',[24,-6,52,8],1.22],f_w3:['img/b_f_w3.webp',[22,-6,50,8],1.22],f_w4:['img/b_f_w4.webp',[22,-6,50,8],1.22],
+ g_pounce:['img/b_t_g_pounce.webp',null,.95,1],o_pounce:['img/b_t_o_pounce.webp',null,.95,1],g_bat:['img/b_t_g_bat.webp',null,1.05],o_bat:['img/b_t_o_bat.webp',null,1.05],g_roll:['img/b_t_g_roll.webp',null,.85],o_roll:['img/b_t_o_roll.webp',null,.85],g_box:['img/b_t_g_box.webp',null,1.1],o_box:['img/b_t_o_box.webp',null,1.1],
+ g_dizzy:['img/b_k_g_dizzy.webp',null,1.1],o_dizzy:['img/b_k_o_dizzy.webp',null,1.1],g_pet:['img/b_k_g_pet.webp',null,1.05],o_pet:['img/b_k_o_pet.webp',null,1.05],g_hi5:['img/b_k_g_hi5.webp',null,1.05],o_hi5:['img/b_k_o_hi5.webp',null,1.05],
+ f_glow:['img/b_f_glow.webp',null],f_jump:['img/b_f_jump.webp',[30,-4,42,0],1.12],f_heart:['img/b_f_heart.webp',[22,-10,56,0]],f_sign:['img/b_f_sign.webp',null],f_cry:['img/b_f_cry.webp',null],f_hugg:['img/b_f_hugg.webp',null],f_hugo:['img/b_f_hugo.webp',null],f_tired:['img/b_f_tired.webp',null],
+ f_tiger:['img/b_f_tiger.webp',null],f_ham:['img/b_f_ham.webp',null],f_sqr:['img/b_f_sqr.webp',null],f_surp:['img/b_f_surp.webp',[22,-10,56,0]],f_scream:['img/b_f_scream.webp',[24,-10,52,-6]],f_eyes:['img/b_f_eyes.webp',[22,-10,56,0]],f_melt:['img/b_f_melt.webp',null,.8],
  o_happy:['img/c_o_base.webp',[28,-20,46,-4]],o_cross:['img/c_o_react.webp',[28,-17,46,-4]],o_yawn:['img/c_o_yawn.webp',[30,-17,46,0]],o_sleep:['img/c_o_sleep.webp',[34,-13,38,0]]
 };
-const PETS=[{id:'g',nm:'頭頭',sp:{base:'g_sit',walk:'g_walk',walkF:['g_wa1','g_wa2','g_wa3','g_wa4'],react:'g_surp',jump:'g_surp',yawn:'g_yawn',sleep:'g_nap',eat:'g_eat',stretch:'g_stretch',glow:'g_glow',umb:'g_umb',sun:'g_sun',gm:'g_gm'}},
- {id:'o',nm:'金金',sp:{base:'o_happy',walk:'o_walk',walkF:['o_w1','o_w2','o_w3','o_w4'],react:'o_surp',jump:'o_jump',yawn:'o_yawn',sleep:'o_sleep',eat:'o_eat',stretch:'o_stretch',glow:'o_glow',umb:'o_umb',sun:'o_sun',gm:'o_gm'}}];
+const PETS=[{id:'g',nm:'頭頭',sp:{base:'g_sit',walk:'g_walk',walkF:['g_wa1','g_wa2','g_wa3','g_wa4'],react:'g_surp',jump:'g_surp',yawn:'g_yawn',sleep:'g_nap',eat:'g_eat',stretch:'g_stretch',glow:'g_glow',umb:'g_umb',sun:'g_sun',gm:'g_gm',pounce:'g_pounce',bat:'g_bat',roll:'g_roll',box:'g_box',dizzy:'g_dizzy',pet:'g_pet',hi5:'g_hi5'}},
+ {id:'o',nm:'金金',sp:{base:'o_happy',walk:'o_walk',walkF:['o_w1','o_w2','o_w3','o_w4'],react:'o_surp',jump:'o_jump',yawn:'o_yawn',sleep:'o_sleep',eat:'o_eat',stretch:'o_stretch',glow:'o_glow',umb:'o_umb',sun:'o_sun',gm:'o_gm',pounce:'o_pounce',bat:'o_bat',roll:'o_roll',box:'o_box',dizzy:'o_dizzy',pet:'o_pet',hi5:'o_hi5'}}];
 const FAN={id:'f',nm:'佢',fan:1,sp:{base:'f_heart',b2:'f_tiger',b3:'f_ham',b4:'f_sqr',b5:'f_sign',walk:'f_w1',walkF:['f_w1','f_w2','f_w3','f_w4'],react:'f_surp',jump:'f_jump',yawn:'f_tired',sleep:'f_tired',glow:'f_glow',eat:'f_glow',stretch:'f_jump',cry:'f_cry',hugg:'f_hugg',hugo:'f_hugo',scream:'f_scream',eyes:'f_eyes',melt:'f_melt',surp:'f_surp'}};
-const fanDay=()=>S.skin==='purple',fanP=()=>PT.L.find(p=>p.cfg.fan);
+const era=()=>!!skinQ()||S.skin==='purple'||isoOf(bkNow())>='2026-12-03';
+const fanDay=()=>era()&&S.skin!=='sakura',isBts=()=>S.skin==='purple',xtra=()=>era()&&S.skin!=='purple'&&S.skin!=='sakura',fanP=()=>PT.L.find(p=>p.cfg.fan);
+const TOY={purple:{k:'glow',btn:'img/b_stick.svg',bh:44,ft:'img/b_stick.svg',fh:40,hint:'撳螢光棒拋出去 💜',sk:['搶呀！','我嘅！']},
+ cat:{k:'mouse',btn:'img/b_t_mouse.webp',bh:28,ft:'img/b_t_mouse.webp',fh:24,hint:'撳老鼠公仔拋出去 🐭',sk:['老鼠！🐭','我嘅！']},
+ xmas:{k:'gift',btn:'img/b_t_gift.webp',bh:36,ft:'img/b_t_gift.webp',fh:34,hint:'撳禮物盒，會由天跌落嚟 🎁',sk:['禮物！🎁','我先！']},
+ grey:{k:'laser',btn:'img/b_laser.svg',bh:16,ft:'img/b_dot.svg',fh:18,hint:'撳激光筆，兩隻會追紅點 🔴',sk:['紅點！🔴','捉住佢！']},
+ xmas2:{k:'snow',btn:'img/b_t_snow.webp',bh:30,ft:'img/b_t_snow.webp',fh:24,hint:'撳雪球擲隻貓 ❄️',sk:['咩嚟㗎？','❄️！']},
+ mango:{k:'bfly',btn:'img/b_t_fly.webp',bh:30,ft:'img/b_t_fly.webp',fh:30,hint:'撳蝴蝶放佢飛 🦋',sk:['蝴蝶！🦋','捉佢！']},
+ xmascat:{k:'wand',btn:'img/b_t_wand.webp',bh:44,ft:'img/b_t_wand.webp',fh:58,hint:'撳逗貓棒逗佢哋 🪶',sk:['羽毛！🪶','我嘅！']}};
+const toy=()=>era()?TOY[S.skin]||null:null,AIRT=['laser','bfly','wand'];
+const FSAY={cat:['貓展好多貓 🐱','頭頭！金金！','買罐罐畀你哋 🥫'],xmas:['Merry Xmas 🎄','聖誕快樂！','🎁🎁🎁'],grey:['頭頭今日主場 👑','頭獎！🎉','頭頭最乖'],xmas2:['好凍呀 ❄️','落雪喇！','打雪仗！'],mango:['金多寶！💰','金金主場 👑','金金最乖'],xmascat:['最後一日 🥹','唔捨得走','多謝你哋 🐾']};
 const DUOA=['wave','wink','heart','flower','hi5','pat','umb','selfie','bye'],DUOS={wave:'佢同我揮手！😳',wink:'電到我 😵💜',heart:'比心返 💜',flower:'收到花 🌸',hi5:'Hi 5！✋',pat:'摸頭 🥹',umb:'幫我遮 ☂️',selfie:'影埋一張 📸',bye:'唔捨得 😭'};
 const GRP=['g_peace','g_cheer','g_heart','g_point','g_bow','g_faint','g_jump','g_flowers','g_sit','v_peace','v_cheer','v_heartcats'],GRPS={g_peace:'一齊 ✌️',g_cheer:'衝呀！💜',g_heart:'大心心 💜',g_point:'就係你！👉',g_bow:'多謝支持 🙇',g_faint:'暈低咗 😵',g_jump:'跳！💜',g_flowers:'揀邊束好 🌸',g_sit:'好攰但好正 💜',v_peace:'一齊 ✌️',v_cheer:'衝呀！💜',v_heartcats:'連貓都有份 🐱💜'};
 const CHEER=['金泰亨！🐯','金碩珍！🐹','鄭號錫！🐿️','Borahae 💜','今晚衝呀！','ARMY 集合！💜'];
@@ -1501,12 +1513,12 @@ const WB=['g_wb1','g_wb2','g_wb3','g_wb4'];
 const PDAY={
  purple:{acc:{g:'bow',o:'bow'},sp:{g:{react:'g_tongue'}},say:{g:['頭頭 💜','💜 ARMY 貓','喵～🎤'],o:['金金 💜','💜 今晚睇騷！','喵！🎤'],f:CHEER},fx:['💜','✨','💜','🎵'],act:'dance',msg:'今日有佢陪兩隻貓 💜 撳佢會打氣、有人同佢互動；連撳三下有驚喜。左下角螢光棒拋出去，兩隻貓會搶。晚上 7 點開騷一齊揮螢光棒 💜'},
  sakura:{say:{g:['頭頭！','喵～'],o:['金金！','喵！']},fx:['❤️','✨'],msg:''},
- cat:{sp:{g:{base:'g_tongue',walkF:WB},o:{base:'o_surp'}},say:{g:['頭頭喺度！','喵～','👀','貓展見！'],o:['金金喺度！','喵！','😾','買罐罐！']},fx:['🐾','🐟','❤️'],act:'chase',msg:'貓展日！兩隻成日追嚟追去 🐾'},
- xmas:{acc:{g:'santa',o:'santa'},sp:{o:{base:'o_cross'}},say:{g:['Merry Xmas！','頭頭 🎄','喵～'],o:['Ho ho ho！','金金 🎁','喵！']},fx:['🎁','🎄','⭐'],act:'gift',msg:'戴聖誕帽，間中送禮物畀你 🎁'},
- grey:{acc:{g:'crown'},sp:{g:{react:'g_tongue',walkF:WB}},star:'g',say:{g:['頭獎！🎉','頭頭中咗頭獎！','今日我主場 👑'],o:['金金…','Zzz','唔好嘈 😾']},fx:['🪙','🎉','✨'],msg:'頭頭戴皇冠（頭獎），行得特別多；金金成日瞓 👑'},
- xmas2:{acc:{g:'beanie',o:'beanie'},sp:{g:{base:'g_surp',jump:'g_tongue'}},say:{g:['好凍呀','頭頭 ❄️','捉雪花！'],o:['落雪喇！','金金 ⛄','喵！']},fx:['❄️','✨','❄️'],msg:'戴冷帽，撳佢會落雪 ❄️'},
- mango:{acc:{o:'crown'},sp:{o:{base:'o_surp'},g:{base:'g_tongue',walkF:WB}},star:'o',say:{o:['金多寶！💰','今日我主場 👑','金金到！'],g:['頭頭…','Zzz','瞓緊覺']},fx:['🪙','💰','✨'],msg:'金金戴皇冠（金多寶），行得特別多；頭頭成日瞓 👑'},
- xmascat:{acc:{g:'santa',o:'antler'},say:{g:['頭頭 🎅','Merry Xmas！','最後一日喇'],o:['金金 🦌','Ho ho ho！','唔捨得走']},fx:['🎁','🎄','❤️'],act:'chase',msg:'最後一日：頭頭聖誕帽、金金鹿角，追嚟追去 🎄'}
+ cat:{sp:{g:{base:'g_tongue',walkF:WB},o:{base:'o_surp'}},say:{g:['頭頭喺度！','喵～','👀','貓展見！'],o:['金金喺度！','喵！','😾','買罐罐！']},fx:['🐾','🐟','❤️'],act:'chase',msg:'貓展日！兩隻成日追嚟追去 🐾 佢都喺度，間中會攬貓。左下角老鼠公仔拋出去，兩隻搶到拔河 🐭'},
+ xmas:{acc:{g:'santa',o:'santa',f:'santa'},sp:{o:{base:'o_cross'}},say:{g:['Merry Xmas！','頭頭 🎄','喵～'],o:['Ho ho ho！','金金 🎁','喵！']},fx:['🎁','🎄','⭐'],act:'gift',msg:'戴聖誕帽，間中送禮物畀你 🎁 左下角禮物盒撳一下會由天跌落嚟，搶到嗰隻會坐入盒'},
+ grey:{acc:{g:'crown'},sp:{g:{react:'g_tongue',walkF:WB}},star:'g',say:{g:['頭獎！🎉','頭頭中咗頭獎！','今日我主場 👑'],o:['金金…','Zzz','唔好嘈 😾']},fx:['🪙','🎉','✨'],msg:'頭頭戴皇冠（頭獎），行得特別多；金金成日瞓 👑 左下角激光筆，兩隻追紅點；頭頭間中同佢擊掌 🔴'},
+ xmas2:{acc:{g:'beanie',o:'beanie',f:'beanie'},sp:{g:{base:'g_surp',jump:'g_tongue'}},say:{g:['好凍呀','頭頭 ❄️','捉雪花！'],o:['落雪喇！','金金 ⛄','喵！']},fx:['❄️','✨','❄️'],msg:'戴冷帽，撳佢會落雪 ❄️ 左下角雪球擲隻貓，擲中會暈；佢都會同貓打雪仗'},
+ mango:{acc:{o:'crown'},sp:{o:{base:'o_surp'},g:{base:'g_tongue',walkF:WB}},star:'o',say:{o:['金多寶！💰','今日我主場 👑','金金到！'],g:['頭頭…','Zzz','瞓緊覺']},fx:['🪙','💰','✨'],msg:'金金戴皇冠（金多寶），行得特別多；頭頭成日瞓 👑 左下角放蝴蝶，兩隻會跳起捉；金金間中同佢擊掌 🦋'},
+ xmascat:{acc:{g:'santa',o:'antler',f:'santa'},say:{g:['頭頭 🎅','Merry Xmas！','最後一日喇'],o:['金金 🦌','Ho ho ho！','唔捨得走']},fx:['🎁','🎄','❤️'],act:'chase',msg:'最後一日：頭頭聖誕帽、金金鹿角，追嚟追去 🎄 左下角逗貓棒；晚上 6 點後有多謝卡'}
 };
 const STOPL={a2:[['睇鯊魚！🦈','企鵝呀 🐧','好多魚 🐟'],['🐟','🐠','🦈']],a3:[['買嘢！🛍️','行街 👜'],['🛍️','✨']],a4:[['食飯 🍖'],['🍖','😋']],a5:[['準備入場 💜','ARIRANG！🎤'],['💜','🎵']],
  b2:[['同類好多 🐱','買罐罐！🥫'],['🐾','🐱']],b3:[['飲咖啡 ☕','影相 📸'],['☕','📸']],b4:[['河邊好靚 🌅','食泰菜 🍛'],['🌅','🍛']],b5:[['大力啲 💆','好舒服～'],['💆','✨']],
@@ -1529,15 +1541,15 @@ function petSay(p,t,ms){const b=p.bub;b.textContent=t;b.classList.toggle('long',
 function spKey(p,k){const o=(pday().sp||{})[p.cfg.id]||{};return o[k]||p.cfg.sp[k]||(k==='jump'?o.react||p.cfg.sp.react:null)||o.base||p.cfg.sp.base}
 const walkF=p=>((pday().sp||{})[p.cfg.id]||{}).walkF||p.cfg.sp.walkF;
 const hasSp=(p,k)=>!!((pday().sp||{})[p.cfg.id]||{})[k]||!!p.cfg.sp[k];
-function petImg(p,k,force){if(p.k===k&&!force)return;const wf=k==='walk'&&walkF(p),sp=SPR[wf?wf[0]:spKey(p,k)];p.k=k;p.fi=0;p.fp=0;if(p.img.getAttribute('src')!==sp[0])p.img.src=sp[0];p.img.style.height=sp[2]?`calc(var(--ph) * ${sp[2]})`:'';
+function petImg(p,k,force){if(p.k===k&&!force)return;const wf=k==='walk'&&walkF(p),sp=SPR[wf?wf[0]:spKey(p,k)];p.k=k;p.fi=0;p.fp=0;if(p.img.getAttribute('src')!==sp[0])p.img.src=sp[0];p.img.style.height=sp[2]?`calc(var(--ph) * ${sp[2]})`:'';p.fl=sp[3]?-1:1;
   const a=(pday().acc||{})[p.cfg.id],h=sp[1];if(!a||!h){p.acc.style.display='none';return}
   const d=ACCADJ[a];p.acc.style.cssText=`left:${(h[0]+h[2]*d[0]).toFixed(1)}%;top:${h[1]+d[1]}%;width:${(h[2]*d[2]).toFixed(1)}%;transform:rotate(${h[3]+d[3]}deg)`}
 const idleKey=()=>PT.cx.concert?'glow':'base';
 function petIdle(p,t,ms){p.mode='idle';if(p.hid){p.hid=0;p.el.style.visibility=''}petImg(p,p.cfg.fan?fanIdle():idleKey());p.until=t+(ms||2500+Math.random()*4000)}
-function fanIdle(){const c=PT.cx;return c.concert?'glow':c.tired?rnd(['cry','sleep']):rnd(['base','base','b2','b3','b4','b5'])}
+function fanIdle(){const c=PT.cx;if(!isBts())return c.night?'sleep':rnd(['base','base','base','eyes']);return c.concert?'glow':c.tired?rnd(['cry','sleep']):rnd(['base','base','b2','b3','b4','b5'])}
 function petFrame(p,i){const wf=walkF(p);if(!wf||p.fi===i)return;p.fi=i;const sp=SPR[wf[i%wf.length]];if(p.img.getAttribute('src')!==sp[0])p.img.src=sp[0]}
 function petsTheme(){if(PT.box&&!!fanP()!==fanDay()){petsUnmount();petsMount();return}
-  if(PT.fb){const g=fanDay();PT.fb.querySelector('img').outerHTML=g?'<img class="fstick" src="img/b_stick.svg" alt="" draggable="false">':'<img class="fbowl" src="img/c4_bowl.webp" alt="" draggable="false">';PT.ft.src=g?'img/b_stick.svg':'img/c4_treat.webp';PT.ft.style.height=g?'40px':''}
+  if(PT.fb){const y=toy();PT.fb.querySelector('img').outerHTML=y?`<img class="fbowl${y.k==='glow'?' fstick':''}" src="${y.btn}" alt="" draggable="false" style="height:${y.bh}px">`:'<img class="fbowl" src="img/c4_bowl.webp" alt="" draggable="false">';PT.ft.src=y?y.ft:'img/c4_treat.webp';PT.ft.style.height=y?y.fh+'px':'';PT.tr.st='idle';PT.ft.style.display='none'}
   for(const p of PT.L){const a=(pday().acc||{})[p.cfg.id];p.acc.innerHTML=a?ACC[a]:'';p.chase=null;p.seek=0;petImg(p,p.mode==='sleep'?'sleep':p.cfg.fan?fanIdle():idleKey(),1)}PT.next=performance.now()+6000}
 function petsMount(){
   if(PT.box||!PT.on)return;
@@ -1549,36 +1561,68 @@ function petsMount(){
   PT.fb=fb;PT.ft=ft;PT.fbub=fb.querySelector('.bub');PT.tr={st:'idle',x:0,y:0,vx:0,vy:0,cd:0};
   fb.addEventListener('pointerdown',e=>{e.preventDefault();petThrow()});
   const str=PT.cx.morning&&ls.get('bkk-str','')!==PT.cx.iso;if(str)ls.set('bkk-str',PT.cx.iso);
-  if(fd){const du=document.createElement('div');du.className='duo';du.innerHTML='<img alt="" draggable="false">';box.appendChild(du);PT.duo=du;du.addEventListener('pointerdown',e=>{e.preventDefault();duoEnd(performance.now())});
+  if(fd){const du=document.createElement('div');du.className='duo';du.innerHTML='<img alt="" draggable="false"><span class="bub"></span>';box.appendChild(du);PT.duo=du;du.addEventListener('pointerdown',e=>{e.preventDefault();duoEnd(performance.now())});
     const mk=document.createElement('div');mk.className='mpk';mk.innerHTML='<img alt="" draggable="false">';box.appendChild(mk);PT.mpk=mk;mk.style.setProperty('--mh',(W<600?110:132)+'px');mk.addEventListener('pointerdown',e=>{e.preventDefault();mpkTap()});
-    PT.mpkN=now+20000;setTimeout(()=>{if(!fanDay())return;PT.pre2=['d1','d2','d3'].flatMap(m=>DUOA.map(a=>`img/b_${m}_${a}.webp`)).concat(GRP.map(g=>`img/b_${g}.webp`),[1,2,3].flatMap(i=>[`img/b_m${i}_wave.webp`,`img/b_m${i}_heart.webp`])).map(u=>{const i=new Image();i.src=u;return i})},4000)}else{PT.duo=null;PT.mpk=null}
+    PT.mpkN=now+(isBts()?20000:45000);PT.cudN=now+30000;setTimeout(()=>{if(!isBts())return;PT.pre2=['d1','d2','d3'].flatMap(m=>DUOA.map(a=>`img/b_${m}_${a}.webp`)).concat(GRP.map(g=>`img/b_${g}.webp`),[1,2,3].flatMap(i=>[`img/b_m${i}_wave.webp`,`img/b_m${i}_heart.webp`])).map(u=>{const i=new Image();i.src=u;return i})},4000)}else{PT.duo=null;PT.mpk=null}
   PT.L=(fd?PETS.concat([FAN]):PETS).map((c,i)=>{const el=document.createElement('div');el.className='pet';el.style.setProperty('--ph',(c.fan?(W<600?100:120):(W<600?86:104))+'px');
     el.innerHTML=`<div class="pb"><img alt="" draggable="false"><span class="acc"></span></div><span class="bub"></span>`;box.appendChild(el);
     const p={cfg:c,el,pb:el.firstChild,img:el.querySelector('img'),acc:el.querySelector('.acc'),bub:el.querySelector('.bub'),x:W*(c.fan?.52:i?.74:.3),y:-220,vx:0,vy:0,dir:i?-1:1,mode:PT.rm?'idle':'air',after:str?'stretch':'idle',until:now+2000+i*2500,tx:0,ph:0,k:'',css:''};
     petBind(p);return p});
   petsTheme();PT.t0=0;PT.raf=requestAnimationFrame(petLoop);
-  if(fd){if(!ls.get('bkk-glowhint',0))setTimeout(()=>{if(PT.fbub)fbSay('撳螢光棒拋出去 💜',4000)},3500)}
+  const ty=toy();if(ty){if(!ls.get('bkk-th-'+ty.k,0))setTimeout(()=>{if(PT.fbub&&toy())fbSay(toy().hint,4000)},3500)}
   else if(!ls.get('bkk-fedhint',0)){setTimeout(()=>{if(PT.fbub)fbSay('撳個碗餵貓 🐟',4000)},3500)}
 }
 function petsUnmount(){cancelAnimationFrame(PT.raf);PT.raf=0;if(PT.box){PT.box.remove();PT.box=null}PT.L=[];PT.duo=null;PT.mpk=null;PT.dz=null;PT.mz=null;document.body.classList.remove('concert')}
 function fbSay(t,ms){const b=PT.fbub;if(!b)return;b.textContent=t;b.classList.add('on');clearTimeout(PT.fbt);PT.fbt=setTimeout(()=>b.classList.remove('on'),ms||1500)}
-function petThrow(){
-  const tr=PT.tr,n=performance.now();ls.set(fanDay()?'bkk-glowhint':'bkk-fedhint',1);
-  if(tr.st!=='idle'||n<tr.cd){fbSay('等陣先 😹');return}
-  const W=pvw(),F=pFloor(),bx=8+(PT.fb.offsetWidth||44)/2;tr.x=bx;tr.y=F-40;
-  const tx=W*(.3+Math.random()*.45);
-  if(PT.rm){tr.x=tx;tr.y=F-24;tr.st='ground';petSeek(n);return}
+function petThrow(o){
+  o=o||{};const tr=PT.tr,n=performance.now(),ty=toy();if(!o.auto)ls.set(ty?'bkk-th-'+ty.k:'bkk-fedhint',1);
+  if(tr.st!=='idle'||n<tr.cd){if(!o.auto)fbSay('等陣先 😹');return}
+  const W=pvw(),F=pFloor(),bx=o.x0!=null?o.x0:8+(PT.fb.offsetWidth||44)/2,cats=PT.L.filter(p=>!p.cfg.fan&&!p.hid&&p.mode!=='drag');
+  tr.kind=ty?ty.k:'bowl';tr.n=0;tr.t0=n;
+  if(ty&&AIRT.includes(ty.k)){tr.st=ty.k;tr.until=n+(ty.k==='laser'?7000:8000);tr.x=ty.k==='bfly'?-20:ty.k==='wand'?W/2:bx+30;tr.tx=W*(.3+Math.random()*.5);tr.y=F-12;PT.ft.style.display='block';if(PT.rm){toyEnd(n,'');return}petSeek(n);return}
+  if(ty&&ty.k==='gift'){const tx=o.tx||W*(.25+Math.random()*.5);tr.x=tx;tr.y=-60;tr.vx=0;tr.vy=0;tr.st='fly';PT.ft.style.display='block';if(PT.rm){tr.y=F-24;tr.st='ground';petSeek(n)}return}
+  let tx=o.tx||W*(.3+Math.random()*.45);if(ty&&ty.k==='snow'&&!o.tx&&cats.length)tx=rnd(cats).x;
+  tr.x=bx;tr.y=F-40;
+  if(PT.rm){tr.x=tx;tr.y=F-24;tr.st='ground';if(ty&&ty.k==='snow'){snowHit(n);return}petSeek(n);return}
   tr.vx=(tx-bx)/.6;tr.vy=-560;tr.st='fly';PT.ft.style.display='block';
-  const f=fanP();if(f&&f.mode!=='drag'&&!PT.dz&&Math.random()<.6)petSay(f,'我支螢光棒呀！😱',1400);
+  const f=fanP();if(ty&&ty.k==='glow'&&f&&f.mode!=='drag'&&!PT.dz&&Math.random()<.6)petSay(f,'我支螢光棒呀！😱',1400);
 }
 function petSeek(t){
-  const tr=PT.tr,c=PT.L.filter(p=>!p.cfg.fan&&!p.hid&&p.mode!=='drag'&&p.mode!=='air'&&p.mode!=='pose');if(!c.length){tr.st='idle';PT.ft.style.display='none';return}
-  if(fanDay()){c.forEach((p,i)=>{p.chase=null;p.carry=0;if(PT.rm){if(!i)petGrab(p,t);return}p.mode='run';p.seek=1;p.tx=tr.x;petImg(p,'walk');petSay(p,i?'我嘅！':'搶呀！',900)});return}
+  const tr=PT.tr,ty=toy(),c=PT.L.filter(p=>!p.cfg.fan&&!p.hid&&p.mode!=='drag'&&p.mode!=='air'&&p.mode!=='pose');if(!c.length){toyEnd(t,'');return}
+  if(ty){c.forEach((p,i)=>{p.chase=null;p.carry=0;if(PT.rm){if(!i)petGot(p,t);return}p.mode='run';p.seek=1;p.tx=tr.x;petImg(p,'walk');petSay(p,ty.sk[i%2],900)});return}
   const p=c.reduce((a,b)=>Math.abs(a.x-tr.x)<=Math.abs(b.x-tr.x)?a:b);
   p.chase=null;if(PT.rm){petEat(p,t);return}
   p.mode='run';p.seek=1;p.tx=tr.x;petImg(p,'walk');petSay(p,'罐罐！',1000);
 }
-function petGot(p,t){fanDay()?petGrab(p,t):petEat(p,t)}
+function toyEnd(t,txt){const tr=PT.tr;tr.st='idle';tr.cd=t+1500;PT.ft.style.display='none';PT.L.forEach(p=>{if(p.seek){p.seek=0;if(p.mode==='run'){petIdle(p,t,1500);if(txt)petSay(p,txt,1400)}}})}
+function loseRest(p,t,L){PT.L.forEach(q=>{if(q!==p&&q.seek){q.seek=0;q.mode='pose';petImg(q,'react');q.until=t+1800;petSay(q,rnd(L),1600)}})}
+function toyCount(p){const iso=isoOf(bkNow()),G=ls.get('bkk-toy',{}),k=iso+'-'+p.cfg.id;G[k]=(G[k]||0)+1;ls.set('bkk-toy',G);return G[k]}
+function petGot(p,t){
+  const ty=toy(),tr=PT.tr;if(!ty){petEat(p,t);return}
+  if(ty.k==='glow'){petGrab(p,t);return}
+  if(AIRT.includes(tr.st)){toyPounce(p,t);return}
+  tr.st='idle';tr.cd=t+1400;PT.ft.style.display='none';p.seek=0;
+  if(ty.k==='mouse'){const q=PT.L.find(x=>x!==p&&!x.cfg.fan&&x.seek&&!x.hid);PT.L.forEach(x=>{if(!x.cfg.fan)x.seek=0});
+    if(q&&PT.duo&&!PT.rm){const done=t2=>{const w=Math.random()<.5?p:q,l=w===p?q:p;w.mode='pose';petImg(w,'bat');w.until=t2+2200;petSay(w,`我贏！🐭 今日贏咗 ${toyCount(w)} 次`,2000);petFx(w,5,['🐭','✨']);l.mode='pose';petImg(l,'react');l.until=t2+1800;petSay(l,'再嚟！😾',1600)};
+      pairShow('img/b_k_tug.webp',[p,q],tr.x,2400,'拔河！🐭',t,done,Math.round(cph()*.95));return}
+    p.mode='pose';petImg(p,'bat');p.until=t+2200;petSay(p,`捉到老鼠！🐭`,2000);petFx(p,5,['🐭','✨']);return}
+  if(ty.k==='gift'){loseRest(p,t,['我都要 😾','點解唔係我']);p.mode='pose';petImg(p,'box');p.until=t+3200;petSay(p,`入咗盒 🎁 今日第 ${toyCount(p)} 次`,2800);petFx(p,6,['🎁','✨','🎄']);return}
+  if(ty.k==='snow'){loseRest(p,t,['冷冰冰 🥶','唔玩喇']);p.mode='pose';petImg(p,'bat');p.until=t+2000;petSay(p,'撥走佢 🐾',1600);petFx(p,4,['❄️']);return}
+}
+function snowHit(t){
+  const tr=PT.tr,cats=PT.L.filter(p=>!p.cfg.fan&&!p.hid&&p.mode!=='drag'&&p.mode!=='air');
+  const p=cats.length&&cats.reduce((a,b)=>Math.abs(a.x-tr.x)<=Math.abs(b.x-tr.x)?a:b);
+  const rect=PT.ft.getBoundingClientRect();PT.box&&petFxAt(tr.x,PT.ft.style.display==='none'?pFloor()-20:rect.top,6,['❄️','✨']);
+  if(p&&Math.abs(p.x-tr.x)<(p.img.offsetWidth||60)*.7){tr.st='idle';tr.cd=t+1400;PT.ft.style.display='none';p.chase=null;p.seek=0;p.mode='pose';petImg(p,'dizzy');p.until=t+2600;petSay(p,rnd(['中咗 😵‍💫','好凍 🥶','邊個擲我！']),2200);toyCount(p);
+    PT.L.forEach(q=>{if(q!==p&&!q.hid&&q.mode!=='drag'&&q.mode!=='air'){petSay(q,q.cfg.fan?'擲中！❄️':'哈哈 😹',1500)}});return}
+  tr.st='ground';petSeek(t);
+}
+function petFxAt(x,y,n,L){if(PT.rm||!PT.box)return;for(let i=0;i<n;i++){const e=document.createElement('span');e.className='pfx';e.textContent=L[i%L.length];e.style.left=x+'px';e.style.top=y+'px';PT.box.appendChild(e);const a=-Math.PI/2+(Math.random()-.5)*2.6,d=40+Math.random()*50;const an=e.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*d).toFixed(0)}px),calc(-50% + ${(Math.sin(a)*d).toFixed(0)}px)) scale(1)`,opacity:0}],{duration:900,easing:'ease-out'});an.onfinish=()=>e.remove()}}
+function toyPounce(p,t){
+  const tr=PT.tr,W=pvw();tr.n++;p.mode='air';p.vy=tr.st==='laser'?-380:-640;p.vx=p.dir*70;p.after='seek';petImg(p,'pounce');
+  if(tr.st==='laser'){tr.tx=p.x<W/2?W*(.6+Math.random()*.3):W*(.1+Math.random()*.3);if(tr.n%3===0)petSay(p,rnd(['差少少！','又走咗 😾','捉到…冇 🔴']),1200)}
+  else if(tr.n>=5){const k=tr.st;toyEnd(t,'');p.seek=1;toyCount(p);setTimeout(()=>{petSay(p,k==='bfly'?'摸到蝴蝶！🦋':'捉到羽毛！🪶',2000);petFx(p,6,k==='bfly'?['🦋','✨','🌼']:['🪶','✨'])},250)}
+}
 function petGrab(p,t){
   const tr=PT.tr,W=pvw(),w=p.img.offsetWidth||60;tr.st='idle';tr.cd=t+1200;PT.ft.style.display='none';p.seek=0;
   PT.L.forEach(q=>{if(q!==p&&q.seek){q.seek=0;q.mode='pose';petImg(q,'react');q.until=t+1800;petSay(q,rnd(['還我！😾','唔公平！','下次到我 😤']),1600)}});
@@ -1601,6 +1645,7 @@ function petFx(p,n,L){
     an.onfinish=()=>e.remove()}
 }
 function petLand(p,t,W){
+  if(p.after==='seek'){p.after='idle';if(AIRT.includes(PT.tr.st)&&p.seek){p.mode='run';petImg(p,'walk');return}p.seek=0;petIdle(p,t,1500);return}
   const w=p.img.offsetWidth||60;
   if(p.after==='hop'&&p.hops>0){p.hops--;p.vy=-340;p.mode='air';return}
   if(p.after==='stretch'){p.after='idle';p.mode='pose';petImg(p,'stretch');petSay(p,'早晨！☀️',2400);p.until=t+2800;return}
@@ -1610,6 +1655,7 @@ function petLand(p,t,W){
 function goStop(id){const d=DAYS.find(x=>x.stops.some(s=>s.id===id));if(!d)return;setView(d.id);requestAnimationFrame(()=>{const el=document.getElementById('st-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.scrollIntoView({block:'start'}),900)}})}
 function petTap(p){
   if(p.cfg.fan){fanTap(p);return}
+  {const n=performance.now();if(xtra()&&n-(p.lt||0)<400&&!PT.rm){p.lt=0;p.chase=null;p.seek=0;p.vy=0;p.mode='pose';petImg(p,'roll');p.until=n+2400;petSay(p,'反肚 🙃',1800);petFx(p,4,['💕','✨']);return}p.lt=n}
   if(p.rem&&Date.now()<p.rem.until){const id=p.rem.id;p.rem=null;petSay(p,'帶你去睇！',1200);goStop(id);return}
   const d=pday(),c=PT.cx,sl=p.mode==='sleep',cs=curStop(),sx=cs&&STOPL[cs.id];let L,fl;
   if(sl)L=['醒咗… 😾','唔好嘈 Zzz'];else if(c.tired)L=['好攰… 😪','好正呀 💜','Zzz'];else if(c.concert)L=['💜💜💜','跟住唱！🎤','ARIRANG！'];else if(sx&&Math.random()<.5){L=sx[0];fl=sx[1]}else L=(d.say||{})[p.cfg.id]||[p.cfg.nm];
@@ -1620,17 +1666,21 @@ function petTap(p){
 }
 function petBind(p){
   const el=p.el;
-  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}p.press={x:e.clientX,y:e.clientY,ox:e.clientX-p.x,oy:e.clientY-p.y,lx:e.clientX,lt:performance.now()};p.moved=false});
+  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}p.press={x:e.clientX,y:e.clientY,ox:e.clientX-p.x,oy:e.clientY-p.y,lx:e.clientX,lt:performance.now()};p.moved=false;
+    clearTimeout(p.lpT);if(xtra()&&!p.cfg.fan)p.lpT=setTimeout(()=>{if(p.press&&!p.moved&&p.mode!=='air'){p.press.lp=1;petPet(p)}},550)});
   el.addEventListener('pointermove',e=>{const pr=p.press;if(!pr)return;
-    if(!p.moved&&Math.hypot(e.clientX-pr.x,e.clientY-pr.y)>8){p.moved=true;p.mode='drag';p.chase=null;p.seek=0;el.classList.add('drag');petImg(p,'react');petSay(p,p.cfg.fan?'放低我呀！':p.cfg.nm+'！？')}
+    if(!p.moved&&!pr.lp&&Math.hypot(e.clientX-pr.x,e.clientY-pr.y)>8){clearTimeout(p.lpT);p.moved=true;p.mode='drag';p.chase=null;p.seek=0;el.classList.add('drag');petImg(p,'react');petSay(p,p.cfg.fan?'放低我呀！':p.cfg.nm+'！？')}
     if(p.moved){const n=performance.now(),dt=Math.max(8,n-pr.lt);p.vx=(e.clientX-pr.lx)/dt*1000;pr.lx=e.clientX;pr.lt=n;p.x=e.clientX-pr.ox;p.y=Math.min(e.clientY-pr.oy,pFloor()-(p.img.offsetHeight||58))}});
-  const up=()=>{if(!p.press)return;p.press=null;el.classList.remove('drag');
+  const up=()=>{if(!p.press)return;const lp=p.press.lp;p.press=null;clearTimeout(p.lpT);el.classList.remove('drag');if(lp)return;
     if(!p.moved)petTap(p);else{const f=fanP();if(f&&f!==p&&!PT.dz&&f.mode!=='drag'&&Math.abs(f.x-p.x)<70){fanHug(f,p);return}p.mode='air';p.vy=0;p.vx=Math.max(-700,Math.min(700,p.vx||0));p.after='idle';petSay(p,p.cfg.fan?'嚇死我 😳':'喵～',1000)}};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
 function petAct(t,W){
   const d=pday(),free=PT.L.filter(p=>p.mode==='idle'||p.mode==='walk');
   if(PT.cx.concert||PT.cx.night||PT.cx.tired)return;
+  const fc=free.filter(p=>!p.cfg.fan);
+  if(xtra()&&PT.duo&&!PT.dz&&Math.random()<.55&&girlAct(t,W,fc))return;
+  if(xtra()&&PT.duo&&!PT.dz&&fc.length===2&&Math.random()<.2){const [a,b]=fc;pairShow('img/b_k_box.webp',[a,b],(a.x+b.x)/2,3200,'爭住入紙箱 📦',t,null,Math.round(cph()*1.25));return}
   if(d.act==='dance'&&free.length){free.forEach((p,i)=>{p.mode='air';p.vy=-340;p.vx=0;p.after='hop';p.hops=3;petImg(p,'jump');petSay(p,i?'💜':'🎵',2200)});return}
   if(d.act==='chase'&&free.length===2){const [a,b]=Math.random()<.5?free:[free[1],free[0]],w=a.img.offsetWidth||60;
     a.tx=a.x<W/2?W-w/2-6:w/2+6;a.mode='run';a.chase=null;b.mode='run';b.chase=a;petImg(a,'walk');petImg(b,'walk');petSay(b,'追！'+a.cfg.nm,1400);petSay(a,'捉唔到 😜',1400);return}
@@ -1645,7 +1695,7 @@ function remList(){
 }
 function petRemind(){
   if(!PT.box||!PT.L.length)return;const R=remList(),n=Date.now();if(!R.length||n<(PT.remN||0))return;PT.remN=n+180000;
-  const r=R[0],p=PT.L.find(x=>x.mode!=='drag'&&x.mode!=='air')||PT.L[0];
+  const r=R[0],p=PT.L.find(x=>!x.hid&&x.mode!=='drag'&&x.mode!=='air')||PT.L[0];
   if(p.mode==='sleep'||p.mode==='yawn')petIdle(p,performance.now(),9000);
   p.rem={id:r.id,until:n+9000};petSay(p,r.txt+' 撳我睇',9000);
 }
@@ -1661,12 +1711,17 @@ function petLoop(t){
     if(q.length&&(c.concert||sx)&&PT.L.every(p=>!p.bub.classList.contains('on')))petSay(rnd(q),c.concert?rnd(['💜💜💜','跟住唱！🎤','ARIRANG！','💜 Purple！']):rnd(sx[0]),2400)}
   if(PT.dz&&t>PT.dz.until)duoEnd(t);
   if(PT.mpk)mpkStep(t,F);
+  if(xtra()&&PT.duo)nightStep(t,c);
   const fh=PT.fb.offsetHeight||30;PT.fb.style.transform=`translate3d(8px,${(F-fh).toFixed(0)}px,0)`;
   const tr=PT.tr;
-  if(tr.st==='fly'){tr.vy+=1900*dt;tr.x+=tr.vx*dt;tr.y+=tr.vy*dt;if(tr.y>=F-24){tr.y=F-24;tr.st='ground';petSeek(t)}}
-  if(tr.st!=='idle')PT.ft.style.transform=`translate3d(${(tr.x-18).toFixed(0)}px,${tr.y.toFixed(0)}px,0) rotate(${(tr.x*3%360).toFixed(0)}deg)`;
+  if(tr.st==='fly'){tr.vy+=1900*dt;tr.x+=tr.vx*dt;tr.y+=tr.vy*dt;if(tr.y>=F-24){tr.y=F-24;if(tr.kind==='snow')snowHit(t);else{tr.st='ground';petSeek(t)}}}
+  else if(tr.st==='laser'){if(t>tr.until)toyEnd(t,'紅點走咗 😾');else{if(Math.random()<dt*.8)tr.tx=20+Math.random()*(W-40);const dd=tr.tx-tr.x,s=330*dt;tr.x+=Math.abs(dd)<=s?dd:Math.sign(dd)*s;tr.y=F-10+Math.sin(t/60)*1.5}}
+  else if(tr.st==='bfly'){const u=(t-tr.t0)/8000;if(u>1)toyEnd(t,'飛走咗 🦋');else{tr.x=-20+(W+40)*u+Math.sin(t/700)*30;tr.y=F-95+Math.sin(t/330)*28}}
+  else if(tr.st==='wand'){if(t>tr.until)toyEnd(t,'冇得玩喇 😿');else{tr.x=W/2+Math.sin((t-tr.t0)/1000)*W*.32;tr.y=F-118+Math.sin((t-tr.t0)/230)*18}}
+  if(tr.st==='fly'||tr.st==='ground')PT.ft.style.transform=`translate3d(${(tr.x-14).toFixed(0)}px,${tr.y.toFixed(0)}px,0) rotate(${tr.kind==='gift'?0:(tr.x*3%360).toFixed(0)}deg)`;
+  else if(AIRT.includes(tr.st)){const fw=PT.ft.offsetWidth||20,fh=PT.ft.offsetHeight||20,r=tr.st==='wand'?Math.sin(t/230)*25-20:tr.st==='bfly'?Math.sin(t/90)*12:0;PT.ft.style.transform=`translate3d(${(tr.x-fw/2).toFixed(0)}px,${(tr.y-fh/2).toFixed(0)}px,0) rotate(${r.toFixed(0)}deg)${tr.st==='bfly'?` scaleX(${(.6+.4*Math.abs(Math.sin(t/70))).toFixed(2)})`:''}`}
   for(const p of PT.L){
-    const w=p.img.offsetWidth||60,h=p.img.offsetHeight||58,fy=F-h,minX=w/2+4,maxX=W-w/2-4,star=d.star===p.cfg.id,lazy=(d.star&&!star)||c.night||c.tired;
+    const w=p.img.offsetWidth||60,h=p.img.offsetHeight||58,fy=F-h,minX=w/2+4,maxX=W-w/2-4,star=d.star===p.cfg.id,lazy=(d.star&&!star&&!p.cfg.fan)||c.night||c.tired;
     let bob=0,tilt=0;
     if(p.mode==='drag'){tilt=Math.max(-14,Math.min(14,p.vx/60))}
     else if(p.mode==='air'){p.vy+=1900*dt;p.y+=p.vy*dt;p.x+=p.vx*dt;tilt=p.vx/80;
@@ -1674,10 +1729,10 @@ function petLoop(t){
       if(p.y>=fy){p.y=fy;if(p.vy>500&&!p.bn&&p.after!=='hop'){p.vy=-p.vy*.32;p.vx*=.5;p.bn=1}else{p.vy=0;p.vx=0;p.bn=0;petLand(p,t,W)}}}
     else{p.y=fy;
       if(p.mode==='walk'||p.mode==='run'){const r=p.mode==='run';
-        if(p.chase){const ch=p.chase;if(ch.mode!=='run'){p.chase=null;petIdle(p,t,2000+Math.random()*3000)}else p.tx=ch.x-ch.dir*(ch.img.offsetWidth||60)*.9}
-        if(p.seek&&tr.st==='ground')p.tx=tr.x;
+        if(p.chase){const ch=p.chase;if(ch.mode!=='run'){p.chase=null;if(xtra()&&PT.duo&&!PT.dz&&!ch.hid&&ch.mode==='idle'&&Math.abs(ch.x-p.x)<160&&Math.random()<.45)pairShow('img/b_k_fight.webp',[p,ch],(p.x+ch.x)/2,2200,'打交 🐾',t,null,Math.round(cph()*1.15));else petIdle(p,t,2000+Math.random()*3000)}else p.tx=ch.x-ch.dir*(ch.img.offsetWidth||60)*.9}
+        if(p.seek&&(tr.st==='ground'||AIRT.includes(tr.st)))p.tx=tr.x;
         if(p.mode==='walk'||p.mode==='run'){const sp=(r?(p.chase?270:250):48)*(star?1.4:1),dd=p.tx-p.x,st=sp*dt;p.dir=dd<0?-1:1;
-          if(Math.abs(dd)<=Math.max(st,p.seek?w*.25:0)){if(!p.seek)p.x=p.tx;if(p.seek)petGot(p,t);else if(p.carry){p.carry=0;p.mode='pose';petImg(p,'glow');p.until=t+2600;petSay(p,`我嘅 💜 今日搶咗 ${p.grabN} 次`,2400)}else if(!p.chase)petIdle(p,t)}else p.x+=Math.sign(dd)*st;
+          if(Math.abs(dd)<=Math.max(st,p.seek?w*.25:0)){if(!p.seek)p.x=p.tx;if(p.seek)petGot(p,t);else if(p.carry){p.carry=0;p.mode='pose';petImg(p,'glow');p.until=t+2600;petSay(p,`我嘅 💜 今日搶咗 ${p.grabN} 次`,2400)}else if(p.toF){const k=p.toF,f=fanP();p.toF=0;if(f&&!f.hid&&f.mode!=='drag'&&!PT.dz)girlMeet(f,p,k,t);else petIdle(p,t)}else if(!p.chase)petIdle(p,t)}else p.x+=Math.sign(dd)*st;
           p.ph+=dt*(r?24:11);const wf=p.k==='walk'&&walkF(p);if(wf){p.fp+=dt*(r?15:8);petFrame(p,Math.floor(p.fp)%wf.length);bob=-Math.abs(Math.sin(p.ph))*(r?3:1.5);tilt=Math.sin(p.ph)*(r?2:1)}else{bob=-Math.abs(Math.sin(p.ph))*(r?8:4);tilt=Math.sin(p.ph)*(r?8:4)}}}
       else if(p.mode==='pose'){if(t>p.until)petIdle(p,t)}
       else if(t>p.until){
@@ -1691,37 +1746,67 @@ function petLoop(t){
           else p.until=t+2000+Math.random()*4000}}
       if(p.k==='glow'&&!PT.rm){tilt=Math.sin(t/260+(p.cfg.id==='o'?1.6:p.cfg.fan?3.2:0))*(p.cfg.fan?5:9);bob=-Math.abs(Math.sin(t/260))*2}}
     if(p.mode!=='drag')p.x=Math.max(minX,Math.min(maxX,p.x));
-    const css=`translate3d(${(p.x-w/2).toFixed(1)}px,${(p.y+bob).toFixed(1)}px,0)|scaleX(${p.dir<0?-1:1}) rotate(${tilt.toFixed(1)}deg)`;
+    const css=`translate3d(${(p.x-w/2).toFixed(1)}px,${(p.y+bob).toFixed(1)}px,0)|scaleX(${(p.dir<0?-1:1)*(p.fl||1)}) rotate(${tilt.toFixed(1)}deg)`;
     if(css!==p.css){p.css=css;const q=css.split('|');p.el.style.transform=q[0];p.pb.style.transform=q[1]}
   }
 }
-function duoShow(f,src,txt,ms,t){
-  const du=PT.duo;if(!du||!f)return;const img=du.firstChild,W=pvw(),F=pFloor(),H=Math.round((W<600?100:120)*1.45);
+const cph=()=>pvw()<600?86:104;
+function pairShow(src,hid,cx,ms,txt,t,after,H){
+  const du=PT.duo;if(!du)return;const img=du.firstChild,b=du.querySelector('.bub'),W=pvw(),F=pFloor();H=H||Math.round((W<600?100:120)*1.45);
   du.style.setProperty('--dh',H+'px');img.src=src;du.style.display='block';du.classList.remove('on');
-  const place=()=>{const w=img.offsetWidth||H*1.1,x=Math.max(4,Math.min(W-w-4,f.x-w/2));du.style.transform=`translate3d(${x.toFixed(0)}px,${(F-H).toFixed(0)}px,0)`};
+  const place=()=>{const w=img.offsetWidth||H*1.1,x=Math.max(4,Math.min(W-w-4,cx-w/2));du.style.transform=`translate3d(${x.toFixed(0)}px,${(F-H).toFixed(0)}px,0)`};
   place();if(!img.complete)img.onload=place;requestAnimationFrame(()=>du.classList.add('on'));
-  f.hid=1;f.el.style.visibility='hidden';f.mode='pose';f.until=t+ms+400;f.chase=null;
-  PT.dz={until:t+ms,f};petSay(f,txt,ms);petFx(f,6,['💜','✨','💜','❤️']);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+  hid.forEach(p=>{p.hid=1;p.el.style.visibility='hidden';p.bub.classList.remove('on');p.mode='pose';p.until=t+ms+400;p.chase=null;p.seek=0;p.carry=0;p.toF=0});
+  PT.dz={until:t+ms,hid,after};clearTimeout(PT.dbt);if(txt){b.textContent=txt;b.classList.add('on')}else b.classList.remove('on');
 }
-function duoEnd(t){const z=PT.dz;PT.dz=null;if(!PT.duo)return;PT.duo.classList.remove('on');setTimeout(()=>{if(PT.duo&&!PT.dz)PT.duo.style.display='none'},250);if(z&&z.f){z.f.hid=0;z.f.el.style.visibility='';z.f.bub.classList.remove('on');petIdle(z.f,t||performance.now(),1500)}}
+function duoShow(f,src,txt,ms,t){if(!f)return;pairShow(src,[f],f.x,ms,txt,t);petFx(f,6,['💜','✨','💜','❤️']);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+function duoEnd(t){const z=PT.dz;PT.dz=null;if(!PT.duo)return;PT.duo.classList.remove('on');PT.duo.querySelector('.bub').classList.remove('on');setTimeout(()=>{if(PT.duo&&!PT.dz)PT.duo.style.display='none'},250);
+  if(z){t=t||performance.now();z.hid.forEach(p=>{p.hid=0;p.el.style.visibility='';petIdle(p,t,1500)});if(z.after)z.after(t)}}
+function girlMeet(f,c,k,t){
+  if(k==='hug'){fanHug(f,c);return}
+  c.mode='pose';petImg(c,'hi5');c.until=t+2400;c.dir=f.x>c.x?1:-1;petSay(c,'Hi 5 🐾',1800);
+  f.mode='pose';petImg(f,'base');f.until=t+2400;f.chase=null;petSay(f,'Hi 5！✋ '+c.cfg.nm,2000);petFx(f,5,['✋','💕','✨']);
+}
+function girlAct(t,W,free){
+  const f=fanP();if(!f||f.hid||f.mode==='drag'||f.mode==='air'||!free.length)return false;const k=S.skin;
+  const send=(c,m)=>{const w=c.img.offsetWidth||60;c.chase=null;c.seek=0;c.mode='run';c.toF=m;c.tx=f.x+(c.x<f.x?-1:1)*(w*.55+20);petImg(c,'walk');petSay(c,m==='hug'?'攬攬 🥰':'Hi！',1200);return true};
+  const pick=id=>free.find(p=>p.cfg.id===id)||rnd(free);
+  if(k==='cat')return send(rnd(free),'hug');
+  if(k==='grey'){const c=free.find(p=>p.cfg.id==='g');return c?send(c,Math.random()<.6?'hi5':'hug'):false}
+  if(k==='mango'){const c=free.find(p=>p.cfg.id==='o');return c?send(c,Math.random()<.6?'hi5':'hug'):false}
+  if(k==='xmas'){if(PT.tr.st!=='idle')return false;const c=rnd(free);petSay(f,'送禮物畀'+c.cfg.nm+' 🎁',1600);f.mode='pose';petImg(f,'base');f.until=t+1800;petThrow({auto:1,tx:c.x});return true}
+  if(k==='xmas2'){if(PT.tr.st!=='idle')return false;const c=rnd(free);petSay(f,'擲雪球！❄️',1400);f.mode='pose';petImg(f,'scream');f.until=t+1600;petThrow({auto:1,x0:f.x,tx:c.x});return true}
+  if(k==='xmascat')return send(rnd(free),Math.random()<.7?'hug':'hi5');
+  return false;
+}
+function nightStep(t,c){
+  const f=fanP();
+  if(isoOf(bkNow())==='2026-12-09'&&bkNow().getUTCHours()>=18&&ls.get('bkk-fin','')!=='1'&&f&&!f.hid&&!PT.dz&&f.mode!=='drag'){ls.set('bkk-fin','1');finale(t);return}
+  if(!c.night||PT.dz||t<(PT.cudN||0))return;PT.cudN=t+60000;
+  const cats=PT.L.filter(p=>!p.cfg.fan&&!p.hid&&(p.mode==='idle'||p.mode==='sleep'||p.mode==='yawn'));if(cats.length<2)return;
+  pairShow('img/b_k_cuddle.webp',cats,(cats[0].x+cats[1].x)/2,12000,'Zzz 💤',t,null,Math.round(cph()*1.05));
+}
+function finale(t){const f=fanP();heartRain(['❤️','🐾','🇹🇭','✨','🎄']);PT.L.forEach(q=>{if(q.mode!=='drag'&&!q.hid&&!PT.rm){q.mode='air';q.vy=-520;q.vx=0;q.after='idle';petImg(q,'jump')}});if(f)setTimeout(()=>petSay(f,'多謝陪我哋去泰國 🇹🇭',3500),300);toast('🎄 多謝頭頭同金金陪大家去泰國 🇹🇭')}
+function petPet(p){const t=performance.now();p.chase=null;p.seek=0;p.mode='pose';petImg(p,'pet');p.until=t+2600;petSay(p,rnd(['呼嚕呼嚕 😌','好舒服～','再摸多陣']),2200);petFx(p,5,['❤️','💕']);stkTap();try{navigator.vibrate&&navigator.vibrate([10,40,10])}catch(e){}}
 function fanDuo(f,t,m){
   const c=PT.cx,L=c.concert?['heart','wave','wink','hi5']:c.tired?['bye','selfie','pat']:DUOA,a=rnd(L);m=m||rnd(['d1','d2','d3']);
   const alt={d1:{hi5:'v_hi5b',umb:'v_umbb'},d2:{flower:'v_flowerp',wave:'v_glowp'},d3:{heart:'v_heartg',selfie:'v_teag'}}[m][a];
   const useAlt=alt&&Math.random()<.35;duoShow(f,`img/b_${useAlt?alt:m+'_'+a}.webp`,useAlt&&alt==='v_glowp'?'送螢光棒畀我 💜':useAlt&&alt==='v_teag'?'碰杯 🧋':DUOS[a],2800,t);
 }
 function fanParty(f,t){const g=rnd(GRP);duoShow(f,`img/b_${g}.webp`,GRPS[g],3400,t);heartRain();PT.L.forEach(q=>{if(q!==f&&q.mode!=='drag'&&!q.hid&&!PT.rm){q.mode='air';q.vy=-520;q.vx=0;q.after='idle';petImg(q,'jump')}})}
-function heartRain(){
-  if(PT.rm||!PT.box)return;const W=pvw(),H=innerHeight;
-  for(let i=0;i<26;i++){const e=document.createElement('span');e.className='hrain';e.textContent=rnd(['💜','💜','💜','✨','🫰']);PT.box.appendChild(e);
+function heartRain(L){
+  if(PT.rm||!PT.box)return;const W=pvw(),H=innerHeight;L=L||['💜','💜','💜','✨','🫰'];
+  for(let i=0;i<26;i++){const e=document.createElement('span');e.className='hrain';e.textContent=rnd(L);PT.box.appendChild(e);
     const x=Math.random()*(W-24),d=(Math.random()-.5)*80,an=e.animate([{transform:`translate(${x.toFixed(0)}px,-40px) rotate(0deg)`,opacity:1},{transform:`translate(${(x+d).toFixed(0)}px,${(H*.85).toFixed(0)}px) rotate(${(d*3).toFixed(0)}deg)`,opacity:.9,offset:.85},{transform:`translate(${(x+d).toFixed(0)}px,${H+20}px)`,opacity:0}],{duration:1800+Math.random()*1400,delay:Math.random()*700,easing:'cubic-bezier(.4,.1,.7,1)'});an.onfinish=()=>e.remove()}
 }
 function fanTap(f){
   const t=performance.now();stkTap();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
   if(PT.dz){duoEnd(t);return}
   f.taps=(f.taps||[]).filter(x=>t-x<1300);f.taps.push(t);
-  if(f.taps.length>=3){f.taps=[];fanParty(f,t);return}
+  if(f.taps.length>=3){f.taps=[];if(isBts())fanParty(f,t);else if(S.skin==='xmascat'&&isoOf(bkNow())==='2026-12-09')finale(t);else{heartRain((pday().fx||['❤️']).concat(['❤️','🐾']));PT.L.forEach(q=>{if(q.mode!=='drag'&&!q.hid&&!PT.rm){q.mode='air';q.vy=-500;q.vx=0;q.after='idle';petImg(q,'jump')}});petSay(f,rnd(['一齊跳！🎉','好開心 🥰']),1600)}return}
   if(f.mode==='sleep'||f.mode==='yawn'){petSay(f,'醒咗 🥱',1200);petIdle(f,t,1500);return}
   clearTimeout(f.tt);f.tt=setTimeout(()=>{if(!PT.box||PT.dz)return;const n=performance.now();
+    if(!isBts()){const cs=curStop(),sx=cs&&STOPL[cs.id];f.chase=null;f.mode='pose';f.until=n+1800;petImg(f,rnd(['jump','scream','base','eyes']));petSay(f,sx&&Math.random()<.5?rnd(sx[0]):rnd(FSAY[S.skin]||['😊']),1600);petFx(f,6,sx&&sx[1]||pday().fx);return}
     if(Math.random()<.5)fanDuo(f,n);
     else{f.chase=null;f.mode='pose';f.until=n+1800;petImg(f,PT.cx.concert?'glow':rnd(['jump','scream','base','glow']));petSay(f,PT.cx.tired?rnd(['好正呀 😭💜','唔捨得散 😭','今晚好開心 💜']):rnd(CHEER),1600);petFx(f,7,['💜','✨','💜','🎵'])}},380);
 }
@@ -1731,13 +1816,23 @@ function fanHug(f,c){
   setTimeout(()=>{if(c.hid){c.hid=0;c.el.style.visibility='';c.x=Math.max(40,Math.min(pvw()-40,f.x+(c.x<f.x?-70:70)));petIdle(c,performance.now(),1500);petSay(c,'喵～',900)}},2800);
 }
 function mpkStep(t,F){
+  if(!isBts()){catPeek(t,F);return}
   const mk=PT.mpk,c=PT.cx,f=fanP();if(!f)return;const H=parseFloat(mk.style.getPropertyValue('--mh'))||110;mk.style.top=(F-H).toFixed(0)+'px';
   if(PT.mz){if(t>PT.mz.until){mk.classList.remove('on');PT.mz=null;PT.mpkN=t+(c.concert?25000:50000+Math.random()*30000)}return}
   if(PT.rm||t<PT.mpkN||c.night&&!c.concert||PT.dz||f.mode==='drag'||f.hid)return;
   const i=1+Math.floor(Math.random()*3),k=c.concert||Math.random()<.5?'heart':'wave';mk.firstChild.src=`img/b_m${i}_${k}.webp`;mk.classList.add('on');PT.mz={until:t+4200,m:'d'+i};
   setTimeout(()=>{const n=performance.now();if(!PT.mz||PT.dz||f.mode==='drag'||f.hid)return;f.chase=null;f.mode='pose';f.until=n+2600;const r=rnd([['scream','嘩！😳'],['eyes','心心眼 😍'],['melt','溶咗 🫠']]);petImg(f,r[0]);petSay(f,r[1],2200);petFx(f,6,['💜','❤️','✨'])},600);
 }
-function mpkTap(){const z=PT.mz,f=fanP(),t=performance.now();if(!z||!f)return;PT.mpk.classList.remove('on');PT.mz=null;PT.mpkN=t+40000;if(f.mode!=='drag'&&!PT.dz)fanDuo(f,t,z.m)}
+function catPeek(t,F){
+  const mk=PT.mpk,c=PT.cx;
+  if(PT.mz){const H=parseFloat(mk.style.getPropertyValue('--mh'))||100;mk.style.top=(F-H).toFixed(0)+'px';if(t>PT.mz.until){mk.classList.remove('on');const p=PT.mz.cat;PT.mz=null;PT.mpkN=t+60000+Math.random()*40000;setTimeout(()=>{if(p.hid&&!PT.dz){p.hid=0;p.el.style.visibility='';p.x=pvw()-(p.img.offsetWidth||60)/2-6;petIdle(p,performance.now(),1500)}},450)}return}
+  if(PT.rm||t<PT.mpkN||c.night||PT.dz||PT.tr.st!=='idle')return;
+  const q=PT.L.filter(p=>!p.cfg.fan&&!p.hid&&p.mode==='idle');if(!q.length){PT.mpkN=t+8000;return}
+  const p=rnd(q),H=Math.round((p.img.offsetHeight||86)*1.15);mk.style.setProperty('--mh',H+'px');mk.style.top=(F-H).toFixed(0)+'px';mk.firstChild.src=`img/b_k_${p.cfg.id}_peek.webp`;
+  p.hid=1;p.el.style.visibility='hidden';p.bub.classList.remove('on');p.mode='pose';p.until=t+1e9;PT.mz={until:t+5500,cat:p};mk.classList.add('on');
+}
+function mpkTap(){if(!isBts()){const z=PT.mz,t=performance.now();if(!z||!z.cat)return;PT.mpk.classList.remove('on');PT.mz=null;PT.mpkN=t+60000;const p=z.cat,W=pvw();p.hid=0;p.el.style.visibility='';p.x=W-(p.img.offsetWidth||60)/2-6;p.y=pFloor()-(p.img.offsetHeight||58);p.mode='air';p.vy=-560;p.vx=-160;p.after='idle';petImg(p,'jump');petSay(p,'搵到我！🎉',1600);petFx(p,7,['🎉','✨','🐾']);stkTap();return}
+  const z=PT.mz,f=fanP(),t=performance.now();if(!z||!f)return;PT.mpk.classList.remove('on');PT.mz=null;PT.mpkN=t+40000;if(f.mode!=='drag'&&!PT.dz)fanDuo(f,t,z.m)}
 function drawOv(){const i=1+Math.floor(Math.random()*3),k=rnd(['heart','wave']);openOv({lab:'今晚邊個望住你？',imgH:`<span class="drawc"><img src="img/b_m${i}_${k}.webp" alt=""></span>`,zh:rnd(['佢今晚會望住你 💜','記得揮螢光棒 💜','佢已經見到你 🫰']),acts:'<button class="btn pri" data-act="draw">再抽一次</button><button class="btn" data-act="close">好 💜</button>'})}
 function stickerH(id,skin,key){const cf=PETS.find(x=>x.id===id),d=pdayOf(skin),o=(d.sp||{})[id]||{},k=o[key||'base']||cf.sp[key||'base']||o.base||cf.sp.base,sp=SPR[k],a=(d.acc||{})[id];
   let acc='';if(a&&sp[1]){const h=sp[1],j=ACCADJ[a];acc=`<span class="acc" style="left:${(h[0]+h[2]*j[0]).toFixed(1)}%;top:${h[1]+j[1]}%;width:${(h[2]*j[2]).toFixed(1)}%;transform:rotate(${h[3]+j[3]}deg)">${ACC[a]}</span>`}
@@ -1786,7 +1881,7 @@ S.view=VIEWS().includes(hv)?hv:(td?td.id:'day1');
 render();
 loadWx();
 petsMount();
-if(/[?&]dbg(&|$)/.test(location.search))window.D={PT,S,fanP,fanDuo,fanParty,duoEnd,mpkTap,petThrow,fanHug,drawOv,ls};
+if(/[?&]dbg(&|$)/.test(location.search))window.D={PT,S,fanP,fanDuo,fanParty,duoEnd,mpkTap,petThrow,fanHug,drawOv,ls,girlAct,petPet,petTap,pairShow,finale,nightStep,toy};
 setTimeout(()=>mcShow(),900);
 }
 </script>
