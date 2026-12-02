@@ -1911,7 +1911,7 @@ const MFXP=[[6,10],[80,8],[30,22],[62,18],[14,40],[86,36]];
 function cardH(skin,big){const x=SKINS.find(q=>q[0]===skin)||SKINS[0],cl=x[2],fx=pdayOf(skin).fx||['❤️'];
   return `<span class="mcard${big?' big':''}" style="--c1:${cl[0]};--c2:${cl[1]};--c3:${cl[2]}"><span class="mfx" aria-hidden="true">${MFXP.map((q,i)=>`<i style="left:${q[0]}%;top:${q[1]}%">${fx[i%fx.length]}</i>`).join('')}</span><span class="mcats">${stickerH('g',skin)}${stickerH('o',skin)}</span>${x[3]?`<b class="mdate">${x[3]}</b>`:''}</span>`}
 const sDay=()=>{const x=SKINS.find(q=>q[0]===S.skin);return x&&x[3]||''};
-function stkTap(){const k=sDay();if(!k)return;const T=ls.get('bkk-tap',{});T[k]=(T[k]||0)+1;ls.set('bkk-tap',T);
+function stkTap(){const k=sDay();if(!k||skinQ()||SCH[schDate()]!==S.skin)return;const T=ls.get('bkk-tap',{});T[k]=(T[k]||0)+1;ls.set('bkk-tap',T);
   if(T[k]===10){const U=new Set(ls.get('bkk-stk',[]));U.add(k);ls.set('bkk-stk',[...U]);setTimeout(()=>petsCheer('解鎖 '+k+' 貼紙！',['🎉','⭐','✨']),700);toast('🎉 解鎖 '+k+' 貼紙，去「工具 → 貼紙簿」睇');if(U.size===7)setTimeout(stkEgg,2200);if(S.view==='tools')render()}}
 function stkEgg(){petsCheer('集齊七張！🎉',['🎉','💜','🎄','🐱','⭐','❤️']);openOv({lab:'集齊七張 🎉',imgH:`<span class="stkall">${SKINS.filter(x=>x[3]).map(x=>cardH(x[0])).join('')}</span>`,zh:'頭頭同金金多謝你陪佢哋去泰國 🇹🇭',acts:'<button class="btn pri" data-act="close">喵 ❤️</button>'})}
 function stkBookH(){const U=new Set(ls.get('bkk-stk',[])),T=ls.get('bkk-tap',{});
